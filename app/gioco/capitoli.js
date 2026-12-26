@@ -125,7 +125,7 @@ export const CAPITOLI = [
         await S.parla([['Mariagrazia', 'Il cofanetto per il compleanno? Oh no... l’ha appena preso quel signore, con la berlina grigia. Avrà scambiato i sacchetti!'], ['io', 'Lo seguo. Se lo fermo in mezzo alla strada si spaventa: meglio vedere dove va.'], ['Mariagrazia', 'Prendi un’auto e tieniti a distanza. Lui è uno che si agita!']]);
       },
       async S => {
-        const v = await S.auto('corriere', 'berlina', 'paresteta', { tinta: '#3a3f45' }), mio = await S.auto('prestito', 'cittadina', 'paresteta', { salta: 2 }), g = await S.persona('Signore distratto', null, { x: v.pos.x + 2, z: v.pos.z, modello: 'uomo04' }); g.sali(v, 'guida', true); await S.sali(mio, { testo: 'Sali sull’auto delMariagrazia' });
+        const v = await S.auto('corriere', 'berlina', 'paresteta', { tinta: '#3a3f45' }), mio = await S.auto('prestito', 'cittadina', 'paresteta', { salta: 2 }), g = await S.persona('Signore distratto', null, { x: v.pos.x + 2, z: v.pos.z, modello: 'uomo04' }); g.sali(v, 'guida', true); await S.sali(mio, { testo: 'Sali sull’auto di Mariagrazia' });
         await S.pedina(v, g, ['comune', 'stazione', 'arteoro', 'castello'], { testo: 'Segui la berlina grigia senza farti notare' }); await S.scendi(); if (g.auto) await new Promise(ok => { g.scendi(ok); if (S.prova) { g.scendiSubito(); ok(); } }); await S.incontra(g, { testo: 'Parla con il signore distratto' });
         await S.parla([['Signore distratto', 'Il sacchetto? Madonna mia, è vero! Io avevo preso uno shampoo, e qui c’è un cofanetto col fiocco...'], ['io', 'Capita. Tenga il suo, io prendo il mio.'], ['Signore distratto', 'E io che mi credevo inseguito dai ladri!']]); S.mem.cofanetto = true;
       },
