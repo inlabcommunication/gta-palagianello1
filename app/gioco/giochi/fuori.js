@@ -1,5 +1,5 @@
 // L'elenco dei giochi all'aperto per il registro delle attivita'. Le regole stanno nei file accanto (fuori-*.js).
-import { padel } from './fuori-padel.js'; import { consegne, gara } from './fuori-strada.js'; import { foto, oggetti, rigori } from './fuori-paese.js'; import { biliardo } from './biliardo.js'; import { freccette } from './freccette.js'; import { carte } from './carte.js';
+import { padel } from './fuori-padel.js'; import { consegne, gara } from './fuori-strada.js'; import { foto, oggetti, rigori } from './fuori-paese.js'; import { biliardo, biliardoSala } from './biliardo.js'; import { freccette } from './freccette.js'; import { carte } from './carte.js';
 /** libero = si gioca nel mondo vero, senza la carta del registro: i soldi li da' il registro (consegna). Chi smette prima della fine esce come "annullato" */
 const libero = L => L.map(g => ({ libero: true, ...g, async gioca(G, ctx = {}) { const r = await g.gioca(G, ctx); if (r.chiuso && !r.riuscita) throw Object.assign(new Error('annullata'), { annullato: true, esito: r }); return r; } }));
 export default libero([
@@ -10,7 +10,8 @@ export default libero([
   { id: 'oggetti', titolo: 'Oggetti smarriti', luogo: 'Comune', x: null, z: null, posto: 'comune', orario: [0, 24], premio: 10, abilita: null, icona: 'diamante', testo: 'Quindici oggetti persi in giro per il paese: segui gli indizi e trovane tre.', gioca: oggetti },
   { id: 'rigori', titolo: 'Calci di rigore', luogo: 'Campo sportivo', x: 377, z: 46, premio: 10, abilita: 'forma', icona: 'campo', testo: 'Cinque tiri dal dischetto: per vincere servono tre gol.', gioca: rigori },
   /* interno = si gioca dentro il locale: l'invito sta accanto al tavolo (interni.js) */
-  { id: 'biliardo', titolo: 'Biliardo', luogo: 'Mixò Lounge Bar', locale: 'mixo', interno: true, premio: 2, abilita: 'bar', icona: 'trofeo', testo: 'Piene e spezzate contro Mimmo, Franco o Michele. Chi imbuca le sue e poi la nera ha vinto.', gioca: biliardo },
+  { id: 'biliardo', titolo: 'Biliardo', luogo: 'Mixò Lounge Bar', locale: 'mixo', interno: true, premio: 2, abilita: 'bar', icona: 'trofeo', testo: 'All’americana, piene contro mezze, con Mimmo, Franco o Michele. Chi imbuca le sue sette e poi la nera ha vinto.', gioca: biliardo },
+  { id: 'biliardo_sala', titolo: 'Biliardo', luogo: 'Sala Giochi', locale: 'salagiochi', interno: true, orario: [9, 3], premio: 4, abilita: 'forma', icona: 'punto', effetti: { socialita: 4 }, testo: 'All’americana, piene contro mezze, con gli amici di Domenico. Chi imbuca le sue sette e poi la nera ha vinto.', gioca: biliardoSala },
   { id: 'freccette', titolo: 'Freccette', luogo: 'Mixò Lounge Bar', locale: 'mixo', interno: true, premio: 2, abilita: 'bar', icona: 'trofeo', testo: 'Tre freccette a testa, si scende fino a zero preciso.', gioca: freccette },
   { id: 'carte', titolo: 'Briscola', luogo: 'Mixò Lounge Bar', locale: 'mixo', interno: true, premio: 2, abilita: 'bar', icona: 'trofeo', testo: 'Una partita a briscola al tavolo vicino alla vetrina.', gioca: carte },
 ]);
