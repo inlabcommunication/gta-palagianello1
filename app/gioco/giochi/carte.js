@@ -8,7 +8,7 @@ function strade(io, lui, sul, br) { if (!io.length) return [0, null]; let m = nu
 const strade2 = (io, lui, sul, br) => strade(io, lui, sul, br)[0];
 /** che carta giocare. b = bravura 0..1, visto = carte gia' uscite, lui = la mano dell'altro se il mazzo e' finito */
 export function scegliCarta(mano, sul, br, b, lui = null) {
-  if (b < .3 && Math.random() < .35) return mano[Math.random() * mano.length | 0]; if (lui && b > .7) return strade(mano, lui, sul, br)[1]; const peso = c => PUNTI[c.v] * 4 + FORZA[c.v] * .3 + (c.s === br ? 14 : 0), basse = [...mano].sort((p, q) => peso(p) - peso(q)); if (!sul) return basse[0];
+  if (b < .3 && Math.random() < .2) return mano[Math.random() * mano.length | 0]; if (lui && b > .7) return strade(mano, lui, sul, br)[1]; const peso = c => PUNTI[c.v] * 4 + FORZA[c.v] * .3 + (c.s === br ? 14 : 0), basse = [...mano].sort((p, q) => peso(p) - peso(q)); if (!sul) return basse[0];
   const p = PUNTI[sul.v], prende = mano.filter(c => batte(sul, c, br)), liscio = prende.filter(c => c.s !== br).sort((p, q) => PUNTI[q.v] - PUNTI[p.v] || FORZA[p.v] - FORZA[q.v]), briscole = prende.filter(c => c.s === br).sort((p, q) => FORZA[p.v] - FORZA[q.v]); if (liscio.length && (p || PUNTI[liscio[0].v])) return liscio[0]; if (briscole.length && (p >= 10 || p >= 3 && PUNTI[briscole[0].v] === 0 || PUNTI[basse[0].v] >= 10)) return briscole[0]; return basse[0];
 }
 async function partita(G, v, scritta, ctx) {
