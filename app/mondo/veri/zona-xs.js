@@ -66,7 +66,7 @@ export default {
   },
   // sul ciglio della gravina: terra rossa sotto i pini, staccionata di legno, poi il muro bianco a secco (foto 14.1 e 14.2)
   suoli: [{ base: 'prato', tipo: 'terra', tinta: '#e9cdb4', p: [[-388.6, 51], [-381.6, 69], [-376.6, 82], [-380.6, 84], [-386, 68], [-392, 52]] }],
-  recinti: [{ tipo: 'steccato', h: 1, tinta: '#9a7a5a', p: [[-379.4, 86], [-383.6, 74], [-389.6, 56]] }, { tipo: 'secco', h: 1.4, p: [[-391.9, 50], [-393.1, 42], [-392.7, 34], [-390.7, 27], [-387.3, 19.5]], tinta: '#ffffff', sporco: .1 }],
+  recinti: [{ tipo: 'staccionata', p: [[-379.4, 86], [-383.6, 74], [-389.6, 56]] }, { tipo: 'secco', h: 1.4, p: [[-391.9, 50], [-393.1, 42], [-392.7, 34], [-390.7, 27], [-387.3, 19.5]], tinta: '#ffffff', sporco: .1 }],
   alberi: [['pino_aleppo', -381.2, 75.5, 1.25], ['pino_aleppo', -386.4, 62, .9], ['pino_aleppo', -389.6, 53.5, .8], ['leccio', -338, 93, 1.3], ['conifera', -337, 100, 1.2]],
   via: { oggetti: [], /** niente strisce: nelle foto non ci sono */ zebre: [[[-232, -108], [-212, -108], [-212, -50], [-232, -50]], [[-216, 38], [-192, 38], [-192, 58], [-216, 58]], [[-396, 20], [-300, 20], [-300, 130], [-396, 130]]], muri: [[[-404, 64], [-380, 64], [-373.5, 100.5], [-404, 100.5]], [[-397, 24], [-386, 24], [-386, 50], [-397, 50]]] }
 };
