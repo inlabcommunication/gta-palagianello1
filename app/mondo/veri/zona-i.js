@@ -86,7 +86,11 @@ export default {
 // la farmacia, dal segno del titolare sulla mappa: subito sopra la caserma, muro chiaro, scritta scura e portone ad arco rosso a destra
     1406: { piani: 2, pt: 3.58, pi: 3.2, par: 1, muro: 'intonaco', tinta: '#efe6d4', sporco: .22, cornici: '#ddcfb4', marca: '#ddcfb4', cornicione: .35, zoccolo: 0, infissi: '#f2f2ee', persiana: '#5e4636', porta: '#8a3b2c', ringhiera: '#2e3034', soletta: '#ddcfb4', auto: false, tettoCose: 0, muri: { 3: { fori: [['portone_arco', 5, 0, { l: 1.8, h: 2.85, tinta: '#8a3b2c' }], pf([1.9, 4.6], 1, 'pf_persiane')], balconi: [bal(.8, 5.7, 1, { d: .9 })] } } },
   },
-  suoli: [{ base: 'piazza', tipo: 'masselli', tinta: '#dedad0', p: [[368.4, -212], [373.6, -211.2], [386, -211.2], [386, -222], [399.4, -222], [398.6, -201.5], [386, -201.5], [386, -205.2], [373.6, -205.2], [363.4, -208.6]] }],
+  suoli: [
+    { base: 'asfalto', p: [[54, -274.1], [82, -274.5], [96, -273.3], [96, -270], [54, -269]] }, { tipo: 'terra', base: 'prato', p: [[41.6, -282], [46.6, -282], [46.4, -276.6], [41.6, -276.4]] }, // davanti al municipio niente marciapiede, il cedro nella sua terra (foto 75, 76)
+    { base: 'asfalto', p: [[108, -299], [111.4, -299], [110.9, -283], [110.4, -276.4], [108, -276.4]] }, // davanti alle Poste l'asfalto arriva al gradone (foto 77)
+    { base: 'asfalto', p: [[350.9, -384], [357, -385], [360, -373.6], [361, -360], [363.6, -346], [357.4, -352], [354.6, -372], [352.2, -373]] }, { base: 'marciapiede', p: [[349.2, -382.5], [350.9, -384], [352.2, -373], [350.6, -373]] }, // Parco Casale: asfalto fino al marciapiede stretto della materna (foto 79)
+    { base: 'piazza', tipo: 'masselli', tinta: '#dedad0', p: [[368.4, -212], [373.6, -211.2], [386, -211.2], [386, -222], [399.4, -222], [398.6, -201.5], [386, -201.5], [386, -205.2], [373.6, -205.2], [363.4, -208.6]] }],
   recinti: [
     // la villetta celeste: muretto di pietra chiara e ringhiera a quadretti azzurra (foto 71); la casa curva: muretto bianco con la cimasa e la ringhiera (foto 74)
     ...[[[124, -232.7], [135.3, -232.8], [135.3, -240]]].flatMap(p => [{ tipo: 'intonaco', h: .5, p, tinta: '#e4dacb', cappello: 'pietra' }, { tipo: 'grigia', p, sopra: .5 }]), { tipo: 'azzurra', p: [[122, -232.7], [123.8, -232.7]] },
