@@ -10,7 +10,7 @@ export const LOCALI = {
   paresteta: { nome: 'Paresteta', insegna: 'PARESTETA', sotto: 'Prodotti per capelli ed estetica', via: 'Via Giacomo Matteotti 91', titolare: '', tipo: 'bellezza', casa: 1837, muro: 5, l: 6, h: 2.85 }
 };
 /** locali con l'interno ma con la facciata delle altre attivita' (attivita.csv): nome in strada -> chi e'. porta = metri dal centro al centro della porta */
-export const DENTRO_ATTIVITA = { 'SALA GIOCHI': { id: 'salagiochi', nome: 'Sala Giochi', insegna: 'SALA GIOCHI', via: 'Corso Repubblica', titolare: 'Domenico', tipo: 'giochi', porta: 1.25 }, 'INVICTUS': { id: 'invictus', nome: 'Invictus', insegna: 'INVICTUS', via: 'Via Luigi Settembrini 9', titolare: '', tipo: 'palestra', porta: 1.25 } };
+export const DENTRO_ATTIVITA = { 'SALA GIOCHI': { id: 'salagiochi', nome: 'Sala Giochi', insegna: 'SALA GIOCHI', via: 'Corso Repubblica', titolare: 'Domenico', tipo: 'giochi', porta: 1.25 }, 'INVICTUS': { id: 'invictus', nome: 'Invictus', insegna: 'INVICTUS', via: 'Via Luigi Settembrini 9', titolare: 'Andrea', tipo: 'palestra', porta: 1.25 } };
 export const infoLocale = id => LOCALI[id] || Object.values(DENTRO_ATTIVITA).find(v => v.id === id);
 export function montaAttivita(a, T) { const d = DENTRO_ATTIVITA[a.n], r = a.r, s = Math.sin(r), c = Math.cos(r), x = a.p[0] - s, z = a.p[1] - c, y = T.suolo(x + s * .3, z + c * .3), W = (u, v) => [x + c * u + s * v, z - s * u + c * v], [dx, dz] = W(d.porta, 1.6); return { ...d, casa: a.casa, muro: a.muro, l: a.l, x, z, y, r, davanti: { x: dx, z: dz }, W }; }
 const perCasa = new Map(Object.entries(LOCALI).map(([n, L]) => [L.casa, { n, ...L }]));

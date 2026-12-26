@@ -27,10 +27,14 @@ function manubri(S, m, x, z, w) { // rastrelliera a tre piani, dai pesi grandi a
 }
 function lat(S, m, x, z, r) { S.qui(x, z, r, S => { // la lat machine: colonna dei pesi, sedile, barra in alto
   for (const a of [-1, 1]) S.box(m.telaio, a * .26, 0, -.5, .06, 2.15, .08); S.box(m.telaio, 0, 2.1, -.12, .58, .07, .9); S.box(m.telaio, 0, 0, .05, .1, .06, 1.3); for (let i = 0; i < 11; i++) S.box(i % 2 ? m.gomma : m.nero, 0, .1 + i * .072, -.5, .42, .062, .14, { sm: .006 }); S.box(m.tela, 0, .5, .3, .36, .08, .4, { sm: .03 }); S.box(m.telaio, 0, .05, .3, .07, .45, .07); S.tubo(m.ferro, [[0, 2.08, .25], [0, 1.86, .25]], .006); S.tubo(m.ferro, [[-.56, 1.74, .25], [-.36, 1.85, .25], [.36, 1.85, .25], [.56, 1.74, .25]], .015); S.solido(0, -.1, .32, .72, 2.1); }); }
+const DIVISA = { maglia: '#2b2b2e', pantaloni: '#3a3a3c' };
 export const PALESTRA = {
   l: 10, p: 9, h: 3.3, porta: 1.3, luce: [-1.6, .4], esp: 1.15, amb: .75, aperture: [{ lato: 'f', x: 1.3, w: 1.4, y: 0, h: 2.4, passa: 1 }, { lato: 'f', x: -2.2, w: 4, y: .5, h: 1.95 }],
-  gente: [['T', 'uomo03', 4.42, 1.5, -D, 'braccia_conserte'], ['c1', 'ruolo-padellista_donna', -4.0, 2.6, -D, 'corri_donna', .14], ['c2', 'ruolo-padellista', .75, -3.0, .5, 'stira_braccia']],
-  punti: { titolare: [4.42, 1.5, -D], banco: [3.2, 1.5, D], bilanciere: [-1.7, -1.55, 0, [-.35, 1.75, 1.05], [-1.6, 1.35, -1.5], 50], sacco: [3.0, -1.72, PI, [1.35, 1.75, -.35], [3.0, 1.35, -2.05], 50], corsa: [-3.95, 1.05, -D, [-2.35, 1.7, -.65], [-3.95, 1.05, 1.0], 52, { alto: .14, esci: [-2.6, 1.05] }] },
+  /** Andrea e Francesco, tutti e due in sala (al bancone non c'e' nessuno): nomi veri col loro consenso, aspetto inventato */
+  gente: [['T', 'uomo02', -1.0, 1.55, .6, 'braccia_conserte', 0, { tinte: { ...DIVISA, capelli: '#241a15' } }], ['s', 'uomo06', .95, -.75, .15, 'fermo', 0, { nome: 'Francesco', tinte: { ...DIVISA, capelli: '#3a271c' } }], ['c1', 'ruolo-padellista_donna', -4.0, 2.6, -D, 'corri_donna', .14], ['c2', 'ruolo-padellista', .75, -3.0, .5, 'stira_braccia']],
+  /** chi segue in sala: un consiglio diverso ogni volta, poi si sceglie l'esercizio */
+  aiuto: { punto: 'istruttore', nome: 'Francesco', frasi: ['Al bilanciere lascia quando sei nella fascia verde. A metà il peso si pianta, poi scappa via: non farti fregare.', 'Al sacco guarda la luce, non le mani. Se è rossa, guardia alta e non colpire.', 'Sul tapis roulant non rincorrere il ritmo: quando sta per cambiare, cambia anche tu.', 'Poco ma spesso: con la Forma fisica alta corri di più senza stancarti.'] },
+  punti: { istruttore: [1.1, .2, PI], titolare: [-1.0, 1.55, .6], banco: [-.42, 2.4, PI + .6], bilanciere: [-1.7, -1.55, 0, [-.35, 1.75, 1.05], [-1.6, 1.35, -1.5], 50], sacco: [3.0, -1.72, PI, [1.35, 1.75, -.35], [3.0, 1.35, -2.05], 50], corsa: [-3.95, 1.05, -D, [-2.35, 1.7, -.65], [-3.95, 1.05, 1.0], 52, { alto: .14, esci: [-2.6, 1.05] }] },
   chiede: 'come ti alleni oggi?', /** gli esercizi: [punto, id dell'attivita', scritta] */
   giochi: [['bilanciere', 'bilanciere', 'Allenati col bilanciere'], ['sacco', 'sacco', 'Allenati al sacco'], ['corsa', 'corsa', 'Corri sul tapis roulant']],
   fa(S) {
