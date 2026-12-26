@@ -175,7 +175,7 @@ const _M = new THREE.Matrix4(), _C = new THREE.Color(), _S = new THREE.Vector3()
 /** mette i pezzi della casa nei lotti; ritorna le luci dei lampioni a muro */
 export function monta(c, lotti, M, chiave) {
   const lumi = []; for (const p of c.pezzi) {
-    if (p.tetto) { _M.makeRotationY(p.r).setPosition(p.wx, p.y, p.wz); lotti.metti(p.m, _M, _C.setRGB(1, 1, 1), chiave); continue; } const w = p.w; _M.makeRotationY(Math.atan2(w.nx, w.nz) + (p.a || 0)); if (p.sx) _M.scale(_S.set(p.sx, p.sy, p.bal ? 1 : Math.min(1.3, Math.max(.8, p.sx)))); _M.setPosition(w.x + w.dx * p.x + w.nx * p.z, p.y, w.z + w.dz * p.x + w.nz * p.z);
+    if (p.tetto) { _M.makeRotationY(p.r).setPosition(p.wx, p.y, p.wz); lotti.metti(p.m, _M, _C.setRGB(1, 1, 1), chiave); continue; } const w = p.w; _M.makeRotationY(Math.atan2(w.nx, w.nz) + (p.a || 0)); if (p.sx) _M.scale(_S.set(p.sx, p.sy ?? 1, p.bal ? 1 : Math.min(1.3, Math.max(.8, p.sx)))); _M.setPosition(w.x + w.dx * p.x + w.nx * p.z, p.y, w.z + w.dz * p.x + w.nz * p.z);
     let t = p.t || UNO; if (p.m === 'numero_civico') t = civico(p.n ?? 1 + (c.u.id * 7) % 60); else if (M[p.m].scritta) t = cella(p.k ?? (p.m === 'vetrina_porta' ? APERTO : c.qn ?? APERTO));
     const acc = p.luce && accesa(c, p) ? 1 : p.ins ? .9 : 0; _C.setRGB(t[0], t[1], t[2]); lotti.metti(p.m, _M, _C, chiave, acc); if (p.lume) { const l = M[p.m].luce; lumi.push([w.x + w.dx * p.x + w.nx * l[2], p.y + l[1], w.z + w.dz * p.x + w.nz * l[2]]); }
   } return lumi;
