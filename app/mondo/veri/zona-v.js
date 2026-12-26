@@ -38,9 +38,9 @@ export default {
     { tipo: 'intonaco', h: 1.15, p: [P(7.8, FV), P(12.5, FV), P(12.5, 6.2)], tinta: BIANCO }, { tipo: 'vasi', sopra: 1.15, p: [P(7.95, FV), P(12.4, FV)] },
     { tipo: 'intonaco', h: 1.15, p: [P(11.4, 1.15), P(11.4, 5.9)], tinta: BIANCO, cappello: 'pietra' },
   ],
-  alberi: [['oleandro', ...P(12, 1.8), .75], ['cespuglio', ...P(12, 2.8), .9], ['oleandro', ...P(12, 3.8), .7], ['cespuglio', ...P(12, 4.9), .9], ['leccio', ...P(-6.2, 6.6), .95], ['yucca', ...P(.3, 6.4), .9], ['yucca', ...P(1.55, 6.65), .75]],
+  alberi: [['oleandro', ...P(12, 1.8), .75], ['cespuglio', ...P(12, 2.8), .9], ['oleandro', ...P(12, 3.8), .7], ['cespuglio', ...P(12, 4.9), .9], ['leccio', ...P(-6.4, 6.4), 1.35], ['yucca', ...P(.3, 6.4), .9], ['yucca', ...P(1.55, 6.65), .75]],
   oggetti: [...posto(1.3, 2.7, 'tavolo_tondo', .82), ['sedia_intreccio', ...P(.48, 2.7), 347], ['sedia_intreccio', ...P(2.12, 2.7), 167], ...posto(1.2, 4.7), ...[6.6, 8.5, 10.4].flatMap(u => [...posto(u, 2.3), ...posto(u, 4.55)]),
     ['lampada_terra', ...P(.35, 1.5), 0], ['lampada_terra', ...P(10.95, 1.4), 0], ['lampada_terra', ...P(7.55, 6.4), 0], ['fioriera', ...P(2.55, 1.45), F],
-    ['colonna_bianca', ...P(-.05, 1.45), F], ['colonna_bianca', ...P(5.95, 1.45), F], ['colonna_bianca', ...P(12.45, 7), F], ['cancelletto_traforato', ...P(2.2, 6.62), 347], ['palo_cemento', ...P(-.1, 7.75), F], ['palo_cemento', ...P(.75, 7.7), F], ['palo_luce_legno', -27.3, 132, 0]],
+    ['colonna_bianca', ...P(-.05, 1.45), F], ['colonna_bianca', ...P(5.95, 1.45), F], ['colonna_bianca', ...P(12.45, 7), F], ['cancelletto_traforato', ...P(2.2, 6.62), 347], ['palo_cemento', ...P(-.1, 7.75), F], ['palo_cemento', ...P(.75, 7.7), F], ['lampione_alto', -26.6, 131.7, 90]],
   via: { oggetti: [pol(-16, 12.9, -.3, 8.4)], alberi: [pol(-16, 12.9, -.3, 8.4)], muri: [pol(-16, 12.9, -.3, 8.4)] },
 };
