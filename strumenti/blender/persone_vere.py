@@ -33,7 +33,7 @@ T = {k: trova(k) for k in ('body_color', 'body_normal', 'body_specular', 'head_c
 if VR: T.update({k + '_color': [VR[k]] for k in ('head', 'body') if VR.get(k)})
 L = lato; celle = {'body': (0, 0, L, L), 'head': (L, 0, L, L)}; W, H = 2 * L, L # in pixel dal basso
 op = leggi(T['opacity_color'][0]) if T['opacity_color'] else None
-if op is not None and VR and VR.get('ciocche'): l_ = op[..., :3].mean(-1); op[..., :3] = np.array(VR['ciocche'], 'f4') * np.clip(l_ / np.median(l_[op[..., 3] > .5]), .35, 2.4)[..., None] ** 1.2 # ciocche dello stesso colore della testa
+if op is not None and VR and VR.get('ciocche'): l_ = op[..., :3].mean(-1); op[..., :3] = np.array(VR['ciocche'], 'f4') * np.clip(l_ / np.median(l_[op[..., 3] > .5]), .35, 2.4)[..., None] ** VR.get('ciocche_forza', 1.2) # ciocche dello stesso colore della testa
 if op is not None: celle['opacity'] = (W, 0, L // 2 if op.shape[1] < op.shape[0] else L, L); W += celle['opacity'][2]
 altre = sorted(k[:-6] for k in nomi_ if k.endswith('_color') and k[:-6] not in ('body', 'head', 'opacity'))
 for i, k in enumerate(altre): celle[k] = (W + (i // 2) * (L // 2), (i % 2) * (L // 2), L // 2, L // 2)

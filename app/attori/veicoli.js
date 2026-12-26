@@ -16,7 +16,8 @@ export class Veicolo {
 }
 export async function creaVeicoli(G) {
   const S = await schede(), M = { G, S, tutti: [], occupati: new Map(), usati: new Set(), ultimo: 0 };
-  M.crea = (nome, x, z, r, o = {}) => { const v = new Veicolo(M, nome, S[nome], x, z, r, { tinta: S[nome].tinte?.[Math.floor(caso(x * 3.1 + z) * S[nome].tinte.length)], ...o }); M.tutti.push(v); v.pronta = AutoVista.crea(nome, v.tinta).then(a => { if (v.morta) { a.via(); return v; } v.vista = a; a.g.position.copy(v.pos); a.g.quaternion.copy(v.q); G.scena.add(a.g); a.livello(1); M.livelli(v); return v; }).catch(e => { console.warn('auto', nome, e.message); v.via(); }); return v; };
+  /** il colore si decide qui una volta per tutte e resta scritto nell'auto (cosi si salva). La Toro nasce sempre gialla: cambia solo dal carrozziere */
+  M.crea = (nome, x, z, r, o = {}) => { const T = S[nome].tinte, v = new Veicolo(M, nome, S[nome], x, z, r, { ...o, tinta: o.tinta ?? (nome === 'toro' ? T[0] : T?.[Math.floor(caso(x * 3.1 + z) * T.length)]) }); M.tutti.push(v); v.pronta = AutoVista.crea(nome, v.tinta).then(a => { if (v.morta) { a.via(); return v; } v.vista = a; a.g.position.copy(v.pos); a.g.quaternion.copy(v.q); G.scena.add(a.g); a.livello(1); M.livelli(v); return v; }).catch(e => { console.warn('auto', nome, e.message); v.via(); }); return v; };
   M.livelli = v => { const d = v.dist = Math.hypot(v.pos.x - G.fuoco.x, v.pos.z - G.fuoco.z); if (v.vista) v.vista.livello(v === G.giocatore?.auto || d < (G.q.autoVicino || 26) ? 0 : d < (G.q.autoLontano || 320) ? 1 : 2); return d; };
   /** veicolo piu vicino a cui si puo salire: distanza dalla sagoma */
   M.vicina = (p, R = 3.4, f) => { let m = R, b = null; for (const v of M.tutti) { if (!v.vista || v.occupante === G.giocatore || (f && !f(v))) continue; if (Math.abs(v.pos.y - p.y) > 3) continue; const d = M.distanza(v, p); if (d < m) { m = d; b = v; } } return b; };
