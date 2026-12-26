@@ -84,7 +84,7 @@ export const ATTIVITA = [
   {"n": "SALA GIOCHI", "t": "giochi", "s": "BILIARDO E FLIPPER", "civ": "", "via": "Corso Repubblica", "casa": 909, "muro": 3, "x": 3.95, "l": 3, "p": [-213.3, -241.2], "r": -1.596},
   {"n": "SAPORI & TRADIZIONI", "t": "alimentari", "s": "GASTRONOMIA ALIMENTARI", "civ": "10", "via": "Via Giulio Cesare", "casa": 1529, "muro": 6, "x": 5.8, "l": 3.2, "p": [-61.8, 34.4], "r": -2.925},
   {"n": "SP PARRUCCHIERI", "t": "capelli", "s": "PARRUCCHIERE", "civ": "22", "via": "Via Giuseppe Garibaldi", "casa": 1395, "muro": 3, "x": 3.8, "l": 3.2, "p": [-114.3, -285.5], "r": -1.622},
-  {"n": "SPEED BIKE", "t": "negozio", "s": "BICICLETTE", "civ": "21", "via": "Corso Repubblica", "casa": 396, "muro": 2, "x": 3.48, "l": 4.4, "p": [-216.5, -326.0], "r": 1.488},
+  {"n": "SPEED BIKE", "t": "negozio", "s": "BICICLETTE", "civ": "21", "via": "Corso Repubblica", "casa": 396, "muro": 2, "x": 5.2, "l": 2, "p": [-216.4, -327.7], "r": 1.488},
   {"n": "STILCASA ARREDAMENTI", "t": "arredo", "s": "ARREDAMENTO", "civ": "", "via": "Via Roma", "casa": 2545, "muro": 1, "x": 6.35, "l": 4.6, "p": [205.2, -232.9], "r": 0.011},
   {"n": "STILE R", "t": "capelli", "s": "PARRUCCHIERE", "civ": "10", "via": "Via Alessandro Manzoni", "casa": 978, "muro": 1, "x": 1.85, "l": 3.2, "p": [-133.4, -106.8], "r": 1.811},
   {"n": "STUDIO DENTISTICO SERGIO", "t": "studio", "s": "DENTISTA", "civ": "", "via": "Via dello Sport", "casa": 2832, "muro": 1, "x": 6.79, "l": 3.2, "p": [268.9, -46.5], "r": -3.122},
