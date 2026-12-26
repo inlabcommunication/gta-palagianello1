@@ -1,0 +1,24 @@
+// Frasi corte per scrivere le case dalle foto: ogni frase dice una cosa del muro (una porta, un balcone…) e muro(...) le mette insieme. x si legge da sinistra guardando la casa dalla strada.
+import { palazzo, pf, bal, T } from './mani.js';
+export const BR = '#6e3f2e', NE = '#2f2f31', GRI = '#a3a7a6', VE = '#3f5a48', BI = '#e9e6df';
+/** mette insieme le frasi: gli elenchi si sommano, il resto vale l'ultimo */
+export const muro = (...L) => { const o = {}; for (const e of L.flat()) for (const k in e) o[k] = Array.isArray(e[k]) && Array.isArray(o[k]) ? [...o[k], ...e[k]] : e[k]; return o; };
+const f = (...v) => ({ fori: [v] }), z = (...v) => ({ pezzi: [v] });
+export const porta = (x, t = BR, o) => f('porta_pannelli', x, 0, { l: .95, h: 2.3, tinta: t, ...o }), vetri = (x, t = BI, o) => f('porta_vetri', x, 0, { l: 1.1, h: 2.3, tinta: t, ...o }), arco = (x, t = BR, o) => f('portone_arco', x, 0, { l: 1.4, h: 2.8, tinta: t, ...o }), box = (x, t = GRI, l = 2.4, h = 2.4, o) => f('garage', x, 0, { l, h, tinta: t, ...o }), saraci = (x, t = GRI, l = 2.4, h = 2.5) => f('saracinesca', x, 0, { l, h, tinta: t }), ferro = (x, t = '#8d9192', l = 1.6, h = 2.3) => f('portone_ferro', x, 0, { l, h, tinta: t }), vetrina = (x, l = 2.2, o) => f('vetrina_alluminio', x, 0, { l, h: 2.5, ...o });
+export const fin = (x, p = 0, t = BR, o) => f('fin_persiane', x, p, { l: .95, h: 1.4, tinta: t, ...o }), vetro = (x, p = 0, t = BI, o) => f('fin_vetro', x, p, { l: .95, h: 1.3, tinta: t, ...o }), buco = (x, p = 0, o) => f('finestrino', x, p, { l: .5, h: .5, ...o }), nastro = (x, p = 0, l = 1.5, o) => f('fin_nastro', x, p, { l, h: 1.1, ...o }), grata = (x, p = 0, t = NE, o) => f('finestra_inferriata', x, p, { l: 1, h: 1.3, tinta: t, ...o }), tapp = (x, p = 0, t = '#d3cfc6', o) => f('finestra_tapparella', x, p, { tinta: t, ...o });
+/** porta-finestra col suo balconcino: l = larghezza del balcone; se x e' un elenco il balcone e' uno solo, lungo da da a a */
+export const balcone = (x, p = 1, { t = BR, l = 2.2, d = .8, ring = 'dritta', ferro: c = NE, mod = 'pf_persiane', da, a, soletta = '#ded6c8', ...o } = {}) => { const X = [].concat(x); return { fori: [pf(x, p, mod, { tinta: t })], balconi: da != null ? [bal(da, a, p, { d, ring, tinta: c, soletta, ...o })] : X.map(q => bal(+(q - l / 2).toFixed(2), +(q + l / 2).toFixed(2), p, { d, ring, tinta: c, soletta, ...o })) }; };
+/** balcone in muratura */
+export const pieno = (x, p, t, o = {}) => balcone(x, p, { d: 1.1, ring: 0, soletta: t, pieno: { h: .95, tinta: t }, ...o });
+export const clima = (x, y = 3.6) => z('condizionatore', x, y, {}), pluv = (...x) => ({ pluviali: x }), posta = (x, y = 1.3) => z('posta', x, y, {}), lanterna = (x, y = 3.6) => z('lampione_muro', x, y, {}), conta = (x, y = 1) => z('contatore', x, y, {}), panni = (x, y) => z('panni_stesi', x, y, {}), vaso = (...x) => ({ pezzi: x.map(q => ['vaso_grande', q, 'terra', {}]) }), fiori = (x, y) => z('balcone_fiori', x, y, {});
+/** tettuccio di tegole sopra una porta o una finestra; striscia in rilievo; pezzo di muro d'altro colore */
+export const coppo = (x, y, l = 1.4, t = '#a4553d') => ({ fasce: [[+(x - l / 2).toFixed(2), +(x + l / 2).toFixed(2), y, y + .12, { tinta: t, sp: .38 }]] }), riga = (a, b, y0, y1, tinta, sp = .05, o) => ({ fasce: [[a, b, y0, y1, { tinta, sp, ...o }]] }), pezzo = (da, a, y0, y1, tinta, o) => ({ tratti: [{ da, a, y0, y1, tinta, zoccolo: 0, ...o }] });
+/** cornice colorata piatta attorno a una finestra (x = centro, y = base) */
+export const quadro = (x, y, l, h, t, s = .16) => ({ fasce: [[x - l / 2 - s, x - l / 2, y - s, y + h + s, { tinta: t, sp: .04 }], [x + l / 2, x + l / 2 + s, y - s, y + h + s, { tinta: t, sp: .04 }], [x - l / 2 - s, x + l / 2 + s, y + h, y + h + s, { tinta: t, sp: .04 }], [x - l / 2 - s, x + l / 2 + s, y - s, y, { tinta: t, sp: .04 }]].map(q => q.map(v => typeof v === 'number' ? +v.toFixed(2) : v)) });
+/** scalini davanti a una porta rialzata: x, quanto e' alta la soglia */
+export const gradini = (x, H, l = 1.6, t = '#d8d0c2') => ({ fasce: Array.from({ length: Math.round(H / .3) }, (_, i, n = Math.round(H / .3)) => [+(x - l / 2).toFixed(2), +(x + l / 2).toFixed(2), 'terra', +(H * (n - i) / n).toFixed(2), { tinta: t, sp: +(.3 * (i + 1)).toFixed(2) }]) });
+/** le case basse e bianche del centro */
+export const vecchia = (piani, tinta, muri, o = {}) => palazzo(muri, { piani, tinta, tetto: 'piano', sporco: .35, persiana: BR, porta: BR, ringhiera: NE, soletta: '#ded6c8', zoccolo: T(.8, '#d8ccb6'), cornicione: [1, '#efebe0'], torrino: false, pt: piani > 1 ? 3.7 : 4.4, pi: 3.4, par: .4, ...o });
+/** le palazzine degli anni settanta e ottanta */
+export const nuova = (piani, tinta, muri, o = {}) => palazzo(muri, { piani, tinta, tetto: 'piano', sporco: .22, persiana: BR, porta: BR, ringhiera: NE, soletta: '#e2dcd0', zoccolo: T(.8, '#d6cbb8'), torrino: false, pt: 3.4, pi: 3.1, par: .5, ...o });
+export { T };

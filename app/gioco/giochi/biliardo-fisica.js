@@ -1,12 +1,16 @@
-// Il biliardo senza disegni: bilie che scivolano, rotolano, si urtano, rimbalzano sulle sponde e cadono in buca; le regole della palla 8 con quattro piene e quattro spezzate; chi gioca contro di noi.
-// Campo: x lungo (-X..X), z corto (-Z..Z), metri. Bilia: {n, x,z, vx,vz (velocita'), ux,uz (rotolamento), giu}. n: 0 bianca, 1-4 piene, 8 nera, 9-12 spezzate.
-export const X = 1.12, Z = .56, R = .0286, PASSO = 1 / 300, FORTE = 5.4, PIENE = [1, 2, 3, 4], SPEZZATE = [9, 10, 11, 12];
+// Il biliardo senza disegni: bilie che scivolano, rotolano, si urtano, rimbalzano sulle sponde e cadono in buca; le regole all'americana (sette piene, sette mezze e la nera per ultima); chi gioca contro di noi.
+// Campo: x lungo (-X..X), z corto (-Z..Z), metri. Bilia: {n, x,z, vx,vz (velocita'), ux,uz (rotolamento), giu}. n: 0 bianca, 1-7 piene, 8 nera, 9-15 mezze.
+export const X = 1.12, Z = .56, R = .0286, PASSO = 1 / 300, FORTE = 5.4, PIENE = [1, 2, 3, 4, 5, 6, 7], MEZZE = [9, 10, 11, 12, 13, 14, 15];
 const G9 = 9.81, STRISCIA = .2 * G9, ROTOLA = .17, URTO = .95, SPONDA = .76, FERMA = .012, CC = .078, MC = .064;
 /** le sei buche: centro e raggio di cattura */ export const BUCHE = [[-1, -1], [0, -1], [1, -1], [-1, 1], [0, 1], [1, 1]].map(([a, b]) => ({ x: a * (X + .02), z: b * (Z + (a ? .02 : .034)), r: a ? .062 : .056, mira: { x: a * (X - .012), z: b * (Z - (a ? .012 : -.012)) } }));
 /** gli spigoli delle sponde ai lati delle buche */ const SPIGOLI = []; for (const a of [-1, 1]) for (const b of [-1, 1]) SPIGOLI.push([a * (X - CC), b * Z], [a * X, b * (Z - CC)], [a * MC, b * Z]);
 export const bilia = (n, x, z) => ({ n, x, z, vx: 0, vz: 0, ux: 0, uz: 0, giu: false });
-/** il rombo: nera al centro, piene e spezzate mescolate; la bianca dall'altra parte */
-export function rombo(caso = Math.random) { const d = R * 2 + .0004, h = d * .866, l = []; [1, 2, 3, 2, 1].forEach((n, i) => { for (let j = 0; j < n; j++) l.push([.5 + i * h, (j - (n - 1) / 2) * d]); }); const al = [...PIENE, ...SPEZZATE].map(n => [caso(), n]).sort((a, b) => a[0] - b[0]).map(a => a[1]); return [bilia(0, -.62, 0), ...l.map(([x, z], i) => bilia(i === 4 ? 8 : al.pop(), x, z))]; }
+/** il triangolo: nera al centro, una piena e una mezza agli angoli, le altre mescolate; la bianca dall'altra parte */
+export function rombo(caso = Math.random) {
+  const d = R * 2 + .0004, h = d * .866, l = []; for (let i = 0; i < 5; i++) for (let j = 0; j <= i; j++) l.push([.5 + i * h, (j - i / 2) * d]);
+  const al = [...PIENE, ...MEZZE].map(n => [caso(), n]).sort((a, b) => a[0] - b[0]).map(a => a[1]); al.splice(4, 0, 8); if (al[10] < 8 === al[14] < 8) { const k = al.findIndex((n, i) => i < 10 && n !== 8 && n < 8 !== al[14] < 8); [al[k], al[14]] = [al[14], al[k]]; }
+  return [bilia(0, -.62, 0), ...l.map(([x, z], i) => bilia(al[i], x, z))];
+}
 export const copia = B => B.map(b => ({ ...b })), ferme = B => B.every(b => b.giu || !(b.vx || b.vz || b.ux || b.uz));
 /** un passo di tempo; e = {prima, buca:[], sponde, botte:[]} si riempie con quello che succede */
 export function passo(B, dt, e) {
@@ -26,7 +30,7 @@ export const colpisci = (B, a, f) => { const v = .35 + f ** 1.35 * (FORTE - .35)
 export function prova(B, a, f, max = 12) { const C = copia(B), e = { prima: null, buca: [], sponde: 0 }; colpisci(C, a, f); for (let t = 0; t < max && !ferme(C); t += PASSO) passo(C, PASSO, e); e.B = C; return e; }
 /** la bianca rientra sul suo punto, o appena accanto se e' occupato */
 export function rimetti(B, n = 0, x0 = -.62) { const b = B.find(b => b.n === n), libero = (x, z) => B.every(q => q === b || q.giu || Math.hypot(q.x - x, q.z - z) > 2 * R + .002); for (let i = 0; i < 200; i++) { const x = x0 + (i % 9 - 4) * .03 * Math.min(1, i), z = Math.ceil(i / 2) * .021 * (i % 2 ? 1 : -1); if (Math.abs(z) < Z - .05 && libero(x, z)) { Object.assign(b, { x, z, vx: 0, vz: 0, ux: 0, uz: 0, giu: false, h: null }); return b; } } Object.assign(b, { x: x0, z: 0, vx: 0, vz: 0, ux: 0, uz: 0, giu: false }); return b; }
-/** quante ne restano a un gruppo ('p' piene, 's' spezzate) */
+/** quante ne restano a un gruppo ('p' piene, 's' mezze) */
 export const restano = (B, g) => B.filter(b => !b.giu && (g === 'p' ? b.n > 0 && b.n < 8 : b.n > 8)).length, suo = (n, g) => (g === 'p' ? n > 0 && n < 8 : g === 's' ? n > 8 : n > 0 && n !== 8);
 /** quali bilie si possono toccare per prime */
 export const buone = (B, g) => { const l = B.filter(b => !b.giu && suo(b.n, g)); return l.length ? l : B.filter(b => !b.giu && b.n === 8); };
@@ -55,5 +59,9 @@ export function* pensa(B, g, spacca) {
   if (spacca) return { a: (Math.random() - .5) * .012, f: .97, sicuro: true }; const L = candidati(B, g).slice(0, 7); let m = null; for (const c of L) for (const [k, da] of [[1, 0], [1.25, 0], [.85, 0], [1, .004], [1, -.004]]) { const f = Math.min(1, c.f * k), a = c.a + da, e = prova(B, a, f), v = voto(B, e, g) - c.costo * .22; if (!m || v > m.v) m = { a, f, v, sicuro: v > 2 }; yield; if (v > 3 && k === 1) break; } if (m?.v > 2) return m;
   /* niente di facile: si cerca un tocco buono, anche di sponda */ for (let i = 0; i < 70; i++) { const l = buone(B, g), b = l[i % l.length], a = i < l.length * 4 ? Math.atan2(b.z - B[0].z, b.x - B[0].x) + (Math.floor(i / l.length) - 1.5) * .02 : Math.random() * 6.283, f = .25 + (i % 5) * .13, e = prova(B, a, f), v = voto(B, e, g); if (!m || v > m.v) m = { a, f, v, sicuro: v > 2 }; if (i % 2) yield; if (v > 3) break; } return m;
 }
+/** palla in mano dopo un fallo: sposta la bianca in x,z scostandola dalle altre e senza uscire dal panno */
+export function sposta(B, x, z) { const b = B[0], lx = X - R - .003, lz = Z - R - .003, dentro = () => { x = Math.max(-lx, Math.min(lx, x)); z = Math.max(-lz, Math.min(lz, z)); }; dentro(); for (let i = 0; i < 12; i++) { let ok = true; for (const q of B) { if (q === b || q.giu) continue; const dx = x - q.x, dz = z - q.z, d = Math.hypot(dx, dz); if (d >= 2 * R + .001) continue; ok = false; const k = 2 * R + .002; x = q.x + (d > 1e-6 ? dx / d : 1) * k; z = q.z + (d > 1e-6 ? dz / d : 0) * k; dentro(); } if (ok) break; } Object.assign(b, { x, z, vx: 0, vz: 0, ux: 0, uz: 0, giu: false, h: null }); return b; }
+/** dove la mette chi gioca contro: fra tanti punti quello col tiro piu' facile */
+export function scegli(B, g, n = 60) { let m = null; for (let i = 0; i < n; i++) { const { x, z } = sposta(B, (Math.random() * 2 - 1) * X, (Math.random() * 2 - 1) * Z), c = candidati(B, g)[0]?.costo ?? 99; if (!m || c < m.c) m = { x, z, c }; } sposta(B, m.x, m.z); return m; }
 /** l'errore di mano: s = sbandamento in radianti */
 export const campana = () => { let s = 0; for (let i = 0; i < 6; i++) s += Math.random(); return (s - 3) / .7071; };

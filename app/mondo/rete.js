@@ -1,8 +1,9 @@
 // La rete delle strade vere: per il navigatore, il traffico, i pedoni, i lampioni e i cartelli.
-import { pacco } from '../motore/caricatore.js'; import { POSTI, bussola } from './veri/indice.js';
+import { pacco } from '../motore/caricatore.js'; import { POSTI, bussola, sgombro } from './veri/indice.js';
 export async function creaRete(T) {
   const R = await pacco('mondo/rete'), nodi = R.nodi.map(([x, z]) => ({ x, z, y: T.suolo(x, z), archi: [] })), TIPO = { mot: 'autostrada', pri: 'statale', ter: 'principale', sec: 'principale', res: 'via', unc: 'campagna', ser: 'servizio', liv: 'vicolo', ped: 'pedonale' };
   const archi = R.archi.map(([a, b, m, c, mar, ow, so, v, n, ponte, k, cl], i) => {
+    if (k === 'pri' && !ow && c < 6) c = 9.25; // la Statale prima del ponte: la carta la misura stretta, ma ha due corsie come il resto (il suolo e' in zona-ro.js)
     const p = [[nodi[a].x, nodi[a].z]]; for (let q = 0; q < m.length; q += 2) p.push([m[q], m[q + 1]]); p.push([nodi[b].x, nodi[b].z]); const s = [0]; for (let q = 1; q < p.length; q++) s.push(s[q - 1] + Math.hypot(p[q][0] - p[q - 1][0], p[q][1] - p[q - 1][1]));
     const A = { i, a, b, p, s, l: s.at(-1), c, m: mar, ow, so, v, n, ponte: !!ponte, k: TIPO[k] || 'via', cl }; nodi[a].archi.push(A); if (b !== a) nodi[b].archi.push(A); return A;
   });
@@ -32,5 +33,5 @@ export async function creaRete(T) {
     if (fine < 0) return [[da.x, da.z], [a.x, a.z]]; const r = []; let i = fine; const catena = []; while (i >= 0) { const [d, A] = da_.get(i); catena.push([i, A, d]); i = d; } catena.reverse(); for (const [n, A, d] of catena) { const pts = d < 0 ? tratto(P.arco, P.d, n === P.arco.b ? P.arco.l : 0) : tratto(A, A.a === d ? 0 : A.l, A.a === d ? A.l : 0); r.push(...pts); } r.push(...tratto(Q.arco, fine === Q.arco.a ? 0 : Q.arco.l, Q.d)); return r.map(p => [p.x, p.z]);
   }
   const nodoPedone = (x, z, R = 1) => { let m = 1e9, b = -1; const i = Math.floor(x / G), j = Math.floor(z / G); for (let a = -R; a <= R; a++) for (let c = -R; c <= R; c++) for (const n of gp.get((i + a) + ',' + (j + c)) || []) { const d = Math.hypot(pn[n].x - x, pn[n].z - z); if (d < m) { m = d; b = n; } } return b; };
-  return { nodi, archi, lungo, pn, pe, zebre: R.zebre.filter(q => (q[1] + q[3]) / 2 < 1230) /* fuori paese niente strisce */, posti: [...R.posti, ...POSTI.map(([x, z, g]) => [x, z, bussola(g), -1])] /* prima quelli della carta, poi quelli visti nelle foto */, vicina, bianche: BIANCHE, percorso, nodoPedone, nomeVia: (x, z) => { const v = vicina(x, z, 1, A => A.n); return v && v.dist < 22 ? v.arco.n : ''; } };
+  return { nodi, archi, lungo, pn, pe, zebre: R.zebre.filter(q => (q[1] + q[3]) / 2 < 1230 && !sgombro('zebre', (q[0] + q[2]) / 2, (q[1] + q[3]) / 2)) /* fuori paese niente strisce */, posti: [...R.posti, ...POSTI.map(([x, z, g]) => [x, z, bussola(g), -1])] /* prima quelli della carta, poi quelli visti nelle foto */, vicina, bianche: BIANCHE, percorso, nodoPedone, nomeVia: (x, z) => { const v = vicina(x, z, 1, A => A.n); return v && v.dist < 22 ? v.arco.n : ''; } };
 }

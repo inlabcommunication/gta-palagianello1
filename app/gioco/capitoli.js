@@ -4,7 +4,9 @@
 // 'amico' = Nico oppure Vito. 'io' = chi gioca. {o|a} = maschile o femminile secondo chi gioca.
 import { posto, puntoLibero, strada } from './luoghi.js'; import * as Spiega from './spiega.js'; import { vestiDiram } from './furgone-diram.js';
 const BLU = '#0d3f8f';
-/** l'auto blu di Nico: e' della storia finche' non viene regalata, poi e' quella del giocatore, ovunque l'abbia lasciata */
+/** l'auto di Nico e' il Maggiolino cabrio, sempre quello: si usa quello che c'e' gia' in paese (garage.js), portato qui se e' lontano */
+async function autoNico(S, dove) { const p = posto(S.G, dove), L = S.G.veicoli.tutti.filter(v => v.nome === 'maggiolina' && !v.morta), v = L.find(v => v === S.P.auto || v.danni < .7 && Math.hypot(v.pos.x - p.x, v.pos.z - p.z) < 60); if (v) { await v.pronta; return v; } for (const w of L) if (!w.occupante) w.via(); const n = await S.auto('nico', 'maggiolina', dove, { mia: true, tinta: '#a80c12' }); n.simbolo = true; return n; }
+/** la vecchia auto blu che Nico regala: e' della storia finche' non viene regalata, poi e' quella del giocatore, ovunque l'abbia lasciata */
 async function autoBlu(S, dove) { const tue = S.G.veicoli.tutti.find(v => v.prima && !v.morta && v.danni < .7); if (tue && Math.hypot(tue.pos.x - S.P.pos.x, tue.pos.z - S.P.pos.z) < 150) return tue; return S.auto('blu', 'utilitaria', dove, { tinta: BLU }); }
 /** da queste parti o a casa: la persona speciale, oppure Giulia se si e' rimasti amici */
 const speciale = S => S.G.stato.amica || S.mem.festeggiata || 'Giulia', lei = n => n !== 'Luca';
@@ -37,16 +39,16 @@ export const CAPITOLI = [
         await S.strada([['io', 'Consegnati, e sono ancora caldi!']], 3);
       },
       async S => {
-        const a = await S.persona('amico', 'comune', { lato: 2 }), v = await autoBlu(S, 'comune'); await S.incontra(a);
-        await S.parla(S.di([['Nico', 'Grande! Hai appena guadagnato i tuoi primi soldi a Palagianello. Niente male come inizio!'], ['Nico', 'Però immagino che avrai bisogno anche di un posto dove dormire, no? Ti porto alla Masseria Sacramento, da Enrico. Guida tu: la mia macchina è quella blu.']], [['Vito', 'I miei primi soldi a Palagianello! Adesso mi manca solo un posto dove dormire.'], ['Nico', 'Ti porto alla Masseria Sacramento, da Enrico. La macchina blu è la mia: sali, guido io.']]));
-        await S.sali(v, { con: ['amico'], testo: 'Sali sull’auto blu' }); await S.persona('Chef Enrico', 'masseria', { lato: 1.7 });
+        const a = await S.persona('amico', 'comune', { lato: 2 }), v = await autoNico(S, 'comune'); await S.incontra(a);
+        await S.parla(S.di([['Nico', 'Grande! Hai appena guadagnato i tuoi primi soldi a Palagianello. Niente male come inizio!'], ['Nico', 'Però immagino che avrai bisogno anche di un posto dove dormire, no? Ti porto alla Masseria Sacramento, da Enrico. Prendiamo la mia, il Maggiolino rosso: guida tu!']], [['Vito', 'I miei primi soldi a Palagianello! Adesso mi manca solo un posto dove dormire.'], ['Nico', 'Ti porto alla Masseria Sacramento, da Enrico. Prendiamo la mia, il Maggiolino rosso: sali, guido io.']]));
+        await S.sali(v, { con: ['amico'], testo: S.di('Sali sul Maggiolino di Nico', 'Sali sul tuo Maggiolino') }); await S.persona('Chef Enrico', 'masseria', { lato: 1.7 });
         await S.vai('masseria', { auto: v, testo: 'Vai alla Masseria Sacramento', parole: [['Nico', 'La strada più bella è questa: ulivi, muretti a secco e nessuno che suona il clacson.'], ...Spiega.QUIETE, ['amico', S.di('Il navigatore è sulla mappa: segui la linea e ci siamo.', 'Bello, qui. In città mi svegliavo con i clacson.')]] }); await S.scendi();
       },
       async S => {
         await S.persona('amico', 'masseria', { lato: -1.7 }); const e = await S.persona('Chef Enrico', 'masseria', { lato: 1.7 }); await S.incontra(e);
         await S.parla([['Nico', S.di('Enrico! Ti ho portato una persona nuova. È appena arrivata in paese e sta cercando di costruirsi una nuova vita.', 'Enrico! Ti ho portato un nuovo ospite. È appena arrivato in paese e sta cercando di costruirsi una nuova vita.')], ['Chef Enrico', S.di('Benvenut{o|a} alla Masseria Sacramento! Qui puoi stare tranquill{o|a}. C’è la tua stanza, e il parcheggio dove lasciare i tuoi veicoli.', 'Benvenuti alla Masseria Sacramento! C’è posto per tutti e due, e il parcheggio dove lasciare i veicoli.')], ['Chef Enrico', S.di('Torna ogni tanto: qui dormi, ti rimetti in sesto e salvi i progressi. Basta entrare in casa.', 'Tornate ogni tanto: qui si dorme e ci si rimette in sesto.')], !S.ospite && ['Chef Enrico', 'Entra, ti faccio vedere come funziona.']]); if (!S.ospite) await Spiega.casa(S);
         await S.parla([['Chef Enrico', 'E se vuoi lavorare, qui al ristorante c’è sempre bisogno: in cucina o ai tavoli, e ti pago.'],
-          S.di(['Nico', 'Adesso hai un posto dove stare, qualche soldo in tasca e conosci già qualcuno. Ti lascio il mio numero: chiamami quando vuoi. Ci vediamo in giro!'], ['Vito', 'Un posto dove stare, qualche soldo in tasca e conosco già qualcuno. Grazie, Nico: ti chiamo domani!'])]);
+          S.di(['Nico', 'Adesso hai un posto dove stare, qualche soldo in tasca e conosci già qualcuno. Il Maggiolino te lo lascio qui, così domani torni in paese. E ti lascio il mio numero: chiamami quando vuoi!'], ['Vito', 'Un posto dove stare, qualche soldo in tasca e conosco già qualcuno. Grazie, Nico: ti chiamo domani!'])]);
         S.relazione('Chef Enrico', 8, { numero: true }); S.relazione('Nico', 10, { numero: true }); S.aiuto('Dormi in casa, alla Masseria, per salvare la partita.', 8);
       }]
   },
@@ -72,7 +74,7 @@ export const CAPITOLI = [
   },
   // ------------------------------------------------------------------ 3
   {
-    titolo: 'La prima automobile', premio: 30, sotto: 'Ricambi, olio e consegne in furgone', chiama: ['amico', S => S.di(['Girare a piedi è scomodo, eh? Ti lascio la mia vecchia auto blu. Ha qualche problemino: passiamo da DIRAM, conosco le persone giuste.', 'La trovi parcheggiata vicino al Mixò, con le chiavi dentro.'], ['Nico, la tua vecchia auto blu ha un rumore strano. Non è meglio portarla da DIRAM?', 'È parcheggiata vicino al Mixò, con le chiavi dentro.'])],
+    titolo: 'La prima automobile', premio: 30, sotto: 'Ricambi, olio e consegne in furgone', chiama: ['amico', S => S.di(['Girare a piedi è scomodo, eh? Il Maggiolino mi serve, ma in garage ho una vecchia auto blu che non usa nessuno: te la regalo. Ha qualche problemino: passiamo da DIRAM, conosco le persone giuste.', 'La trovi parcheggiata vicino al Mixò, con le chiavi dentro.'], ['Nico, quella vecchia auto blu che tieni in garage ha un rumore strano. Non è meglio portarla da DIRAM?', 'È parcheggiata vicino al Mixò, con le chiavi dentro.'])],
     tappe: [
       async S => { const v = await autoBlu(S, 'mixo'); await S.sali(v, { testo: 'Prendi l’auto blu vicino al Mixò' }); S.strada([['io', 'Qualche problemino, eh? Pare un frullatore.']], 4).catch(() => { }); await S.vai('diram', { auto: v, testo: 'Porta l’auto da DIRAM, da Gianmarco' }); await S.scendi(); },
       async S => {

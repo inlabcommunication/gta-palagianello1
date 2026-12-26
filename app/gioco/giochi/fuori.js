@@ -1,5 +1,5 @@
 // L'elenco dei giochi all'aperto per il registro delle attivita'. Le regole stanno nei file accanto (fuori-*.js).
-import { padel } from './fuori-padel.js'; import { consegne, gara } from './fuori-strada.js'; import { foto, oggetti, rigori } from './fuori-paese.js'; import { biliardo } from './biliardo.js'; import { freccette } from './freccette.js'; import { carte } from './carte.js'; import { cortile } from './cortile.js';
+import { padel } from './fuori-padel.js'; import { consegne, gara } from './fuori-strada.js'; import { foto, oggetti, rigori } from './fuori-paese.js'; import { biliardo, biliardoSala } from './biliardo.js'; import { freccette } from './freccette.js'; import { carte } from './carte.js'; import { cortile } from './cortile.js';
 /** libero = si gioca nel mondo vero, senza la carta del registro: i soldi li da' il registro (consegna). Chi smette prima della fine esce come "annullato" */
 const libero = L => L.map(g => ({ libero: true, ...g, async gioca(G, ctx = {}) { const r = await g.gioca(G, ctx); if (r.chiuso && !r.riuscita) throw Object.assign(new Error('annullata'), { annullato: true, esito: r }); return r; } }));
 export default libero([
@@ -11,7 +11,8 @@ export default libero([
   { id: 'cortile', titolo: 'Biglie e figurine', luogo: 'Sagrato della Madonna delle Grazie', x: .4, z: -511.9, orario: [9, 21], premio: 0, abilita: null, icona: 'stella', testo: 'I bambini giocano sul sagrato: biglie a garro, biglie nel cerchio o figurine con le lettere delle squadre. Chi vince si porta a casa una figurina per l’album.', gioca: cortile },
   { id: 'rigori', titolo: 'Calci di rigore', luogo: 'Campo sportivo', x: 377, z: 46, premio: 10, abilita: 'forma', icona: 'campo', testo: 'Cinque tiri dal dischetto: per vincere servono tre gol.', gioca: rigori },
   /* interno = si gioca dentro il locale: l'invito sta accanto al tavolo (interni.js) */
-  { id: 'biliardo', titolo: 'Biliardo', luogo: 'Mixò Lounge Bar', locale: 'mixo', interno: true, premio: 2, abilita: 'bar', icona: 'trofeo', testo: 'Piene e spezzate contro Mimmo, Franco o Michele. Chi imbuca le sue e poi la nera ha vinto.', gioca: biliardo },
-  { id: 'freccette', titolo: 'Freccette', luogo: 'Mixò Lounge Bar', locale: 'mixo', interno: true, premio: 2, abilita: 'bar', icona: 'trofeo', testo: 'Tre freccette a testa, si scende fino a zero preciso.', gioca: freccette },
+  { id: 'biliardo', titolo: 'Biliardo', luogo: 'Mixò Lounge Bar', locale: 'mixo', interno: true, premio: 2, abilita: 'bar', icona: 'trofeo', testo: 'All’americana, piene contro mezze, con Mimmo, Franco o Michele. Chi imbuca le sue sette e poi la nera ha vinto.', gioca: biliardo },
+  { id: 'biliardo_sala', titolo: 'Biliardo', luogo: 'Sala Giochi', locale: 'salagiochi', interno: true, orario: [9, 3], premio: 4, abilita: 'forma', icona: 'punto', effetti: { socialita: 4 }, testo: 'All’americana, piene contro mezze, con gli amici di Domenico. Chi imbuca le sue sette e poi la nera ha vinto.', gioca: biliardoSala },
+  { id: 'freccette', titolo: 'Freccette', luogo: 'Mixò Lounge Bar', locale: 'mixo', interno: true, premio: 2, abilita: 'bar', icona: 'trofeo', testo: 'Quattro giri da tre freccette: vince chi fa più punti.', gioca: freccette },
   { id: 'carte', titolo: 'Briscola', luogo: 'Mixò Lounge Bar', locale: 'mixo', interno: true, premio: 2, abilita: 'bar', icona: 'trofeo', testo: 'Una partita a briscola al tavolo vicino alla vetrina.', gioca: carte },
 ]);

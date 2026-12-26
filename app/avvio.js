@@ -5,7 +5,7 @@ BASE.url = new URL('risorse/', document.baseURI).href; if (P) QUALITA.alta.textu
 // ---- schermata di caricamento: foto del paese che scorrono piano, consigli, barra che va solo avanti
 const FOTO = ['interfaccia/carica-1.webp', 'interfaccia/carica-2.webp', 'interfaccia/carica-3.webp', 'interfaccia/carica-4.webp'], CONSIGLI = [
   'La partita si salva quando finisci una missione e quando dormi alla Masseria Sacramento.', 'Vicino al MiXò è parcheggiata una Milwaukee Custom. È lì apposta: sali e parti.',
-  'La Stoccarda Turbo e il Toro Furioso passano di rado. Se ne vedi una, non perderla di vista.', 'La Maggiolina rossa senza tetto è perfetta per andare alla gravina al tramonto.',
+  'La Stoccarda Turbo e il Toro Furioso passano di rado. Se ne vedi una, non perderla di vista.', 'Il Maggiolino rosso senza tetto è di Nico, e te lo presta volentieri: sulla mappa è il segno rosso.',
   'Pugni, furti e incidenti si vedono: più combini guai, più Carabinieri ti cercano. Sparisci dalla loro vista e si calmano.', 'Con R in auto cambi stazione radio. Con C cambi inquadratura.',
   'I negozi del paese sono quelli veri, al loro indirizzo: entra e mettiti alla prova.', 'Piante, muretti, pali e case sono solidi. Ai settanta all’ora fanno male.', 'Tieni d’occhio fame ed energia: un caffè aiuta, una cena aiuta di più.'];
 let fatto = globalThis.__FATTO || 0, giroF, giroC;
