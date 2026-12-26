@@ -38,7 +38,7 @@ if op is not None: celle['opacity'] = (W, 0, L // 2 if op.shape[1] < op.shape[0]
 altre = sorted(k[:-6] for k in nomi_ if k.endswith('_color') and k[:-6] not in ('body', 'head', 'opacity'))
 for i, k in enumerate(altre): celle[k] = (W + (i // 2) * (L // 2), (i % 2) * (L // 2), L // 2, L // 2)
 W += (len(altre) + 1) // 2 * (L // 2)
-if VR and (any(VR.get(k) for k in ('grembiule', 'occhiali', 'zaino', 'frangia'))): celle['aggiunte'] = (W, 0, L // 2, L); W += L // 2
+if VR and (any(VR.get(k) for k in ('grembiule', 'occhiali', 'zaino', 'frangia', 'cerchi', 'cravatta'))): celle['aggiunte'] = (W, 0, L // 2, L); W += L // 2
 T.update({f'{k}_{t}': trova(f'{k}_{t}') or (trova(k.replace('_opacity', '') + '_' + t) if t != 'color' else []) for k in altre for t in ('color', 'normal', 'specular')})
 col = np.ones((H, W, 4), 'f4'); nor = np.ones((H, W, 4), 'f4'); nor[..., :3] = (.5, .5, 1); spe = np.full((H, W, 1), .15, 'f4')
 for k in ['body', 'head'] + altre:

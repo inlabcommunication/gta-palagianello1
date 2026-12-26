@@ -1,0 +1,235 @@
+{
+ "dati": "/opt/lavoro/persone/lav/dati_fp01.npz",
+ "trama": "/home/user/microsoft/microsoft-rocketbox/Assets/Avatars/Adults/Female_Party_01/Textures/f010_head_color.tga",
+ "uscita": "/opt/lavoro/persone/visi/mariagrazia/mariagrazia",
+ "foto": [
+  {
+   "punti": "/opt/lavoro/persone/visi/mariagrazia/mariagrazia_g.json",
+   "trama": "/opt/lavoro/persone/visi/mariagrazia/mariagrazia_g.png",
+   "peso": 1,
+   "ovale": 0.9,
+   "dist": 0.9,
+   "solo_viso": 9
+  }
+ ],
+ "opzioni": {
+  "peso_vicini": 1.6,
+  "orecchio": {
+   "uv": [
+    0.195,
+    0.6,
+    0.285,
+    0.745
+   ],
+   "mm": [
+    3,
+    3,
+    -4
+   ],
+   "scala": 1.06
+  },
+  "iride": {
+   "dove": [
+    0.262,
+    0.931,
+    0.019
+   ],
+   "colore": [
+    0.38,
+    0.25,
+    0.16
+   ]
+  },
+  "capelli": [
+   0.6,
+   0.53,
+   0.7
+  ],
+  "pelle": [
+   0.8,
+   0.6,
+   0.5
+  ],
+  "attacco": 0.5,
+  "pelle_uv": [
+   [
+    0.3725,
+    0.1164
+   ],
+   [
+    0.4307,
+    0.099
+   ],
+   [
+    0.5122,
+    0.0931
+   ],
+   [
+    0.617,
+    0.1164
+   ],
+   [
+    0.6519,
+    0.163
+   ],
+   [
+    0.6868,
+    0.2328
+   ],
+   [
+    0.7334,
+    0.2794
+   ],
+   [
+    0.7451,
+    0.3143
+   ],
+   [
+    0.8149,
+    0.3609
+   ],
+   [
+    0.8556,
+    0.4307
+   ],
+   [
+    0.8964,
+    0.4715
+   ],
+   [
+    1.0,
+    0.5122
+   ],
+   [
+    1.0,
+    0.6461
+   ],
+   [
+    0.908,
+    0.6636
+   ],
+   [
+    0.7567,
+    0.7101
+   ],
+   [
+    0.6519,
+    0.7683
+   ],
+   [
+    0.5471,
+    0.8324
+   ],
+   [
+    0.4424,
+    0.8149
+   ],
+   [
+    0.2736,
+    0.7742
+   ],
+   [
+    0.2619,
+    0.6985
+   ],
+   [
+    0.1164,
+    0.6345
+   ],
+   [
+    0.0,
+    0.617
+   ],
+   [
+    0.0,
+    0.5064
+   ],
+   [
+    0.1513,
+    0.4773
+   ],
+   [
+    0.1921,
+    0.4307
+   ],
+   [
+    0.2154,
+    0.291
+   ],
+   [
+    0.2619,
+    0.2503
+   ],
+   [
+    0.2852,
+    0.2212
+   ],
+   [
+    0.3376,
+    0.1513
+   ]
+  ],
+  "non_capelli": [
+   [
+    0,
+    0.61,
+    0.34,
+    1
+   ],
+   [
+    0,
+    0.41,
+    0.145,
+    0.52
+   ]
+  ]
+ },
+ "corpo": {
+  "trama": "/home/user/microsoft/microsoft-rocketbox/Assets/Avatars/Professions/Pilot_Female_01/Textures/f168_body_color.tga",
+  "pelle_zone": [
+   [
+    0,
+    0.73,
+    0.2,
+    1
+   ],
+   [
+    0.8,
+    0.73,
+    1,
+    1
+   ]
+  ],
+  "stoffe": [
+   {
+    "zone": [
+     [
+      0.34,
+      0.29,
+      0.66,
+      0.88
+     ],
+     [
+      0,
+      0.485,
+      1,
+      0.725
+     ],
+     [
+      0.28,
+      0.09,
+      0.72,
+      0.305
+     ]
+    ],
+    "colore": [
+     0.66,
+     0.065,
+     0.07
+    ],
+    "togli_pelle": 0,
+    "contrasto": 1.5
+   }
+  ]
+ }
+}

@@ -32,6 +32,8 @@ def trama_aggiunte(VR, w, h): # colonna sinistra (0..8%): sotto montatura lucida
         a, b, d, e = G['tasca']; q = (U > a) & (U < d) & (v > b + .02 * (1 - np.abs((U - (a + d) / 2) / ((d - a) / 2)))) & (v < e); cu = np.array(G.get('tasca_colore', [.50, .36, .25]), 'f4') * (1 + .10 * rumore(26) + .05 * rumore(5) + .02 * r.normal(0, 1, (h, w)))[..., None]; m = np.minimum(np.minimum(U - a, d - U) * .92, np.minimum(v - b, e - v) * 1.4); cu *= np.where(m < .005, .6, 1)[..., None]; cu = np.where(((np.abs(m - .013) < .002) & (((x + y) // 5) % 3 > 0))[..., None], (.80, .70, .55), cu); c[q, :3] = cu[q]; s[q] = .22
     if VR.get('frangia'): f_ = np.array(VR['frangia'], 'f4') * (1 + .45 * r.normal(0, 1, (1, w)) * np.ones((h, 1)))[..., None].clip(.4, 2); q = (u < .5) & (v > .85) if not G else (u < .07) & (v > .85); c[q, :3] = f_[q]
     if VR.get('toppa'): q = (u > .10) & (u < .98) & (v > .55) & (v < .65); c[q] = (.95, .95, .94, 0) # scritta ritagliata: intorno resta la stoffa
+    if VR.get('cerchi'): q = (u > .6) & (u < .7) & (v > .9); c[q, :3] = VR['cerchi'].get('colore', [.83, .62, .26]); s[q] = .75
+    if VR.get('cravatta'): q = (u > .75) & (v > .55); c[q, :3] = (np.array(VR['cravatta']['colore'], 'f4') * (1 + .05 * rumore(30) + .10 * (((x + y) % 8) < 3))[..., None])[q]; s[q] = .35
     n = (u < .07) & (v <= .85); mo = VR.get('occhiali') or {}; c[n & (v > .5), :3] = np.array(G.get('nastro', VR.get('tela', [.12, .115, .115]))) ; c[n & (v <= .5), :3] = np.array(mo.get('colore', [.045, .045, .05])); s[n & (v <= .5)] = .5; return c, s
 def aggiungi(o, arm, VR, cella, W, H):
     V, _ = punti(o); F = triangoli(o.data); N = normali(V, F); gruppi = [g.name for g in o.vertex_groups]; G = {n: i for i, n in enumerate(gruppi)}; P = np.zeros((len(V), len(gruppi)), 'f4'); cx, cy, cw, ch = cella
@@ -88,6 +90,19 @@ def aggiungi(o, arm, VR, cella, W, H):
             for i in range(nx): a, b = i / (nx - 1), j / (nz - 1); p, n, *_ = alb.ray_cast(Vector((xc + (a - .5) * la, -.5, zc + (b - .5) * al)), Vector((0, 1, 0))); vs.append(np.array(p) + np.array([0, -.0022, 0])); uvs.append((.10 + .88 * a, .55 + .10 * b)); ps.append(vicini(np.array(p)))
         for j in range(nz - 1):
             for i in range(nx - 1): a = k0 + j * nx + i; fs.append((a, a + 1, a + nx + 1, a + nx))
+    if VR.get('cerchi'): # orecchini a cerchio: {dove [x, y, z], raggio}
+        g = VR['cerchi']; testa = np.zeros(len(gruppi)); testa[G['Bip01 Head']] = 1; ra, fi, nn, mm = g.get('raggio', .017), g.get('filo', .0016), 18, 5
+        for s in (1, -1):
+            k0 = len(vs); x_, y_, z_ = g['dove']
+            for i in range(nn):
+                for j in range(mm): a, b = 2 * np.pi * i / nn, 2 * np.pi * j / mm; R_ = ra + fi * np.cos(b); vs.append(np.array([s * (x_ + fi * np.sin(b) + .002 * (1 - np.cos(a))), y_ + R_ * np.sin(a), z_ - ra + R_ * np.cos(a)])); uvs.append((.63 + .04 * i / nn, .93 + .04 * j / mm)); ps.append(testa)
+            fs.extend([(k0 + i * mm + j, k0 + (i + 1) % nn * mm + j, k0 + (i + 1) % nn * mm + (j + 1) % mm, k0 + i * mm + (j + 1) % mm)[::s] for i in range(nn) for j in range(mm)])
+    if VR.get('cravatta'): # nodo sotto il colletto e gamba che scende sul petto: {alto, basso, x}
+        g = VR['cravatta']; alb = BVHTree.FromPolygons([Vector(v) for v in V], [tuple(f) for f in F]); za, zb_, x0 = g.get('alto', 1.43), g.get('basso', 1.08), g.get('x', 0); zz = np.concatenate([np.linspace(za, za - .038, 4), np.linspace(za - .044, zb_ + .03, 14), [zb_]]); la = np.concatenate([[.030, .034, .029, .021], np.linspace(.026, .068, 14), [.004]]); fu = np.concatenate([[.010, .014, .014, .010], np.linspace(.007, .006, 14), [.006]]); toc = []
+        for z in zz: q, *_ = alb.ray_cast(Vector((x0, -.5, z)), Vector((0, 1, 0))); toc.append(q[1] if q else toc[-1])
+        toc = np.array(toc); toc[3:] = np.minimum(toc[3:], np.convolve(np.r_[toc[3], toc[3:], toc[-1]], [1 / 3] * 3, 'valid')); pp = [np.array([x0, y - f, z]) for y, f, z in zip(toc, fu, zz)]
+        for k in (-1, 0, 1): # tre strisce: al centro sporge un filo di piu'
+            nastro([p + np.array([k * l / 3, .0022 * abs(k), 0]) for p, l in zip(pp, la)], [np.array([k * .35, -1, .05])] * len(pp), la / 3 * 1.02, (.85 + .04 * k, .60), [vicini(p) for p in pp], .36)
     if VR.get('occhiali'):
         g = VR['occhiali']; L = np.load(VR['punti'])['P'] + np.array(VR.get('sposta', [0, 0, 0])); ce = [L[[33, 133]].mean(0), L[[362, 263]].mean(0)]; ox = (np.abs(ce[0][0]) + np.abs(ce[1][0])) / 2 + g.get('largo_centro', .002); oz = (ce[0][2] + ce[1][2]) / 2 + g.get('su', -.003); y0 = min(L[[168, 6, 105, 334, 66, 296]][:, 1]) - g.get('avanti', .004); a, b, e = g.get('mezza', [.027, .0205, 4.2]); sp = g.get('spessore', [.0055, .0032]); pr = .0042; testa = np.zeros(len(gruppi)); testa[G['Bip01 Head']] = 1; nn = 28; q_ = V[(np.abs(V[:, 1] - .002) < .02) & (np.abs(V[:, 2] - (ce[0][2] + ce[1][2]) / 2 - .007) < .02) & (np.abs(V[:, 0]) < .12)]; auto = np.abs(q_[:, 0]).max() + g.get('tempia', .0015); curva = lambda x: y0 + 2.2 * np.maximum(0, np.abs(x) - .012) ** 2
         def pezzo(q, f): k = len(vs); vs.extend(q); uvs.extend([(.02 + .03 * (i % 2), .1 + .3 * i / len(q)) for i in range(len(q))]); ps.extend([testa] * len(q)); fs.extend([tuple(k + i for i in t) for t in f])

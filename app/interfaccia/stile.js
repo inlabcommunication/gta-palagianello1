@@ -120,6 +120,7 @@ position:fixed;inset:0;font:500 calc(var(--z,1)*clamp(13px,.45vw + 1.05vh,24px))
 #gui .toc button{text-shadow:0 1px 3px #000a}#gui .toc button.oro,#gui .toc .az{text-shadow:none}
 /* telefono grande: tutto cio' che contiene e' in em, basta ingrandire il carattere. PC: quasi tutta l'altezza; telefono in piedi: quasi tutta la larghezza; sdraiato: piu' largo, con piu' colonne */
 .tel{font-size:min(1.25em,2.3vh)}
+/* menu di pausa e mappa coprono tutto: il telefono che squilla si nasconde e torna quando si riprende */.tel{isolation:isolate}#gui.in-menu>.tel,#gui.in-mappa>.tel{visibility:hidden;transition:none;pointer-events:none}
 @media (orientation:portrait){#gui.dita .tel:not(:has(.chiam)){font-size:min(4.7vw,2.2vh);width:20em;right:50%!important;margin-right:-10em!important}#gui.dita.in-telefono>.hud .alto-sx.alto-sx{width:min(94vw,30em);max-width:none}#gui.dita.in-telefono>.hud .alto-sx .notifiche{width:100%}#gui.dita.in-telefono>.hud .notifiche .no:not(:last-child){display:none}}
 @media (orientation:landscape){#gui.dita .tel:not(:has(.chiam)){font-size:1.12em;width:min(36em,64vw);height:calc(100% - .6em - var(--st))}#gui.dita .tel:not(:has(.chiam)) .app{grid-template-columns:repeat(6,1fr)}#gui.dita .tel .grande-ora{font-size:2.4em;margin-top:.1em}#gui.dita .tel .giorno{margin-bottom:.4em}#gui.dita .tel .pag .foto{grid-template-columns:repeat(4,1fr)}}
 #gui.dita .tel:has(.chiam){font-size:1em}
