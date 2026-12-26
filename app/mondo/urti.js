@@ -14,13 +14,13 @@ export class Urti {
   togliPezzo(p) { const s = this.pezzi.get(p); if (s) for (const o of [...s]) this.togli(o); this.pezzi.delete(p); }
   /** chiama f(o) una volta per ogni solido vicino al rettangolo */
   vicini(x0, z0, x1, z1, f) { const s = ++this.giro; for (let i = Math.floor(x0 / C); i <= Math.floor(x1 / C); i++) for (let j = Math.floor(z0 / C); j <= Math.floor(z1 / C); j++) { const l = this.g.get(chiave(i, j)); if (l) for (const o of l) if (o.s !== s) { o.s = s; f(o); } } }
-  /** spinge fuori un cerchio (persona) di raggio r alto da y0 a y1. p={x,z}. ritorna quanto e' stato spinto; gradino = altezza che si puo scavalcare camminando */
-  respingi(p, r, y0, y1, gradino = .32, giri = 3) {
+  /** spinge fuori un cerchio (persona) di raggio r alto da y0 a y1. p={x,z}. ritorna quanto e' stato spinto; gradino = altezza che si puo scavalcare camminando; pali = quanto si gira piu' largo attorno ai pali sottili (chi corre allarga braccia e gambe) */
+  respingi(p, r, y0, y1, gradino = .32, giri = 3, pali = 0) {
     let tot = 0; const S = this; for (let g = 0; g < giri; g++) { let mosso = false;
-      S.vicini(p.x - r - .05, p.z - r - .05, p.x + r + .05, p.z + r + .05, o => {
+      const v = r + pali + .05; S.vicini(p.x - v, p.z - v, p.x + v, p.z + v, o => {
         if (o.y1 <= y0 + gradino || o.y0 >= y1) return; let qx, qz, R = r;
         if (o.k === 's') { let t = (p.x - o.x1) * o.dx + (p.z - o.z1) * o.dz; t = t < 0 ? 0 : t > o.l ? o.l : t; qx = o.x1 + o.dx * t; qz = o.z1 + o.dz * t; R += o.r; }
-        else if (o.k === 'c') { qx = o.x; qz = o.z; R += o.r; }
+        else if (o.k === 'c') { qx = o.x; qz = o.z; R += o.r + (o.r < .3 ? pali : 0); }
         else { const ax = p.x - o.x, az = p.z - o.z, u = ax * o.ux + az * o.uz, v = -ax * o.uz + az * o.ux, cu = u < -o.a ? -o.a : u > o.a ? o.a : u, cv = v < -o.b ? -o.b : v > o.b ? o.b : v; if (cu === u && cv === v) { const pu = o.a - Math.abs(u), pv = o.b - Math.abs(v); let nu = 0, nv = 0, d; if (pu < pv) { nu = u < 0 ? -1 : 1; d = pu + r; } else { nv = v < 0 ? -1 : 1; d = pv + r; } p.x += (o.ux * nu - o.uz * nv) * d; p.z += (o.uz * nu + o.ux * nv) * d; tot += d; mosso = true; return; } qx = o.x + o.ux * cu - o.uz * cv; qz = o.z + o.uz * cu + o.ux * cv; }
         let dx = p.x - qx, dz = p.z - qz, d = Math.hypot(dx, dz); if (d >= R) return; if (d < 1e-5) { if (o.k === 's') { dx = -o.dz; dz = o.dx; } else { dx = 1; dz = 0; } d = 0; } else { dx /= d; dz /= d; } p.x += dx * (R - d); p.z += dz * (R - d); tot += R - d; mosso = true;
       }); if (!mosso) break; } return tot;
