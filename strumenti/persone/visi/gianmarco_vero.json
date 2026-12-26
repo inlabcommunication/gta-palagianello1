@@ -1,0 +1,195 @@
+{
+ "dati": "/opt/lavoro/persone/lav/dati_m16.npz",
+ "trama": "/home/user/microsoft/microsoft-rocketbox/Assets/Avatars/Adults/Male_Adult_16/Textures/m019_head_color.tga",
+ "uscita": "/opt/lavoro/persone/visi/gianmarco/gianmarco",
+ "foto": [
+  {
+   "punti": "/opt/lavoro/persone/visi/gianmarco/gianmarco_g.json",
+   "trama": "/opt/lavoro/persone/visi/gianmarco/gianmarco_g.png",
+   "peso": 1,
+   "ovale": 0.9,
+   "dist": 0.9,
+   "occhiali": "/opt/lavoro/persone/visi/gianmarco/occ.png",
+   "lenti": "/opt/lavoro/persone/visi/gianmarco/lenti.png",
+   "lenti_chiare": 0,
+   "allarga": 11
+  }
+ ],
+ "opzioni": {
+  "peso_vicini": 1.6,
+  "orecchio": {
+   "uv": [
+    0.2,
+    0.57,
+    0.29,
+    0.71
+   ],
+   "mm": [
+    3,
+    3,
+    -4
+   ],
+   "scala": 1.06
+  },
+  "iride": {
+   "dove": [
+    0.263,
+    0.932,
+    0.019
+   ],
+   "colore": [
+    0.36,
+    0.23,
+    0.15
+   ]
+  },
+  "barba_mm": 3,
+  "capelli_mm": 7,
+  "capelli": [
+   0.135,
+   0.105,
+   0.085
+  ],
+  "barba": [
+   0.19,
+   0.14,
+   0.11
+  ],
+  "pelle": [
+   0.8,
+   0.585,
+   0.46
+  ],
+  "sfumatura": [
+   0.0,
+   0.075,
+   -0.085,
+   0.01,
+   0.72
+  ],
+  "calotta": [
+   0.06,
+   -0.02,
+   -0.045
+  ],
+  "tempie": 1
+ },
+ "corpo": {
+  "trama": "/home/user/microsoft/microsoft-rocketbox/Assets/Avatars/Adults/Male_Adult_02/Textures/m003_body_color.tga",
+  "pelle_zone": [
+   [
+    0,
+    0,
+    0.25,
+    0.165
+   ],
+   [
+    0.75,
+    0,
+    1,
+    0.165
+   ]
+  ],
+  "stoffe": [
+   {
+    "zone": [
+     [
+      0.32,
+      0.12,
+      0.68,
+      1
+     ],
+     [
+      0,
+      0.158,
+      0.32,
+      0.57
+     ],
+     [
+      0.6799999999999999,
+      0.158,
+      1,
+      0.57
+     ]
+    ],
+    "colore": [
+     0.1,
+     0.1,
+     0.105
+    ],
+    "togli_pelle": 0,
+    "contrasto": 0.35
+   },
+   {
+    "zone": [
+     [
+      0,
+      0.57,
+      0.31,
+      1
+     ],
+     [
+      0.69,
+      0.57,
+      1,
+      1
+     ]
+    ],
+    "colore": [
+     0.095,
+     0.095,
+     0.1
+    ],
+    "togli_pelle": 0,
+    "contrasto": 0.7
+   },
+   {
+    "zone": [
+     [
+      0.235,
+      0,
+      0.325,
+      0.3
+     ],
+     [
+      0.675,
+      0,
+      0.765,
+      0.3
+     ]
+    ],
+    "colore": [
+     0.86,
+     0.86,
+     0.85
+    ],
+    "togli_pelle": 0,
+    "contrasto": 0.22
+   },
+   {
+    "zone": [
+     [
+      0.205,
+      0,
+      0.345,
+      0.13
+     ],
+     [
+      0.655,
+      0,
+      0.795,
+      0.13
+     ]
+    ],
+    "colore": [
+     0.86,
+     0.86,
+     0.85
+    ],
+    "togli_pelle": 1,
+    "contrasto": 0.22,
+    "piede": "/opt/lavoro/persone/lav/dati_m02.npz"
+   }
+  ]
+ }
+}

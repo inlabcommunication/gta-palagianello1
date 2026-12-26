@@ -1134,6 +1134,371 @@
      "normal"
     ]
    ]
+  },
+  "nico": {
+   "modello": "Male_Adult_20",
+   "sesso": "m",
+   "eta": "giovane",
+   "alto": 1.79,
+   "ossa": "piene",
+   "vero": {
+    "punti": "/opt/lavoro/persone/visi/nico/nico_punti.npz",
+    "head": "/opt/lavoro/persone/visi/nico/nico_testa.png",
+    "body": "/opt/lavoro/persone/visi/nico/nico_corpo.png",
+    "zaino": [
+     -0.02,
+     1.27,
+     0.135,
+     0.2,
+     0.115
+    ],
+    "occhiali": {
+     "mezza": [
+      0.0215,
+      0.02,
+      2
+     ],
+     "spessore": [
+      0.0038,
+      0.0032
+     ],
+     "su": -0.004,
+     "largo_centro": 0.003
+    },
+    "gonfia": [
+     [
+      0.45,
+      0.005,
+      1.19,
+      0.055,
+      0.07,
+      0.06,
+      11
+     ],
+     [
+      0.51,
+      -0.03,
+      1.12,
+      0.055,
+      0.07,
+      0.06,
+      12
+     ]
+    ],
+    "tela": [
+     0.19,
+     0.19,
+     0.2
+    ]
+   },
+   "scritte": [
+    [
+     "body",
+     0.556,
+     0.535,
+     0.013,
+     "INLAB",
+     0,
+     "#f2f2f0",
+     1.1,
+     "bold"
+    ]
+   ]
+  },
+  "enrico": {
+   "modello": "Male_Adult_13",
+   "sesso": "m",
+   "eta": "adulto",
+   "alto": 1.8,
+   "vero": {
+    "punti": "/opt/lavoro/persone/visi/enrico/enrico_punti.npz",
+    "head": "/opt/lavoro/persone/visi/enrico/enrico_testa.png",
+    "body": "/opt/lavoro/persone/visi/enrico/enrico_corpo.png",
+    "gonfia": [
+     [
+      0,
+      -0.12,
+      1.08,
+      0.17,
+      0.17,
+      0.16,
+      20
+     ],
+     [
+      0.09,
+      -0.13,
+      1.31,
+      0.11,
+      0.1,
+      0.1,
+      14
+     ],
+     [
+      0,
+      0.11,
+      1.25,
+      0.2,
+      0.1,
+      0.22,
+      8
+     ],
+     [
+      0.19,
+      0.02,
+      1.45,
+      0.09,
+      0.1,
+      0.09,
+      8
+     ],
+     [
+      0.32,
+      0.02,
+      1.32,
+      0.11,
+      0.12,
+      0.12,
+      8
+     ],
+     [
+      0.1,
+      0,
+      0.75,
+      0.13,
+      0.17,
+      0.22,
+      6
+     ]
+    ]
+   }
+  },
+  "angelo": {
+   "modello": "Male_Adult_11",
+   "sesso": "m",
+   "eta": "adulto",
+   "alto": 1.78,
+   "vero": {
+    "punti": "/opt/lavoro/persone/visi/angelo/angelo_punti.npz",
+    "head": "/opt/lavoro/persone/visi/angelo/angelo_testa.png",
+    "body": "/opt/lavoro/persone/visi/angelo/angelo_corpo.png",
+    "gonfia": [
+     [
+      0,
+      -0.12,
+      1.07,
+      0.18,
+      0.17,
+      0.16,
+      66
+     ],
+     [
+      0.15,
+      0,
+      1.03,
+      0.09,
+      0.17,
+      0.14,
+      32
+     ],
+     [
+      0.09,
+      -0.13,
+      1.31,
+      0.11,
+      0.1,
+      0.1,
+      26
+     ],
+     [
+      0,
+      0.11,
+      1.25,
+      0.2,
+      0.1,
+      0.22,
+      18
+     ],
+     [
+      0.19,
+      0.02,
+      1.45,
+      0.09,
+      0.1,
+      0.09,
+      12
+     ],
+     [
+      0.32,
+      0.02,
+      1.32,
+      0.11,
+      0.12,
+      0.12,
+      18
+     ],
+     [
+      0.49,
+      -0.03,
+      1.15,
+      0.09,
+      0.1,
+      0.09,
+      10
+     ],
+     [
+      0.1,
+      0,
+      0.75,
+      0.13,
+      0.17,
+      0.22,
+      20
+     ],
+     [
+      0.08,
+      0.12,
+      0.92,
+      0.12,
+      0.1,
+      0.12,
+      14
+     ],
+     [
+      0,
+      0.01,
+      1.545,
+      0.12,
+      0.12,
+      0.045,
+      15
+     ],
+     [
+      0.06,
+      -0.05,
+      1.612,
+      0.032,
+      0.05,
+      0.036,
+      13
+     ],
+     [
+      0,
+      -0.09,
+      1.585,
+      0.05,
+      0.05,
+      0.02,
+      7
+     ]
+    ],
+    "occhiali": {
+     "mezza": [
+      0.0255,
+      0.0195,
+      2.6
+     ],
+     "spessore": [
+      0.0024,
+      0.002
+     ],
+     "colore": [
+      0.07,
+      0.06,
+      0.055
+     ]
+    }
+   }
+  },
+  "gianmarco": {
+   "modello": "Male_Adult_02",
+   "testa_da": "Male_Adult_16",
+   "sesso": "m",
+   "eta": "giovane",
+   "alto": 1.76,
+   "scritte": [
+    [
+     "body",
+     0.56,
+     0.52,
+     0.036,
+     "d",
+     0,
+     "#f2c417",
+     1.1,
+     "bold"
+    ]
+   ],
+   "vero": {
+    "punti": "/opt/lavoro/persone/visi/gianmarco/gianmarco_punti.npz",
+    "head": "/opt/lavoro/persone/visi/gianmarco/gianmarco_testa.png",
+    "body": "/opt/lavoro/persone/visi/gianmarco/gianmarco_corpo.png",
+    "occhiali": {
+     "mezza": [
+      0.0245,
+      0.0172,
+      4.2
+     ],
+     "spessore": [
+      0.0024,
+      0.002
+     ]
+    }
+   }
+  },
+  "mariangela": {
+   "modello": "Business_Female_02",
+   "testa_da": "Female_Adult_08",
+   "sesso": "f",
+   "eta": "giovane",
+   "alto": 1.68,
+   "vero": {
+    "punti": "/opt/lavoro/persone/visi/mariangela/mariangela_punti.npz",
+    "head": "/opt/lavoro/persone/visi/mariangela/mariangela_testa.png",
+    "body": "/opt/lavoro/persone/visi/mariangela/mariangela_corpo.png",
+    "allunga": [
+     1.45,
+     1.3,
+     0.5
+    ],
+    "occhiali": {
+     "mezza": [
+      0.0262,
+      0.02,
+      3.2
+     ],
+     "spessore": [
+      0.006,
+      0.0045
+     ]
+    },
+    "taglia": 1.4,
+    "ciuffi_fuori": 0.8,
+    "frangia": [
+     0.15,
+     0.1,
+     0.075
+    ],
+    "ciocche": [
+     0.15,
+     0.1,
+     0.075
+    ],
+    "senza_ciocche_sopra": 1.6,
+    "solo_pelle": 1
+   },
+   "scritte": [
+    [
+     "body",
+     0.498,
+     0.452,
+     0.01,
+     "M",
+     0,
+     "#d9ad4a",
+     1.1,
+     "bold"
+    ]
+   ]
   }
  }
 }

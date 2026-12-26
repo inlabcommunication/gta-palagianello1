@@ -66,7 +66,7 @@ export const STANZE = {
       A.faretti(S, -2.6, 1.0, 2.2, 5, { rx: .5, i: 12 }); for (const x of [-1.7, -.75, .2]) A.pendente(S, x, -.72, 2.1, { mat: m.ottone, i: 5 }); A.tappeto(S, .3, 1.6, 2.6, 1.6, '#5a2430', '#d9bb7a');
     } },
   sublime: { l: 7, p: 8, h: 3.2, porta: 2.1, luce: [0, .3], esp: 0.62, amb: .7, aperture: [{ lato: 'f', x: 2.1, w: 1.3, y: 0, h: 2.4, passa: 1 }, { lato: 'f', x: -1.1, w: 3.6, y: .6, h: 1.85 }],
-    gente: [['T', 'uomo05', -.3, -1.6, 0, 'fermo'], ['c1', 'donna06', -2.55, 1.32, 0, 'mangia_seduto'], ['c2', 'uomo01', .4, .55, PI, 'fermo_2']],
+    gente: [['T', 'angelo', -.3, -1.6, 0, 'fermo'], ['c1', 'donna06', -2.55, 1.32, 0, 'mangia_seduto'], ['c2', 'uomo01', .4, .55, PI, 'fermo_2']],
     punti: { titolare: [-.3, -1.6, 0], banco: [1.2, .3, PI], gioco: [2.35, -1.75, PI, [3.2, 1.7, -.95], [2.35, 1.08, -2.15], 46] },
     fa(S) {
       const m = A.MATERIALI(S), cio = S.M('legno', { c: '#5a3222', r: .5 }), cr = S.M(null, { c: '#f7ead2', r: .4 }), ros = S.M(null, { c: '#e9b8b0', r: .6 }); S.guscio({ pav: ['cementine', { r: .5, c: '#f0e2cc' }], muri: ['intonaco', { c: '#f6e6c8' }], soff: ['intonaco', { c: '#fffaf0' }], zoccolo: ['legno', { c: '#4a2a1c', r: .5 }], cornice: [null, { c: '#fdf6e6', r: .5 }] }).infissi(null, '#4a2a1c');
@@ -86,7 +86,7 @@ export const STANZE = {
       insegna(S, 'Sublime Tentazione', -1.55, 2.62, -3.96, 0, 3.0, { c: '#7a3a24', px: 200, font: CORSIVO }); for (const [i, z] of [-2.2, .6, 2.2].entries()) A.quadro(S, 3.47, 1.8, z, -D, .7, .52, paesaggio(S, i + 6), { cornice: cio }); A.pianta(S, 3.05, 3.4, 1.4); for (const x of [-1.6, -.45, .7]) A.pendente(S, x, -.35, 2.2, { mat: ros, i: 6 }); A.pendente(S, -2.55, 1.95, 2.0, { mat: ros, i: 5 }); A.pendente(S, -1, 2.6, 2.0, { mat: ros, i: 5 }); A.plafone(S, 2.3, -2.5, 1.2, .2, { i: 10 });
     } },
   diram: { l: 8.6, p: 10.4, h: 4.1, porta: 2.7, luce: [.6, .4], esp: 0.75, amb: .75, aperture: [{ lato: 'f', x: 2.4, w: 1.6, y: 0, h: 2.5, passa: 1, ante: 2 }, { lato: 'f', x: -1.4, w: 3.6, y: .8, h: 1.7 }],
-    gente: [['T', 'ruolo-ricambista', -1.9, .95, 0, 'fermo'], ['c1', 'uomo06', -1.2, 2.75, PI + .2, 'braccia_conserte']],
+    gente: [['T', 'gianmarco', -1.9, .95, 0, 'fermo'], ['c1', 'uomo06', -1.2, 2.75, PI + .2, 'braccia_conserte']],
     punti: { titolare: [-1.9, .95, 0], banco: [-2.0, 2.65, PI], gioco: [-1.4, .95, 0, [-.2, 1.85, 3.0], [-1.55, 1.15, 1.4], 44], ponte: [.45, -2.5, D] },
     auto: { nome: 'utilitaria', x: 2.35, z: -2.3, r: 0, y: 1.75 },
     fa(S) {
@@ -135,7 +135,7 @@ export const STANZE = {
       A.doccia(S, 5.15, -3.75, 0); A.wc(S, 3.95, -3.9, 0); A.lavabo(S, 2.6, -4.0, 0); A.specchio(S, 2.6, 1.25, -4.28, 0, .6, .8, { cornice: m.noce }); S.luce(3.4, 2.7, -3, 9, '#fff0d8', 5);
     } },
   ristorante: { l: 11.6, p: 10, h: 3.7, porta: 3.6, luce: [0, 1], esp: 0.82, amb: .5, aperture: [{ lato: 'f', x: 3.6, w: 1.5, y: 0, h: 2.4, passa: 1, ante: 2 }, { lato: 'f', x: .4, w: 1.6, y: .85, h: 1.5 }, { lato: 'f', x: -3.2, w: 1.6, y: .85, h: 1.5 }], legno: '#6b4a32',
-    gente: [['T', 'ruolo-chef', -3.05, -3.72, PI, 'taglia'], ['s', 'donna06', 1.9, -.9, .2, 'fermo_donna'], ['c1', 'uomo01', -3.45, 1.66, 0, 'mangia_seduto'], ['c2', 'donna02', -3.45, 3.14, PI, 'seduto_parla'], ['c3', 'uomo03', .3, 2.94, PI, 'beve_seduto']],
+    gente: [['T', 'enrico', -3.05, -3.72, PI, 'taglia'], ['s', 'donna06', 1.9, -.9, .2, 'fermo_donna'], ['c1', 'uomo01', -3.45, 1.66, 0, 'mangia_seduto'], ['c2', 'donna02', -3.45, 3.14, PI, 'seduto_parla'], ['c3', 'uomo03', .3, 2.94, PI, 'beve_seduto']],
     punti: { titolare: [-3.05, -3.72, PI], banco: [-.6, -1.35, PI], gioco: [-1.2, -3.55, PI, [.4, 1.75, -3.8], [-1.2, 1.12, -3.8], 52], cucina: [-1.2, -3.55, PI, [.4, 1.75, -3.8], [-1.2, 1.12, -3.8], 52], cena: [-1.55, 1.64, PI, [-1.0, 1.58, -.35], [-1.55, .98, 1.4], 42], tavolo: [-1.55, 1.64, PI], sala: [-.68, .82, -D, [-.55, 1.72, 3.5], [-.95, 1.12, .7], 44] },
     fa(S) {
       const m = A.MATERIALI(S), tov = S.M(null, { c: '#faf5ea', r: .95 }); S.guscio({ pav: ['cotto', { c: '#d4bca4', r: .6 }], muri: ['tufo', { c: '#e4e2e0' }], soff: ['intonaco', { c: '#efe2ca' }], zoccolo: null }).infissi(null, '#6b4a32'); K.travi(S, 8);

@@ -8,7 +8,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filep
 arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); pezzi = [o for o in bpy.data.objects if o.type == 'MESH']
 for o in pezzi:
     if o.data.shape_keys: bpy.context.view_layer.objects.active = o; o.active_shape_key_index = 0; o.shape_key_clear()
-o = max(pezzi, key=lambda x: len(x.data.polygons)); me = o.data; VR = C.get('vero'); VR and (sys.path.insert(0, QUI), __import__('persona_del_paese').forma(o, VR)) # persone del paese: viso e corporatura
+o = max(pezzi, key=lambda x: len(x.data.polygons)); me = o.data; VR = C.get('vero'); DT = glob.glob(f"{RB}/*/{C['testa_da']}")[0] if C.get('testa_da') else None; VR and (sys.path.insert(0, QUI), __import__('persona_del_paese').forma(o, {**VR, **({'punti': None} if DT else {})}), DT and __import__('persona_del_paese').cambia_testa(o, arm, VR, DT)) # persone del paese: viso e corporatura
 # ---------- una trama sola: corpo a sinistra, testa a destra in alto, capelli e ciglia (trasparenti) sotto la testa
 def leggi(p, a=False):
     i = bpy.data.images.load(p); i.colorspace_settings.name = 'Non-Color'; w, h = i.size; v = np.empty(w * h * 4, 'f4'); i.pixels.foreach_get(v); return v.reshape(h, w, 4)
@@ -28,15 +28,17 @@ def spandi(v, n=10): # il colore dei capelli continua oltre il bordo, senno' res
 import re
 pre = o.data.materials[0].name.split('_')[0] + '_' # in qualche cartella ci sono le trame di due persone
 nomi_ = {re.sub(r'(_a)?\.tga$', '', os.path.basename(f).split('_', 1)[1]): f for f in glob.glob(f'{D}/Textures/{pre}*.tga')}; trova = lambda k: [nomi_[k]] if k in nomi_ else []
+if DT: pt = VR['pre_testa']; [nomi_.pop(k) for k in list(nomi_) if not k.startswith('body')]; nomi_.update({k: f for k, f in ((re.sub(r'(_a)?\.tga$', '', os.path.basename(f).split('_', 1)[1]), f) for f in glob.glob(f'{DT}/Textures/{pt}*.tga')) if not k.startswith('body')}) # testa di un altro modello
 T = {k: trova(k) for k in ('body_color', 'body_normal', 'body_specular', 'head_color', 'head_normal', 'head_specular', 'opacity_color')}
 if VR: T.update({k + '_color': [VR[k]] for k in ('head', 'body') if VR.get(k)})
 L = lato; celle = {'body': (0, 0, L, L), 'head': (L, 0, L, L)}; W, H = 2 * L, L # in pixel dal basso
 op = leggi(T['opacity_color'][0]) if T['opacity_color'] else None
+if op is not None and VR and VR.get('ciocche'): l_ = op[..., :3].mean(-1); op[..., :3] = np.array(VR['ciocche'], 'f4') * np.clip(l_ / np.median(l_[op[..., 3] > .5]), .35, 2.4)[..., None] ** 1.2 # ciocche dello stesso colore della testa
 if op is not None: celle['opacity'] = (W, 0, L // 2 if op.shape[1] < op.shape[0] else L, L); W += celle['opacity'][2]
 altre = sorted(k[:-6] for k in nomi_ if k.endswith('_color') and k[:-6] not in ('body', 'head', 'opacity'))
 for i, k in enumerate(altre): celle[k] = (W + (i // 2) * (L // 2), (i % 2) * (L // 2), L // 2, L // 2)
 W += (len(altre) + 1) // 2 * (L // 2)
-if VR and (VR.get('grembiule') or VR.get('occhiali')): celle['aggiunte'] = (W, 0, L // 2, L); W += L // 2
+if VR and (any(VR.get(k) for k in ('grembiule', 'occhiali', 'zaino', 'frangia'))): celle['aggiunte'] = (W, 0, L // 2, L); W += L // 2
 T.update({f'{k}_{t}': trova(f'{k}_{t}') or (trova(k.replace('_opacity', '') + '_' + t) if t != 'color' else []) for k in altre for t in ('color', 'normal', 'specular')})
 col = np.ones((H, W, 4), 'f4'); nor = np.ones((H, W, 4), 'f4'); nor[..., :3] = (.5, .5, 1); spe = np.full((H, W, 1), .15, 'f4')
 for k in ['body', 'head'] + altre:

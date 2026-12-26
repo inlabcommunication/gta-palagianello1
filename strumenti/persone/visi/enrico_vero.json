@@ -1,0 +1,271 @@
+{
+ "dati": "/opt/lavoro/persone/lav/dati_m13.npz",
+ "trama": "/home/user/microsoft/microsoft-rocketbox/Assets/Avatars/Adults/Male_Adult_13/Textures/m010_head_color.tga",
+ "uscita": "/opt/lavoro/persone/visi/enrico/enrico",
+ "foto": [
+  {
+   "punti": "/opt/lavoro/persone/visi/enrico/enrico_g.json",
+   "trama": "/opt/lavoro/persone/visi/enrico/enrico_g.png",
+   "peso": 1,
+   "ovale": 0.9,
+   "dist": 0.9
+  },
+  {
+   "punti": "/opt/lavoro/persone/visi/enrico/enr_a.json",
+   "peso": 0.4,
+   "bocca": 0.05,
+   "ovale": 0.3
+  },
+  {
+   "punti": "/opt/lavoro/persone/visi/enrico/enr_b.json",
+   "peso": 0.4,
+   "bocca": 0.05,
+   "ovale": 0.3
+  }
+ ],
+ "opzioni": {
+  "peso_vicini": 1.6,
+  "orecchio": {
+   "uv": [
+    0.2,
+    0.57,
+    0.29,
+    0.71
+   ],
+   "mm": [
+    3,
+    3,
+    -4
+   ],
+   "scala": 1.06
+  },
+  "iride": {
+   "dove": [
+    0.263,
+    0.932,
+    0.019
+   ],
+   "colore": [
+    0.36,
+    0.23,
+    0.15
+   ]
+  },
+  "barba_mm": 5,
+  "capelli_mm": 15,
+  "capelli": [
+   0.17,
+   0.11,
+   0.085
+  ],
+  "barba": [
+   0.16,
+   0.1,
+   0.08
+  ],
+  "pelle": [
+   0.79,
+   0.56,
+   0.45
+  ],
+  "pori": 0,
+  "calotta": [
+   0.07,
+   0.0,
+   -0.06
+  ],
+  "attaccatura": [
+   0.081,
+   0.01
+  ]
+ },
+ "corpo": {
+  "trama": "/home/user/microsoft/microsoft-rocketbox/Assets/Avatars/Adults/Male_Adult_13/Textures/m010_body_color.tga",
+  "pelle_zone": [
+   [
+    0,
+    0,
+    0.25,
+    0.165
+   ],
+   [
+    0.75,
+    0,
+    1,
+    0.165
+   ]
+  ],
+  "stoffe": [
+   {
+    "zone": [
+     [
+      0.32,
+      0,
+      0.68,
+      1
+     ],
+     [
+      0,
+      0.158,
+      0.32,
+      0.56
+     ],
+     [
+      0.6799999999999999,
+      0.158,
+      1,
+      0.56
+     ]
+    ],
+    "colore": [
+     0.115,
+     0.115,
+     0.12
+    ],
+    "togli_pelle": 0,
+    "contrasto": 0.06
+   },
+   {
+    "zone": [
+     [
+      0,
+      0.56,
+      0.31,
+      1
+     ],
+     [
+      0.69,
+      0.56,
+      1,
+      1
+     ]
+    ],
+    "colore": [
+     0.22,
+     0.33,
+     0.46
+    ],
+    "contrasto": 0.8,
+    "togli_pelle": 0
+   },
+   {
+    "zone": [
+     [
+      0.235,
+      0,
+      0.325,
+      0.3
+     ],
+     [
+      0.675,
+      0,
+      0.765,
+      0.3
+     ]
+    ],
+    "colore": [
+     0.84,
+     0.84,
+     0.82
+    ],
+    "togli_pelle": 0,
+    "contrasto": 0.22
+   },
+   {
+    "zone": [
+     [
+      0.205,
+      0,
+      0.345,
+      0.13
+     ],
+     [
+      0.655,
+      0,
+      0.795,
+      0.13
+     ]
+    ],
+    "colore": [
+     0.84,
+     0.84,
+     0.82
+    ],
+    "togli_pelle": 1,
+    "contrasto": 0.22,
+    "piede": "/opt/lavoro/persone/lav/dati_m13.npz"
+   }
+  ],
+  "linee": [
+   [
+    0.553,
+    0.2,
+    0.553,
+    0.5,
+    0.0016,
+    [
+     0.05,
+     0.05,
+     0.055
+    ]
+   ]
+  ],
+  "bottoni": [
+   [
+    0.447,
+    0.46,
+    0.0068
+   ],
+   [
+    0.545,
+    0.46,
+    0.0068
+   ],
+   [
+    0.447,
+    0.395,
+    0.0068
+   ],
+   [
+    0.545,
+    0.395,
+    0.0068
+   ],
+   [
+    0.447,
+    0.33,
+    0.0068
+   ],
+   [
+    0.545,
+    0.33,
+    0.0068
+   ],
+   [
+    0.447,
+    0.265,
+    0.0068
+   ],
+   [
+    0.545,
+    0.265,
+    0.0068
+   ]
+  ],
+  "fasce": [
+   {
+    "uv": [
+     0.055,
+     0.146,
+     0.25,
+     0.158
+    ],
+    "colore": [
+     0.17,
+     0.25,
+     0.17
+    ]
+   }
+  ]
+ }
+}

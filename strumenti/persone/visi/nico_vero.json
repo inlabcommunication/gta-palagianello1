@@ -1,0 +1,264 @@
+{
+ "dati": "/opt/lavoro/persone/lav/dati_m20.npz",
+ "trama": "/home/user/microsoft/microsoft-rocketbox/Assets/Avatars/Adults/Male_Adult_20/Textures/m027_head_color.tga",
+ "uscita": "/opt/lavoro/persone/visi/nico/nico",
+ "foto": [
+  {
+   "punti": "/opt/lavoro/persone/visi/nico/nico_g.json",
+   "trama": "/opt/lavoro/persone/visi/nico/nico_g.png",
+   "peso": 1,
+   "ovale": 0.9,
+   "dist": 0.9,
+   "occhiali": "/opt/lavoro/persone/visi/nico/occ.png",
+   "lenti": "/opt/lavoro/persone/visi/nico/lenti.png",
+   "lenti_chiare": 0,
+   "allarga": 11
+  },
+  {
+   "punti": "/opt/lavoro/persone/visi/nico/nic_a.json",
+   "peso": 0.4,
+   "bocca": 0.05,
+   "ovale": 0.3
+  },
+  {
+   "punti": "/opt/lavoro/persone/visi/nico/nic_b.json",
+   "peso": 0.4,
+   "bocca": 0.05,
+   "ovale": 0.3
+  }
+ ],
+ "opzioni": {
+  "peso_vicini": 1.6,
+  "orecchio": {
+   "uv": [
+    0.2,
+    0.57,
+    0.29,
+    0.71
+   ],
+   "mm": [
+    3,
+    3,
+    -4
+   ],
+   "scala": 1.06
+  },
+  "iride": {
+   "dove": [
+    0.263,
+    0.932,
+    0.019
+   ],
+   "colore": [
+    0.36,
+    0.23,
+    0.15
+   ]
+  },
+  "barba_mm": 2,
+  "capelli_mm": 8,
+  "capelli": [
+   0.21,
+   0.145,
+   0.105
+  ],
+  "barba": [
+   0.2,
+   0.145,
+   0.115
+  ],
+  "pelle": [
+   0.8,
+   0.6,
+   0.49
+  ],
+  "sfumatura": [
+   0.004,
+   0.05,
+   -0.085,
+   0.01,
+   0.25
+  ],
+  "sopracciglia": 0.5
+ },
+ "corpo": {
+  "trama": "/home/user/microsoft/microsoft-rocketbox/Assets/Avatars/Adults/Male_Adult_20/Textures/m027_body_color.tga",
+  "pelle_zone": [
+   [
+    0,
+    0,
+    0.22,
+    0.165
+   ],
+   [
+    0.78,
+    0,
+    1,
+    0.165
+   ]
+  ],
+  "stoffe": [
+   {
+    "zone": [
+     [
+      0.3,
+      0.24,
+      0.7,
+      1
+     ],
+     [
+      0,
+      0.3,
+      0.315,
+      0.56
+     ],
+     [
+      0.685,
+      0.3,
+      1,
+      0.56
+     ],
+     [
+      0.33,
+      0.05,
+      0.67,
+      0.24
+     ]
+    ],
+    "colore": [
+     0.095,
+     0.095,
+     0.1
+    ],
+    "togli_pelle": 0
+   },
+   {
+    "zone": [
+     [
+      0,
+      0.162,
+      0.247,
+      0.31
+     ],
+     [
+      0.753,
+      0.162,
+      1,
+      0.31
+     ]
+    ],
+    "colore": [
+     0.095,
+     0.095,
+     0.1
+    ],
+    "togli_pelle": 0,
+    "contrasto": 0.4
+   },
+   {
+    "zone": [
+     [
+      0,
+      0.56,
+      0.31,
+      1
+     ],
+     [
+      0.69,
+      0.56,
+      1,
+      1
+     ]
+    ],
+    "colore": [
+     0.13,
+     0.165,
+     0.235
+    ],
+    "contrasto": 0.8,
+    "togli_pelle": 0
+   },
+   {
+    "zone": [
+     [
+      0.247,
+      0.13,
+      0.325,
+      0.31
+     ],
+     [
+      0.675,
+      0.13,
+      0.753,
+      0.31
+     ],
+     [
+      0.225,
+      0,
+      0.325,
+      0.135
+     ],
+     [
+      0.675,
+      0,
+      0.775,
+      0.135
+     ]
+    ],
+    "colore": [
+     0.84,
+     0.84,
+     0.83
+    ],
+    "togli_pelle": 0,
+    "contrasto": 0.22
+   },
+   {
+    "zone": [
+     [
+      0.302,
+      0.135,
+      0.698,
+      0.24
+     ],
+     [
+      0.345,
+      0.05,
+      0.655,
+      0.135
+     ]
+    ],
+    "colore": [
+     0.095,
+     0.095,
+     0.1
+    ],
+    "togli_pelle": 0
+   },
+   {
+    "zone": [
+     [
+      0.205,
+      0,
+      0.345,
+      0.13
+     ],
+     [
+      0.655,
+      0,
+      0.795,
+      0.13
+     ]
+    ],
+    "colore": [
+     0.84,
+     0.84,
+     0.83
+    ],
+    "togli_pelle": 1,
+    "contrasto": 0.22,
+    "piede": "/opt/lavoro/persone/lav/dati_m20.npz"
+   }
+  ]
+ }
+}

@@ -1,0 +1,179 @@
+{
+ "dati": "/opt/lavoro/persone/lav/dati_m11.npz",
+ "trama": "/home/user/microsoft/microsoft-rocketbox/Assets/Avatars/Adults/Male_Adult_11/Textures/m001_head_color.tga",
+ "uscita": "/opt/lavoro/persone/visi/angelo/angelo",
+ "foto": [
+  {
+   "punti": "/opt/lavoro/persone/visi/angelo/angelo_g.json",
+   "trama": "/opt/lavoro/persone/visi/angelo/angelo_g.png",
+   "peso": 1,
+   "ovale": 0.9,
+   "dist": 0.9,
+   "occhiali": "/opt/lavoro/persone/visi/angelo/occ.png",
+   "lenti": "/opt/lavoro/persone/visi/angelo/lenti.png",
+   "lenti_chiare": 0,
+   "allarga": 11
+  }
+ ],
+ "opzioni": {
+  "peso_vicini": 1.6,
+  "orecchio": {
+   "uv": [
+    0.2,
+    0.57,
+    0.29,
+    0.71
+   ],
+   "mm": [
+    3,
+    3,
+    -4
+   ],
+   "scala": 1.06
+  },
+  "iride": {
+   "dove": [
+    0.263,
+    0.932,
+    0.019
+   ],
+   "colore": [
+    0.36,
+    0.23,
+    0.15
+   ]
+  },
+  "barba_mm": 4,
+  "capelli_mm": 4,
+  "capelli": [
+   0.17,
+   0.135,
+   0.105
+  ],
+  "barba": [
+   0.27,
+   0.22,
+   0.185
+  ],
+  "pelle": [
+   0.8,
+   0.58,
+   0.455
+  ],
+  "largo": 1.07
+ },
+ "corpo": {
+  "trama": "/home/user/microsoft/microsoft-rocketbox/Assets/Avatars/Adults/Male_Adult_11/Textures/m001_body_color.tga",
+  "pelle_zone": [
+   [
+    0,
+    0,
+    0.31,
+    0.42
+   ],
+   [
+    0.69,
+    0,
+    1,
+    0.42
+   ]
+  ],
+  "stoffe": [
+   {
+    "zone": [
+     [
+      0.325,
+      0,
+      0.675,
+      1
+     ],
+     [
+      0,
+      0.38,
+      0.31,
+      0.5635
+     ],
+     [
+      0.69,
+      0.38,
+      1,
+      0.5635
+     ]
+    ],
+    "colore": [
+     0.86,
+     0.86,
+     0.845
+    ],
+    "contrasto": 0.35
+   },
+   {
+    "zone": [
+     [
+      0.2,
+      0,
+      0.35,
+      0.27
+     ],
+     [
+      0.65,
+      0,
+      0.8,
+      0.27
+     ]
+    ],
+    "colore": [
+     0.13,
+     0.13,
+     0.135
+    ],
+    "togli_pelle": 1
+   },
+   {
+    "zone": [
+     [
+      0,
+      0.5635,
+      0.31,
+      1
+     ],
+     [
+      0.69,
+      0.5635,
+      1,
+      1
+     ]
+    ],
+    "colore": [
+     0.125,
+     0.125,
+     0.13
+    ],
+    "contrasto": 0.6
+   },
+   {
+    "zone": [
+     [
+      0.205,
+      0,
+      0.345,
+      0.13
+     ],
+     [
+      0.655,
+      0,
+      0.795,
+      0.13
+     ]
+    ],
+    "colore": [
+     0.13,
+     0.13,
+     0.135
+    ],
+    "togli_pelle": 1,
+    "piede": "/opt/lavoro/persone/lav/dati_m11.npz"
+   }
+  ]
+ }
+}
