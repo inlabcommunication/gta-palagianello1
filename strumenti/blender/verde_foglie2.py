@@ -28,17 +28,18 @@ def ramo_conifera(W, H, seme, tinte, passo, ang, ago, spesso, arcua, fitto=1.0):
     return T
 
 def aghi_aleppo(S, seme):
-    """pennelli di aghi sottili e morbidi, chiari in punta"""
-    r = random.Random(seme); T = Image.new('RGBA', (S, S)); d = ImageDraw.Draw(T); c = S / 2
-    for strato in range(3):
-        k = .5 + .25 * strato
-        for i in range(34 + strato * 6):
-            a = r.gauss(0, 1.15); q = r.uniform(.05, .3) * S; x = c + math.sin(a) * q + r.uniform(-.14, .14) * S; y = c + S * .16 - math.cos(a) * q * .9 + r.uniform(-.1, .1) * S
-            col = var(r.choice([(96, 118, 44), (116, 134, 52), (134, 148, 64), (78, 102, 38)]), r, .13); L = S * r.uniform(.13, .2); dx, dy = math.sin(a), -math.cos(a)
-            d.line([(x, y), (x + dx * L, y + dy * L)], fill=sc((104, 80, 54), k) + (255,), width=5)
-            for j in range(95):
-                t = r.random(); b = a + r.gauss(0, .55); l = S * r.uniform(.05, .095); X = x + dx * L * t; Y = y + dy * L * t
-                d.line([(X, Y), (X + math.sin(b) * l, Y - math.cos(b) * l)], fill=sc(col, k * (.72 + .5 * t) * r.uniform(.85, 1.15)) + (255,), width=3)
+    """rametti che finiscono in ciuffi di aghi sottili, con l'aria in mezzo: l'orlo della chioma resta sfrangiato, non a foglie larghe"""
+    r = random.Random(seme); T = Image.new('RGBA', (S, S)); d = ImageDraw.Draw(T); c = S / 2; base = (c, S * .72); punte = []
+    for i in range(130): # ciuffi piccoli: prima quelli dietro, scuri
+        a = r.uniform(-1.9, 1.9); q = (.12 + .88 * r.random() ** .55) * S * .43 * (.78 + .22 * math.sin(a * 5 + 1)); punte.append((c + math.sin(a) * q, S * .53 - math.cos(a) * q, a, i / 129))
+    for i_, (x, y, a, k) in enumerate(punte):
+        kk = .42 + .58 * k; mx, my = (x + base[0]) / 2 + r.uniform(-.05, .05) * S, (y + base[1]) / 2 + .05 * S; p0 = base
+        if i_ % 9 == 0:
+            for t in (.25, .5, .75, 1): nx = (1 - t) ** 2 * base[0] + 2 * t * (1 - t) * mx + t * t * x; ny = (1 - t) ** 2 * base[1] + 2 * t * (1 - t) * my + t * t * y; d.line([p0, (nx, ny)], fill=sc((92, 80, 50), kk) + (255,), width=5); p0 = (nx, ny)
+        col = var(r.choice([(104, 126, 48), (122, 140, 56), (142, 156, 70), (88, 112, 42)]), r, .12); R = S * r.uniform(.05, .08)
+        for j in range(34):
+            b = a + r.gauss(0, 1.0); l = R * r.uniform(.6, 1.1); e = r.uniform(0, .3) * R; X, Y = x - math.sin(a) * e, y + math.cos(a) * e; h = math.cos(b - a) * .5 + .5
+            d.line([(X, Y), (X + math.sin(b) * l, Y - math.cos(b) * l)], fill=sc(col, kk * (.66 + .5 * h) * r.uniform(.82, 1.18)) + (255,), width=4)
     return T
 
 def salice(S, seme):

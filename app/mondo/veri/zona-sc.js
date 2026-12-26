@@ -1,24 +1,24 @@
-// Zona SC, le scuole che la carta divide in tante case: Settembrini in Via Mottola e D'Annunzio in Via Matteotti. Le sagome sono vere; colori e finestre sono nostri (mancano le foto). La Marconi sta in zona-n.
+// Zona SC, le scuole che la carta divide in tante case: Settembrini in Via Mottola e D'Annunzio in Via Matteotti. Le sagome sono vere; la Settembrini e' come nelle foto 6666 e 6695 (conci grigi e beige, cornice, finestre alte celesti), la D'Annunzio ha colori nostri. La Marconi sta in zona-n.
 const T = (h, tinta) => ({ h, tinta, sp: .03 }), base = { par: .5, muro: 'intonaco', sporco: .2, cornici: 0, marca: 0, cornicione: .35, torrino: false, tetto: 'piano', infissi: '#8a8f92', soletta: '#d9d3c6' };
-const set = muri => ({ ...base, piani: 2, pt: 4.4, pi: 4.1, tinta: '#ead9b2', cornicione: 1, zoccolo: T(1, '#d8c9a6'), muri }), dan = muri => ({ ...base, piani: 2, pt: 3.7, pi: 3.5, tinta: '#efe7d8', marca: '#b86f4c', zoccolo: T(.8, '#b9b2a4'), muri });
-const aule = X => ({ fori: [['fin_vetro', X, [0, 1], { l: 1.6, h: 1.5 }]] });
+const set = muri => ({ ...base, piani: 2, pt: 4.4, pi: 4.1, muro: 'conci', tinta: '#cdd0d6', cornicione: [2, '#e9dfca'], marca: '#e4d9c2', zoccolo: T(1, '#cfc4ae'), infissi: '#9fb6c6', cornici: '#efe6d4', muri }), dan = muri => ({ ...base, piani: 2, pt: 3.7, pi: 3.5, tinta: '#efe7d8', marca: '#b86f4c', zoccolo: T(.8, '#b9b2a4'), muri });
+const aule = X => ({ fori: [['fin_vetro', X, [0, 1], { l: 1.6, h: 1.5 }]] }), alte = X => ({ fori: [['fin_vetro', X, [0, 1], { l: 1.15, h: 2.2, dy: 1, tinta: '#9fb6c6', cornice: '#efe6d4' }]] });
 /** il portone al centro, le finestre ai lati e sopra, il nome della scuola sull'entrata */
 const ingresso = (L, testo) => ({ fori: [['porta_vetri', L / 2, 0, { l: 1.8, h: 2.5 }], ['fin_vetro', [L * .2, L * .8], [0, 1], { l: 1.3, h: 1.5 }]], pezzi: [['insegna_piatta', L / 2, 2.85, { l: Math.min(4.4, L * .72), h: .5, testo, f: '#f3efe2', k: '#23395b' }]] });
 export default {
   case: {
-    1248: set({ 2: aule([3.09]), 3: aule([1.93, 5.78]) }),
-    1249: set({ 1: aule([2.16, 6.49]), 2: aule([3.02]) }),
-    1250: set({ 2: aule([3.16]) }),
-    1251: set({ 2: aule([1.67, 5.0]), 3: aule([2.19, 6.56]) }),
-    1252: set({ 1: aule([2.3, 6.89]), 2: aule([3.1]) }),
-    1253: set({ 1: {}, 3: aule([1.75, 5.26]) }),
-    1254: set({ 3: aule([1.75, 5.24]) }),
-    1255: set({ 1: aule([2.1, 6.29]), 3: aule([1.86]), 4: {} }),
-    1256: set({ 0: ingresso(8.41, "SCUOLA SETTEMBRINI"), 3: aule([3.07]) }),
-    1257: set({ 0: aule([1.93, 5.78]), 2: aule([1.93, 5.78]) }),
-    1258: set({ 2: aule([2.27, 6.82]) }),
-    1259: set({ 4: aule([2.28, 6.83]) }),
-    1260: set({ 2: aule([2.1, 6.29]), 4: {}, 5: aule([2.19]) }),
+    1248: set({ 2: alte([3.09]), 3: alte([1.93, 5.78]) }),
+    1249: set({ 1: alte([2.16, 6.49]), 2: alte([3.02]) }),
+    1250: set({ 2: alte([3.16]) }),
+    1251: set({ 2: alte([1.67, 5.0]), 3: alte([2.19, 6.56]) }),
+    1252: set({ 1: alte([2.3, 6.89]), 2: alte([3.1]) }),
+    1253: set({ 1: {}, 3: alte([1.75, 5.26]) }),
+    1254: set({ 3: alte([1.75, 5.24]) }),
+    1255: set({ 1: alte([2.1, 6.29]), 3: alte([1.86]), 4: {} }),
+    1256: set({ 0: ingresso(8.41, "SCUOLA SETTEMBRINI"), 3: alte([3.07]) }),
+    1257: set({ 0: alte([1.93, 5.78]), 2: alte([1.93, 5.78]) }),
+    1258: set({ 2: alte([2.27, 6.82]) }),
+    1259: set({ 4: alte([2.28, 6.83]) }),
+    1260: set({ 2: alte([2.1, 6.29]), 4: {}, 5: alte([2.19]) }),
     1840: dan({ 0: aule([1.7, 5.11, 8.52, 11.93]), 1: aule([2.13]), 2: aule([1.72, 5.15, 8.58, 12.01]), 3: aule([2.14]) }),
     1841: dan({ 0: aule([2.96]), 1: aule([1.9]), 2: aule([3.17]), 3: aule([2.89]) }),
     1842: dan({ 4: aule([1.67, 5.0]), 5: {}, 6: aule([3.15]) }),
