@@ -68,7 +68,7 @@ function figura(k, n, x, y, s) {
   else if (n === 'stella') stella(k, 0, 0, 38, true); else { T(k, '7', 3, 5, 84, { c: '#6d0a10', p: 700 }); T(k, '7', 0, 2, 84, { c: '#e3222c', p: 700 }); } k.restore();
 }
 /** quanto si puo' puntare adesso */ const PUNTATE = [1, 2, 5, 10, 20, 50], soldi = G => Math.floor(G.stato.soldi || 0);
-const slot = casa('slot', { titolo: 'Slot', punto: 'slot', icona: 'soldi', clip: 'fermo', casa: true, testo: 'Tre figure uguali e si vince. È solo fortuna: a lungo andare vince sempre la macchina.', come: ['Scegli quanto puntare', 'Premi GIRA', 'Si vince solo con tre figure uguali sulla riga rossa'], nota: 'Si gioca coi soldi del gioco, non con soldi veri.',
+export const slot = casa('slot', { titolo: 'Slot', punto: 'slot', icona: 'soldi', clip: 'fermo', casa: true, testo: 'Tre figure uguali e si vince. È solo fortuna: a lungo andare vince sempre la macchina.', come: ['Scegli quanto puntare', 'Premi GIRA', 'Si vince solo con tre figure uguali sulla riga rossa'], nota: 'Si gioca coi soldi del gioco, non con soldi veri.',
   async gioca(G, { piano: p }) {
     let q = 0, netto = 0, giri = 0, gira = null, fermi = null, vinta = 0, brilla = 0, basta = false; const vede = p.vede = [] /* le tre figure che stanno sulla riga in questo momento */, nastro = ['limone', 'sette', 'ciliegia'].map(f => Array.from({ length: 24 }, (_, j) => (j === 21 ? f : esce()))); p.fase('Tre uguali e vinci', 'È solo fortuna: fermati quando vuoi'); const incassa = () => { if (gira?.paga) { G.paga(gira.paga, 'Vincita alla slot'); netto += gira.paga; gira.paga = 0; } };
     try { await p.giro((dt, k, t) => {
