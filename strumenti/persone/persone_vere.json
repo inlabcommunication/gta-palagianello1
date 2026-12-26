@@ -1189,21 +1189,32 @@
      0.19,
      0.19,
      0.2
+    ],
+    "toppa": [
+     0.082,
+     1.335,
+     0.092
     ]
    },
    "scritte": [
     [
-     "body",
-     0.556,
-     0.535,
-     0.013,
+     "aggiunte",
+     0.54,
+     0.6,
+     0.078,
      "INLAB",
      0,
      "#f2f2f0",
-     1.1,
+     1.45,
      "bold"
     ]
-   ]
+   ],
+   "tinte": {
+    "maglia": 1,
+    "pantaloni": 1,
+    "capelli": 1
+   },
+   "solo_zone": 1
   },
   "enrico": {
    "modello": "Male_Adult_13",

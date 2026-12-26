@@ -31,6 +31,7 @@ def trama_aggiunte(VR, w, h): # colonna sinistra (0..8%): sotto montatura lucida
     if G.get('tasca'): # [u0,v0,u1,v1], colore
         a, b, d, e = G['tasca']; q = (U > a) & (U < d) & (v > b + .02 * (1 - np.abs((U - (a + d) / 2) / ((d - a) / 2)))) & (v < e); cu = np.array(G.get('tasca_colore', [.50, .36, .25]), 'f4') * (1 + .10 * rumore(26) + .05 * rumore(5) + .02 * r.normal(0, 1, (h, w)))[..., None]; m = np.minimum(np.minimum(U - a, d - U) * .92, np.minimum(v - b, e - v) * 1.4); cu *= np.where(m < .005, .6, 1)[..., None]; cu = np.where(((np.abs(m - .013) < .002) & (((x + y) // 5) % 3 > 0))[..., None], (.80, .70, .55), cu); c[q, :3] = cu[q]; s[q] = .22
     if VR.get('frangia'): f_ = np.array(VR['frangia'], 'f4') * (1 + .45 * r.normal(0, 1, (1, w)) * np.ones((h, 1)))[..., None].clip(.4, 2); q = (u < .5) & (v > .85) if not G else (u < .07) & (v > .85); c[q, :3] = f_[q]
+    if VR.get('toppa'): q = (u > .10) & (u < .98) & (v > .55) & (v < .65); c[q] = (.95, .95, .94, 0) # scritta ritagliata: intorno resta la stoffa
     n = (u < .07) & (v <= .85); mo = VR.get('occhiali') or {}; c[n & (v > .5), :3] = np.array(G.get('nastro', VR.get('tela', [.12, .115, .115]))) ; c[n & (v <= .5), :3] = np.array(mo.get('colore', [.045, .045, .05])); s[n & (v <= .5)] = .5; return c, s
 def aggiungi(o, arm, VR, cella, W, H):
     V, _ = punti(o); F = triangoli(o.data); N = normali(V, F); gruppi = [g.name for g in o.vertex_groups]; G = {n: i for i, n in enumerate(gruppi)}; P = np.zeros((len(V), len(gruppi)), 'f4'); cx, cy, cw, ch = cella
@@ -81,6 +82,12 @@ def aggiungi(o, arm, VR, cella, W, H):
             for i in range(n1): a, b = k0 + j * n1 + i, k0 + j * n1 + (i + 1) % n1; fs.append((a, b, b + n1, a + n1))
         fs.append(tuple(k0 + (n2 - 1) * n1 + i for i in range(n1))); zi = [alb.find_nearest(Vector(q)) for q in [(-.115, .10, 1.36), (-.12, .07, 1.44), (-.125, .02, 1.485), (-.128, -.04, 1.46), (-.135, -.10, 1.38), (-.15, -.12, 1.29), (-.175, -.09, 1.20), (-.18, -.01, 1.13), (-.15, .09, 1.10)]]
         pz = [np.array(p) + np.array(n) * .008 for p, n, *_ in zi]; nz = [np.array(n) for p, n, *_ in zi]; q = 25; tt = np.linspace(0, len(pz) - 1, q); I3 = lambda A: np.array([np.interp(tt, np.arange(len(A)), np.array(A)[:, k]) for k in range(3)]).T; nastro(I3(pz), I3(nz), .042, (.035, .52), [vicini(p) for p in I3(pz)])
+    if VR.get('toppa'): # scritta sul petto, nitida anche da vicino: [x, z, larga]
+        xc, zc, la = VR['toppa']; alb = BVHTree.FromPolygons([Vector(v) for v in V], [tuple(f) for f in F]); k0 = len(vs); al = la * .10 / .88 * 2; nx, nz = 9, 3
+        for j in range(nz):
+            for i in range(nx): a, b = i / (nx - 1), j / (nz - 1); p, n, *_ = alb.ray_cast(Vector((xc + (a - .5) * la, -.5, zc + (b - .5) * al)), Vector((0, 1, 0))); vs.append(np.array(p) + np.array([0, -.0022, 0])); uvs.append((.10 + .88 * a, .55 + .10 * b)); ps.append(vicini(np.array(p)))
+        for j in range(nz - 1):
+            for i in range(nx - 1): a = k0 + j * nx + i; fs.append((a, a + 1, a + nx + 1, a + nx))
     if VR.get('occhiali'):
         g = VR['occhiali']; L = np.load(VR['punti'])['P'] + np.array(VR.get('sposta', [0, 0, 0])); ce = [L[[33, 133]].mean(0), L[[362, 263]].mean(0)]; ox = (np.abs(ce[0][0]) + np.abs(ce[1][0])) / 2 + g.get('largo_centro', .002); oz = (ce[0][2] + ce[1][2]) / 2 + g.get('su', -.003); y0 = min(L[[168, 6, 105, 334, 66, 296]][:, 1]) - g.get('avanti', .004); a, b, e = g.get('mezza', [.027, .0205, 4.2]); sp = g.get('spessore', [.0055, .0032]); pr = .0042; testa = np.zeros(len(gruppi)); testa[G['Bip01 Head']] = 1; nn = 28; q_ = V[(np.abs(V[:, 1] - .002) < .02) & (np.abs(V[:, 2] - (ce[0][2] + ce[1][2]) / 2 - .007) < .02) & (np.abs(V[:, 0]) < .12)]; auto = np.abs(q_[:, 0]).max() + g.get('tempia', .0015); curva = lambda x: y0 + 2.2 * np.maximum(0, np.abs(x) - .012) ** 2
         def pezzo(q, f): k = len(vs); vs.extend(q); uvs.extend([(.02 + .03 * (i % 2), .1 + .3 * i / len(q)) for i in range(len(q))]); ps.extend([testa] * len(q)); fs.extend([tuple(k + i for i in t) for t in f])
