@@ -28,6 +28,32 @@ Differenze: portale troppo grosso, balcone basso e corto, casa gialla di due pia
 Corretto: portale a colonnine con base di mattone e architrave, porta bianca, finestra sopra, due condizionatori, insegna INSIEME appesa, balcone lungo coi ricci e mensole, persiane verdi, riquadro colorato al posto del manifesto (solo colori), casa gialla di tre piani coi balconi rosa e i pannelli traforati; macelleria con saracinesca scura, insegna crema e rossa, pannello foto (solo toni di grigio), grate a listelli, portale con lunetta, finestra coi colori blu e arancio, porta crema, tenda verde, pannello "GUSTA", muro crema a sinistra e grigio a destra, persiane bianche con cimasa, ringhiera bianca, cantonali e cornicione, palazzina bianca a fasce rosse con persiane rosse.
 Resta: la saracinesca sta a cavallo di due case del rilievo e si vede in due pezzi; lastre posate a rombi (manca il materiale); insegna sagomata a riccioli fatta dritta.
 
+## Foto 51, 52, 53 (n. 92, vista a sud, lato est, lato ovest)
+Differenze: insegne e teche mancanti, porta senza coppi, balconi del bar lisci, lampioni curvi, stop e cestini inventati, strisce che nella foto non ci sono.
+Corretto: caseificio con insegna, pannello verde e porta bianca; agenzia con insegna rossa e due teche verdi; portoncino col tetto di coppi, targhe, UNIPOL, sei condizionatori, saracinesca marrone, vasi, ringhiere nere; bar con balcone pieno beige e ringhiera bianca, manifesto blu, zoccolo; lampioni alti e dritti, segnali di parcheggio e di divieto, strisce tolte.
+Resta: veranda del bar senza vetri fumé, muro traforato con le fasce rosse (vero: tutto bianco), manifesti, panni stesi, lavagna, i conci dello zoccolo piu' piccoli del vero.
+
+## Foto 54, 55, 28 (n. 118 lato est e lato ovest, n. 95)
+Differenze: casa bianca e palazzo rosso col confine sbagliato, niente cantonali, niente insegne; panificio con due porte qualsiasi; palazzo d'angolo senza cancello e siepe; mattoni arancio mancanti.
+Corretto: due case bianche coi cantonali grigi, fascia alta, garage, porta grigia, portoncino ad arco, AUTOSUD, persiane verdi; palazzo a balconi rossi con tende a righe, pareti beige al primo piano, PARAFARMACIA, porta a griglia, verande bianche; palazzina di mattoni arancio a fasce grigie; siepe, cancello rosso, pilastro, segnali; panificio con saracinesca nera, telai rossi, distributore bianco, cartello dei prodotti, scalini, insegna, balcone tondo; BAR di taglio, porta a listelli, tenda, sedia bianca; ART CAFÈ con telai rossi e tenda scura.
+Resta: piastrelle a losanghe e pietra a listelli del palazzo rosso (solo colore), antenna e comignoli, strisce pedonali davanti alla casa bianca, tavoli bianchi di plastica (nel gioco tavolini neri), il disegno dell'auto sull'insegna.
+
+## Foto 56, 57 (n. 146, lato est e lato ovest)
+Corretto: scala rosso mattone col suo portoncino e la finestra quadrata, casa rosa con le due persiane beige, zoccolo a listelli, balcone panciuto rosso col telo sotto; palazzo d'angolo con balcone tondo pieno e ringhiera bianca panciuta, insegna grigia, serranda alzata a meta', portone bianco a quadretti, finestre marroni della scala, condizionatore; serrande bianche della macelleria; casa gialla bassa coi contatori e la mensola.
+Resta: striscione e telo stropicciato, conifera e siepe in fondo alla traversa, bidone nero (manca il modello), archetto bianco e rosso (vero: grigio), caditoie doppie.
+
+## Foto 58, 59 (n. 121, palazzine e distributore)
+Corretto: palazzine a cinque piani con spalle, parapetti a due fasce grigie e vetro azzurro, piano rialzato col bordo rosso, garage neri, scaletta e ringhiere rosse, ingressi con pensilina grigia, vani scala neri coi traversi rossi, corpo bianco con le finestre, tende; dietro al distributore palazzina a tre piani con tende crema, solette rosse, coppi e veranda di legno, ala bassa con le serrande, palazzo dal muro bianco cieco con la bacheca; lampione alto e segnali.
+Resta: il distributore e' il modello comune (verde, col gabbiotto): vedi richiesta 13; piante messe in automatico davanti ai muri; asfalto del parcheggio scritto nei suoli.
+
+## Foto 60, 61 (n. 172, verso il centro e verso il viadotto)
+Corretto: palazzi di lastre crema con archi di mattone, arcate grandi ai piani, balconi neri coi pannelli bianchi, scala di mattoni, tetto sporgente; palazzo moderno coi frangisole bianchi e le solette grigie (mancava del tutto), palazzina arancio coi balconi curvi, botteghe basse rosa in fondo al cortile, muretto di pietra con la siepe, pilastro, palma, cartelloni, lampioni alti.
+Resta: mattoni piu' rossi del vero (il materiale e' uno solo), tettoia di ferro accanto alla casa bassa, teli di canne sulla terrazza, crepe dell'asfalto.
+
+## Foto 105, 106 (Via Manzoni, Via Masella)
+Corretto: supermercato con le quote giuste, fascia bianca, balconi pieni sull'angolo, persiane rosse, tubo nero; casa bianca alta con porta arancio, scalini, cancelletto dorato, persiana lunga; muro di tufo piu' scuro, palo di legno, segnali visti da dietro, tolti lampione nero, cestino, pino e strisce; casa di Via Masella con balcone tondo a pannello rosa, tapparella, loggia rossa con colonna e parapetti, zoccolo a piastrelle; palazzina azzurra coi balconi lunghi e la gronda rossa, STOP, palma, lampione.
+Resta: scritte del supermercato (vedi richiesta 14), cerchi delle ringhiere, colonna tonda, recinzioni di cantiere, fico.
+
 ## Richieste al capo
 1. **Marciapiedi del corso**: nelle foto 45, 46, 48, 49, 50, 56 sono a lastre beige chiaro (circa #d8c9b0) e gli angoli delle traverse in masselli rosso-rosa (circa #b98a86). Nel gioco sono grigi.
 2. **Righe bianche di parcheggio** automatiche sul corso: nelle foto 42, 43, 45, 49, 51 non ci sono.
@@ -39,3 +65,10 @@ Resta: la saracinesca sta a cavallo di due case del rilievo e si vede in due pez
 8. **Croce verde grande** da farmacia (foto 46): braccia 1,1 m, spenta, verde scuro #1f6b45.
 9. **Segnali**: il retro e' grigio scuro e grosso; nelle foto e' grigio chiaro e sottile.
 10. **Pietre `conci`, `piastre` e `lastre`**: il disegno tira molto al giallo; per averle grigie bisogna dare una tinta azzurrina (#b3b2b8).
+11. **Veranda del bar** (foto 51, 52): vetri fume' scorrevoli alti 2,3 m e tetto bianco; nel gioco e' aperta.
+12. **Recinto `forato` e `forato_alto`** (foto 52): bordo e zoccolo sono rossi, veri sono bianchi come il resto; serve la tinta.
+13. **Distributore di Corso Gramsci** (foto 59): pensilina tutta bianca alta 5 m, un solo palo quadrato, insegna bianca di taglio in cima a un palo alto 11 m con scritto TOIL, due pompe bianche, nessun gabbiotto di vetro; davanti isola di marciapiede col bordo giallo e nero.
+14. **Supermercato di Via Matteotti** (foto 105, casa 976 muro 2): nei dati si chiama GIACAR, nella foto c'e' DOK SUPERMERCATI; la facciata `DOK` in attivita-facciate.js non la usa nessuno e l'attivita' copre le scritte messe nella scheda.
+15. **Strisce pedonali**: tolte tre che nelle foto non ci sono (voce `zebre` in zona-e2.js); mancano invece davanti al n. 118 (foto 54, circa -139.5, 109).
+16. **Posizione delle attivita'**: spostate per farle combaciare con le foto (FACILE.IT, TABACCHI N. 1, CENTRO SCOMMESSE, MACELLERIA MANISI, F.LLI SCHIAVONE, OTTICA DETTOLI), in attivita-dati.js e nel dizionario AMANO di attivita.py.
+17. **Modelli che mancano**: bidone nero, archetto grigio, tavolo di plastica bianca, ringhiera a cerchi, colonna tonda da portico, panno steso singolo.

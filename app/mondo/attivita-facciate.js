@@ -4,7 +4,7 @@
 import { ATTIVITA } from './attivita-dati.js';
 const VS = ['porta_vetri', .95, 0, '#2b2d30'], VP = ['porta_vetri', 1, 0, '#2b2d30']; // vetri della Strega
 export const FACCIATE = {
-  'CENTRO SCOMMESSE': { f: '#8d9093', k: '#1b1c1e', c: 'dritto', entrata: [['porta_vetri', 1.15, 0, '#d5d8da'], ['porta_vetri', .95, 0, '#8d9093']], vicini: .03, tenda: 0, luci: 0 }, // Corso Gramsci, all'angolo prima della macelleria (foto 57), senza marca
+  'CENTRO SCOMMESSE': { f: '#a3a6aa', k: '#2a2b2e', c: 'corsivo', entrata: [['porta_pannelli', 1.72, 2.3, '#e9eaf0'], ['porta_vetri', 1, 2.3, '#c9ccce']], targa: { x: 0, y: 3.22, l: 2.9, h: .58 }, vicini: .05, tenda: 0, luci: 0 }, // Corso Gramsci, all'angolo prima della macelleria (foto 57), senza marca,
   'INVICTUS': { f: '#17181a', k: '#d7f03a', entrata: [['porta_vetri', 1.2, 0, '#17181a'], ['porta_vetri', 1.2, 0, '#17181a'], ['porta_vetri', 1.2, 0, '#17181a']], vicini: .06, tenda: 0 },
   'SALA GIOCHI': { f: '#1b1f45', k: '#ffd84a', entrata: [['porta_vetri', 1.15, 0, '#17181a'], ['porta_vetri', 1.15, 0, '#17181a'], ['porta_vetri', 1.15, 0, '#17181a']], vicini: .06, tenda: 0 },
   'IMMOBILIARE ACTIVA': { f: '#d9e23c', k: '#2f7a35', c: 'dritto', entrata: [['saracinesca', 1.6, 2.7, '#7d7f80']], targa: { x: 0, y: 2.95, l: 1.5, h: .8 }, tenda: 0, luci: 0 },
@@ -38,6 +38,8 @@ export const FACCIATE = {
   'AL POSTO GIUSTO': { f: '#f4efe6', k: '#3a2a22', c: 'corsivo', entrata: [['porta_vetri', .8, 0, '#c9a25c'], [null, .38], ['porta_vetri', 1.05, 0, '#3a2c26'], [null, .64]], vicini: .1, targa: { x: .32, y: 2.68, l: 1.12, h: .3 }, seconda: { t: 'PIZZERIA', f: '#f6f2ea', k: '#c0261f', x: 1.4, y: 1.3, l: .82, h: .95 }, tenda: 0 },
   'FARMACIA GRECO': { f: '#f2f4ef', k: '#2f8a4a', c: 'dritto', entrata: [['saracinesca', 1.05, 0, '#3f6a4c']], targa: { x: -.05, y: 2.78, l: 2.25, h: .5 }, seconda: { t: 'FARMACIA', f: '#f2f4ef', k: '#2f8a4a', x: -1.78, y: 1.65, l: .85, h: .6 }, tenda: 0, luci: 0 },
   'BIOECO SHOP': { f: '#23262a', k: '#7fae5c', c: 'dritto', entrata: [[null, .72], ['fin_nastro', 3.4, 1.62, '#232323']], vicini: .2, targa: { x: -.2, y: 1.95, l: .95, h: .26 }, tenda: 0, luci: 0 },
+  'FACILE.IT STORE': { f: '#d9482f', k: '#ffffff', c: 'dritto', testo: 'FACILE.IT', entrata: [['porta_vetri', .85, 0, '#c4c8c2'], ['porta_vetri', .85, 0, '#c4c8c2']], vicini: .04, targa: { x: 0, y: 2.95, l: 1.95, h: .58 }, tenda: 0, luci: 0 },
+  'MACELLERIA MANISI PAOLO': { f: '#efece6', k: '#b5404a', c: 'dritto', entrata: [['saracinesca', 2.25, 2.9, '#efeee9'], [null, .6], ['saracinesca', 2, 2.9, '#efeee9']], targa: { x: -1.35, y: 3.2, l: 2.2, h: .4 }, vicini: .05, tenda: 0, luci: 0 }, // serrande bianche con la scritta rossa (foto 57),
 };
 /** tavolini, sedie e fioriere davanti a chi li ha: voci come quelle delle schede del paese [nome, x, z, gradi] */
 export const FUORI = ATTIVITA.flatMap(a => (FACCIATE[a.n]?.fuori || []).map(([o, u, d, g]) => { const s = Math.sin(a.r), c = Math.cos(a.r); return [o, +(a.p[0] + c * u + s * (d - 1)).toFixed(2), +(a.p[1] - s * u + c * (d - 1)).toFixed(2), Math.round((180 - a.r * 180 / Math.PI + (g || 0)) % 360)]; }));
