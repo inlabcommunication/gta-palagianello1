@@ -3,7 +3,7 @@ import * as THREE from 'three'; import { applica } from '../motore/lucistrada.js
 import { arrivato, foto, progresso, serve } from '../motore/caricatore.js';
 import { STRATI, LONTANO, S, eMuro, eTerra } from './strati.js';
 import { LATO } from './terreno.js'; import { Diario } from '../motore/diario.js';
-export const comuni = { uNotte: { value: 0 }, uTempo: { value: 0 }, uBagnato: { value: 0 }, uTerraOmbra: { value: .74 }, tMappa: { value: null }, uRiq: { value: new THREE.Vector4(0, 0, 1, 1) } }; // valori condivisi da tutti i materiali del paese
+export const comuni = { uNotte: { value: 0 }, uTempo: { value: 0 }, uBagnato: { value: 0 }, uTerraOmbra: { value: .98 }, tMappa: { value: null }, uRiq: { value: new THREE.Vector4(0, 0, 1, 1) } }; // valori condivisi da tutti i materiali del paese
 async function img(file) { progresso.chiesti++; serve([file]); try { const i = await foto(file, 4); arrivato(file, 1e12); return i; } finally { progresso.fatti++; progresso.ascolta.forEach(g => g(progresso)); } }
 function leggi(i, w, h, sx, sy, sw, sh) { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(i, sx ?? 0, sy ?? 0, sw ?? i.naturalWidth, sh ?? i.naturalHeight, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data; c.width = c.height = 0; return d; }
 /** Taglia una striscia in quadrati, uno alla volta su una tela piccola: con la tela unica (fino a 15872 punti) un telefono con poca memoria restituiva tutto vuoto, cioe' strade e muri neri. Le immagini sono piene: se un quadrato torna trasparente la lettura e' fallita e si rifa' */
@@ -75,7 +75,7 @@ vec3 piega(vec3 N,vec3 p,vec2 uv,vec3 m){ vec3 q0=dFdx(p),q1=dFdy(p); vec2 a=dFd
     if(r.x<.36){ vec2 me=r.x<.12?vec2(3.2,.3+r.y*.35):vec2(.35+r.y*1.1,1.+r.z*4.2); vec2 f=(fract(ce)-.5)*vec2(8.,13.)-(r.zw-.5)*(vec2(7.6,12.6)-2.*me); vec2 q=abs(f)-me; float e=max(q.x,q.y)+(nuvola(g*.21)-.33)*.25,w=.02+fwidth(e),dn=smoothstep(w,-w,e); c*=mix(1.,r.w<.7?.70+.14*r.y:1.13,dn); c*=1.-.22*smoothstep(.05+w,0.,abs(e)); } }
    else if((vStr<${S.basole + .5}&&vStr>${S.basole - .5})||(vStr<${(S.lastre ?? S.basole) + .5}&&vStr>${(S.lastre ?? S.basole) - .5})){ // lastricato: ogni lastra ha il suo grigio, qualcuna rosata o scura, con tratti piu' consumati (foto 1, 3, 8)
     vec3 l1=texture(tP,vMondo.xz*.137).rgb,l2=texture(tP,vMondo.zx*.047+.4).rgb; int il=int(vStr+.5); vec2 ql=vM/uLato[il]; float li=log2(float(textureSize(tC,0).x)); vec3 me=vec3(.3,.55,.15); float am=dot(textureLod(tC,vec3(ql,vStr),li-4.).rgb,me)/max(dot(textureLod(tC,vec3(ql,vStr),li).rgb,me),.02);
-    c=mix(c,vec3(dot(c,me))*vec3(1.03,1.,.95),.4); c*=pow(clamp(am,.5,1.4),il==${S.basole}?.3:1.15)*(.80+.30*l1.r)*(.88+.24*l2.r); c*=mix(vec3(1.),vec3(1.05,.96,.92),smoothstep(.48,.6,l2.g)); c*=.84; }
+    c=mix(c,vec3(dot(c,me))*vec3(1.03,1.,.95),.4); c*=pow(clamp(am,.5,1.4),il==${S.basole}?.2:.75)*(.86+.20*l1.r)*(.91+.18*l2.r); c*=mix(vec3(1.),vec3(1.05,.96,.92),smoothstep(.48,.6,l2.g)); c*=.84; }
    c*=vTin.rgb*1.275*(.62+.42*a+.34*b); if(vStr<${S.asfalto_rattoppato + .5}) c*=1.16; }
   gN=n;
  }
@@ -86,7 +86,7 @@ vec3 piega(vec3 N,vec3 p,vec2 uv,vec3 m){ vec3 q0=dFdx(p),q1=dFdy(p); vec2 a=dFd
       .replace('#include <normal_fragment_maps>', `{ vec2 u_=vStr<-.5?vMondo.xz:vM; vec3 m_=vec3(gN.x*2.-1.,-(gN.y*2.-1.),0.); m_.xy*=1.-gW*.35-gPz*.6; m_.z=sqrt(max(.05,1.-dot(m_.xy,m_.xy))); normal=piega(normal,-vViewPosition,u_,m_); }`)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=totalAcceso;')
       /* dal confronto con le foto vere: in ombra il selciato e' molto piu' scuro dei muri, perche' fra le case vede poco cielo; i muri invece ricevono la luce che rimbalza da terra */
-      .replace('#include <aomap_fragment>', `{ float oc=vStr<-.5?.86:(${eTerra('vStr')}?(vStr<${S.asfalto_rattoppato + .5}?uTerraOmbra:uTerraOmbra+.16):1.); reflectedLight.indirectDiffuse*=oc; reflectedLight.indirectSpecular*=oc; }`);
+      .replace('#include <aomap_fragment>', `{ float oc=vStr<-.5?.86:(${eTerra('vStr')}?(vStr<${S.asfalto_rattoppato + .5}?uTerraOmbra:uTerraOmbra+.1):1.); reflectedLight.indirectDiffuse*=oc; reflectedLight.indirectSpecular*=oc; }`);
   };
   m.customProgramCacheKey = () => 'paese_p' + (q.dettaglio ? 1 : 0); return m;
 }

@@ -1,5 +1,8 @@
 // Disegno: qualita, telecamera, ombre, risoluzione che si adatta da sola, effetti (solo in alta).
 import * as THREE from 'three';
+// Contrasto come nelle foto vere del paese (misurato su 30 confronti: neri piu' fondi, bianchi che splendono). Solo di giorno: con l'esposizione alta della sera si spegne da solo
+{ const K = THREE.ShaderChunk, F = K.tonemapping_pars_fragment, a = F.indexOf('vec3 ACESFilmicToneMapping'), b = F.indexOf('return saturate( color );', a); if (a > 0 && b > 0 && !F.includes('uso_foto')) K.tonemapping_pars_fragment = F.slice(0, b) + `/* uso_foto */ color=saturate(color); { vec3 g=pow(color,vec3(.4545)),h=pow(clamp((g-.045)/.86,0.,1.),vec3(1.3)); g=mix(g,h,.58*smoothstep(1.32,1.1,toneMappingExposure)); color=pow(g,vec3(2.2)); }
+	` + F.slice(b); }
 export const QUALITA = {
   bassa: { nome: 'bassa', texture: 256, aniso: 2, dettaglio: false, suolo: 200, case: 62, solidi: 90, alberi: 150, lontano: 700, moduli: 14000, piante: 9000, viti: 90, oggetti: 2500, ombre: 1024, raggioOmbre: 32, ombreMedie: false, pixel: 1, pixelMax: 1.5, pedoni: 12, auto: 8, luci: 2, effetti: false },
   media: { nome: 'media', texture: 512, aniso: 4, dettaglio: false, suolo: 320, case: 95, solidi: 110, alberi: 280, lontano: 1100, moduli: 26000, piante: 20000, viti: 170, oggetti: 4000, ombre: 2048, raggioOmbre: 46, ombreMedie: false, pixel: 1.35, pixelMax: 2, pedoni: 22, auto: 14, luci: 4, effetti: false },
