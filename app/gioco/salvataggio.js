@@ -28,6 +28,11 @@ export function migra(d) {
 export const leggi = () => { try { return migra(legge(CHIAVE)); } catch (e) { console.warn('salvataggio illeggibile', e.message); return null; } };
 /** 'ok', 'bloccata' (il browser non lascia scrivere) o 'rovinata' (c'e' una partita ma non si apre) */
 export function memoria() { try { localStorage.setItem(CHIAVE + '-prova', '1'); localStorage.removeItem(CHIAVE + '-prova'); } catch { return 'bloccata'; } return localStorage.getItem(CHIAVE) && !leggi() ? 'rovinata' : 'ok'; }
+/** scrive la partita a tutti i costi: se la memoria e' piena si butta quello che si puo' rifare (l'istantanea, il diario dei guasti, le foto del telefono), mai la partita. Al primo salvataggio si chiede al telefono di non cancellarla da solo quando il gioco non si apre per giorni (non su Firefox: li' uscirebbe una domanda) */
+let chiesto = false; function scriviPartita(v) {
+  let ok = scrive(CHIAVE, v); for (const k of ['palagianello-ripresa', 'palagianello-diario', 'palagianello-foto']) { if (ok) break; try { localStorage.removeItem(k); } catch { } ok = scrive(CHIAVE, v); }
+  if (ok && !chiesto) { chiesto = true; try { if (!/firefox/i.test(navigator.userAgent)) navigator.storage?.persist?.().catch(() => { }); } catch { } } return ok;
+}
 /** le auto da ritrovare: tutte le proprie, ovunque siano, e quelle lasciate alla Masseria anche se non sono nostre */
 export function autoDaSalvare(G) {
   const m = posto(G, 'masseria'), io = G.giocatore?.auto;
@@ -36,10 +41,12 @@ export function autoDaSalvare(G) {
 /** scrive la partita; false se si gioca da ospite o se il browser non lo permette */
 export function scrivi(G) {
   const s = G?.stato; if (!s || s.ospite || s.provino) return false; const P = G.giocatore; if (P) { s.salute = Math.max(30, Math.round(P.salute)); s.giubbotto = Math.round(P.giubbotto || 0); } if (G.veicoli) s.auto = autoDaSalvare(G);
-  const ok = scrive(CHIAVE, { ...s, v: VERSIONE, ultimo: Date.now() }); if (ok) { s.ultimo = Date.now(); G.bus?.di('salvato', { ora: s.ora, giorno: s.giorno }); } return ok;
+  const ok = scriviPartita({ ...s, v: VERSIONE, ultimo: Date.now() }); if (ok) s.ultimo = Date.now(); G.bus?.di(ok ? 'salvato' : 'nonSalvato', { ora: s.ora, giorno: s.giorno, come: 'letto', soldi: s.soldi }); return ok;
 }
 /** il salvataggio di fine missione: d = {x, z, r, inAuto, stato} preparato da ripresa.js. qui = dove si riparte con «Continua» */
-export function scriviDaSolo(G, d) { const s = G.stato; if (s.ospite || s.provino) return false; const quando = Date.now(), ok = scrive(CHIAVE, { ...d.stato, v: VERSIONE, ultimo: quando, qui: { x: d.x, z: d.z, r: d.r, inAuto: d.inAuto } }); if (ok) { s.ultimo = quando; G.bus?.di('salvato', { ora: s.ora, giorno: s.giorno }); } return ok; }
+export function scriviDaSolo(G, d) { const s = G.stato; if (s.ospite || s.provino) return false; const quando = Date.now(), ok = scriviPartita({ ...d.stato, v: VERSIONE, ultimo: quando, qui: { x: d.x, z: d.z, r: d.r, inAuto: d.inAuto } }); if (ok) { s.ultimo = quando; G.bus?.di('salvato', { ora: s.ora, giorno: s.giorno, come: 'missione', id: d.id, soldi: s.soldi, /* riscritta solo per la posizione: l'avviso c'e' gia' stato */ zitto: d.zitto }); } return ok; }
+/** «oggi alle 18:32 · capitolo 12 · 340 €»: l'ultimo salvataggio, da leggere nel menu e in pausa. null se non c'e' */
+export function ultimaVolta(v = leggi()) { if (!v?.ultimo) return null; const d = new Date(v.ultimo), g = q => new Date(q.getFullYear(), q.getMonth(), q.getDate()).getTime(), n = Math.round((g(new Date()) - g(d)) / 864e5), h = d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }); return `${n === 0 ? 'oggi' : n === 1 ? 'ieri' : 'il ' + d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' })} alle ${h} · ${v.missione >= CAPITOLI_TOT ? 'prima parte finita' : 'capitolo ' + ((v.missione || 0) + 1)} · ${Math.round(v.soldi).toLocaleString('it-IT')} €`; }
 export const cancella = () => { try { localStorage.removeItem(CHIAVE); } catch { } };
 export const opzioni = () => ogg(legge(OPZIONI)); export const scriviOpzioni = o => scrive(OPZIONI, { ...opzioni(), ...o });
 /** da dove si riparte: chi ha salvato si sveglia davanti a casa, chi comincia arriva in piazza della locomotiva */
