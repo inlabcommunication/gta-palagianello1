@@ -12,6 +12,6 @@ export default libero([
   /* interno = si gioca dentro il locale: l'invito sta accanto al tavolo (interni.js) */
   { id: 'biliardo', titolo: 'Biliardo', luogo: 'Mixò Lounge Bar', locale: 'mixo', interno: true, premio: 2, abilita: 'bar', icona: 'trofeo', testo: 'All’americana, piene contro mezze, con Mimmo, Franco o Michele. Chi imbuca le sue sette e poi la nera ha vinto.', gioca: biliardo },
   { id: 'biliardo_sala', titolo: 'Biliardo', luogo: 'Sala Giochi', locale: 'salagiochi', interno: true, orario: [9, 3], premio: 4, abilita: 'forma', icona: 'punto', effetti: { socialita: 4 }, testo: 'All’americana, piene contro mezze, con gli amici di Domenico. Chi imbuca le sue sette e poi la nera ha vinto.', gioca: biliardoSala },
-  { id: 'freccette', titolo: 'Freccette', luogo: 'Mixò Lounge Bar', locale: 'mixo', interno: true, premio: 2, abilita: 'bar', icona: 'trofeo', testo: 'Tre freccette a testa, si scende fino a zero preciso.', gioca: freccette },
+  { id: 'freccette', titolo: 'Freccette', luogo: 'Mixò Lounge Bar', locale: 'mixo', interno: true, premio: 2, abilita: 'bar', icona: 'trofeo', testo: 'Quattro giri da tre freccette: vince chi fa più punti.', gioca: freccette },
   { id: 'carte', titolo: 'Briscola', luogo: 'Mixò Lounge Bar', locale: 'mixo', interno: true, premio: 2, abilita: 'bar', icona: 'trofeo', testo: 'Una partita a briscola al tavolo vicino alla vetrina.', gioca: carte },
 ]);
