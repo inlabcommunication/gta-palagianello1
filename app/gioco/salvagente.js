@@ -1,16 +1,28 @@
 // Il salvagente: a ogni fotogramma controlla che la partita sia in uno stato buono (posizione, telecamera, strati, luce, veli) e, se no, rimette l'ultimo stato buono.
 // Non tocca soldi, missioni e veicoli: sposta il protagonista solo se la sua posizione non esiste piu'.
-import { Diario } from '../motore/diario.js';
+import { Diario } from '../motore/diario.js'; import { puntoLibero } from './luoghi.js';
 const f = Number.isFinite, buono = v => f(v?.x) && f(v?.y) && f(v?.z);
 export function creaSalvagente(G) {
   const S = G.salvagente = { interventi: 0, buio: 0 }, ultimo = { x: G.fuoco.x, y: null, z: G.fuoco.z, r: 0 }, R = G.renderer; let visti = 0, tVelo = 0, tOcchio = 5, neri = 0, pbo = null, attende = null; const P = () => G.giocatore;
   const nota = (tipo, t) => { S.interventi++; Diario.scrivi(tipo, t); };
+  /** il punto libero piu' vicino sulla strada: da li' si va dappertutto */
+  function inStrada(x, z, auto, r) { const v = G.rete.vicina(x, z, 6, A => A.k !== 'statale') || G.rete.vicina(x, z, 14) || (() => { let m = 1e9, b = null; for (const A of G.rete.archi) A.p.forEach((q, i) => { const d = Math.hypot(q[0] - x, q[1] - z); if (d < m) { m = d; b = { x: q[0], z: q[1], arco: A, d: A.s[i] }; } }); return b; })() /* una casa sperduta in campagna: la strada piu' vicina di tutte */; if (!v) return null; const q = G.rete.lungo(v.arco, v.d), r1 = Math.atan2(q.dx, q.dz); return { r: r1, ...(puntoLibero(G, v.x, v.z, auto ? { auto, r: r1 } : {}) || { x: v.x, z: v.z }) }; }
+  /** chi e' rimasto incastrato torna in strada, a piedi o con la sua auto. Lo chiama il gioco quando se ne accorge, oppure il tasto della pausa. Non costa niente e non tocca la missione */
+  S.libera = (perche = 'chiesto dal giocatore') => {
+    const p = P(), v = p.auto; if (G.interni?.dentro || G.interni?.occupato || p.ko) return false; const c = v ? v.pos : p.pos, q = inStrada(c.x, c.z, v?.meta, p.r); if (!q) return false; nota('incastrato', perche + ' a ' + c.x.toFixed(1) + ' ' + c.z.toFixed(1));
+    if (v) v.telaio?.metti?.(q.x, q.z, q.r); else { if (p.legato?.v?.occupante === p) p.legato.v.occupante = null; p.legato = p.fila = p.scende = null; p.stato = 'piedi'; if (!G.dialoghi?.aperto) p.bloccato = false; p.persona.smetti(.1); p.metti(q.x, q.z, q.r); } G.camera.guida(null); G.camera.dietro(q.r); tDentro = 0; return true;
+  }; let tDentro = 0;
+  /** dentro una casa non c'e' niente e non c'e' porta: dopo un secondo si torna fuori, nell'ultimo punto buono o in strada */
+  S.case_ = dt => {
+    const p = P(), v = p.auto, c = v ? v.pos : p.pos; if (G.interni?.dentro || p.stato === 'posa' || !buono(c) || !G.citta.casaIn(c.x, c.z, c.y + .2)) { tDentro = 0; return; } if ((tDentro += dt) < 1) return; tDentro = 0; S.liberati = (S.liberati || 0) + 1;
+    if (!v && f(ultimo.x) && !G.citta.casaIn(ultimo.x, ultimo.z) && Math.hypot(ultimo.x - c.x, ultimo.z - c.z) < 30 && p.stato === 'piedi') { nota('incastrato', 'dentro una casa a ' + c.x.toFixed(1) + ' ' + c.z.toFixed(1)); p.metti(ultimo.x, ultimo.z, p.r, ultimo.y ?? undefined); G.camera.dietro(p.r); } else S.libera('dentro una casa');
+  };
   /** dopo i passi di gioco, prima della telecamera */
   S.posizione = () => {
     const p = P(), v = p.auto, sotto = (q, y) => !G.interni?.dentro && y < G.T.altezza(q.x, q.z) - 60;
     if (v && (!buono(v.pos) || sotto(v.pos, v.pos.y))) { nota('posizione', 'veicolo in un punto impossibile'); v.telaio?.metti?.(ultimo.x, ultimo.z, ultimo.r); if (!buono(v.pos)) { p.auto = null; v.occupante = null; G.scena.attach(p.persona.g); p.stato = 'piedi'; p.metti(ultimo.x, ultimo.z, ultimo.r); } return; }
     if (!v && (!buono(p.pos) || sotto(p.pos, p.pos.y))) { nota('posizione', 'giocatore in un punto impossibile'); if (p.stato !== 'ko') p.stato = 'piedi'; p.metti(ultimo.x, ultimo.z, f(ultimo.r) ? ultimo.r : 0, ultimo.y ?? undefined); G.camera.dietro(f(ultimo.r) ? ultimo.r : 0); return; }
-    if (!f(p.r)) p.r = f(ultimo.r) ? ultimo.r : 0; const q = v ? v.pos : p.pos; if (p.aTerra || v) { ultimo.x = q.x; ultimo.z = q.z; ultimo.y = v ? null : q.y; ultimo.r = v ? v.r ?? p.r : p.r; }
+    if (!f(p.r)) p.r = f(ultimo.r) ? ultimo.r : 0; const q = v ? v.pos : p.pos; if ((p.aTerra || v) && !G.citta.casaIn?.(q.x, q.z, q.y + .2)) { ultimo.x = q.x; ultimo.z = q.z; ultimo.y = v ? null : q.y; ultimo.r = v ? v.r ?? p.r : p.r; }
   };
   /** dopo la telecamera: niente numeri rotti, strato giusto fra dentro e fuori */
   S.telecamera = () => {

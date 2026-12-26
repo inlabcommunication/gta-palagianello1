@@ -1,0 +1,19 @@
+// Pagina della prova muri.mjs: il giocatore spinge contro le case del paese da tutte le parti, a caso ma sempre uguale
+import '../../app/prova-traffico.js'; import { puntoLibero } from '../../app/gioco/luoghi.js';
+const DT = 1 / 30, attesa = () => new Promise(r => setTimeout(r)); let seme = 3; const caso = () => { seme = (seme * 16807) % 2147483647; return seme / 2147483647; };
+const tasti = o => { const g = G.comandi.tenuti; for (const k of ['su', 'corri']) o[k] ? g.add(k) : g.delete(k); if (o.salta) G.comandi.premi('salta'); else g.delete('salta'); };
+window.muri = async (n, s0, senza) => {
+  const casaIn = G.citta.casaIn; if (senza) G.citta.casaIn = () => null; /* come se le difese non ci fossero: serve a vedere che la prova se ne accorge */ seme = s0; const P = G.giocatore, r = { posti: 0, corse: 0, salti: 0, auto: 0, dentro: [], liberi: [], fermi: [], tasto: [], incidenti: 0 }, qui = () => [+P.pos.x.toFixed(1), +P.pos.y.toFixed(1), +P.pos.z.toFixed(1)], casa = () => casaIn(P.pos.x, P.pos.z, P.pos.y + .2); let k = 0; const giro = async (s, f) => { for (let t = 0; t < s; t += DT) { f?.(t); G.passo(DT); if (++k % 40 === 0) await attesa(); } };
+  const verso = a => { G.camera.dietro(a, .1); G.camera.yaw = a; P.r = a; }, case_ = [...G.citta.perPezzo.values()].flat().filter(c => c.pareti.some(w => w.k > 1)), v = G.veicoli.crea ? await G.veicoli.crea('cittadina', P.pos.x + 4, P.pos.z, 0) : null;
+  while (r.posti < n) {
+    const c = case_[Math.floor(caso() * case_.length)], w = c.pareti.filter(w => w.k > 1).sort((a, b) => b.L - a.L)[0], m = caso() * w.L, x = w.x + w.dx * m + w.nx * 1.6, z = w.z + w.dz * m + w.nz * 1.6; if (casaIn(x, z)) continue; r.posti++; P.metti(x, z); G.fuoco.copy(P.pos); await G.citta.prepara?.(x, z); await giro(.6);
+    // corre, salta e scavalca in dodici direzioni, con le cose della strada in mezzo
+    for (let i = 0; i < 12; i++) { const q = puntoLibero(G, x, z); if (!q) break; P.metti(q.x, q.z); const a = Math.atan2(-w.nx, -w.nz) + (i - 6) * .5236 + caso() * .3; verso(a); let peggio = 0; await giro(2.6, t => { verso(a + Math.sin(t * 3) * .5); const s = Math.floor(t * 5) % 4 === 0 && i % 2; if (s) r.salti++; tasti({ su: 1, corri: i % 3, salta: s }); if (casa()) peggio++; }); tasti({}); r.corse++; if (peggio) r.incidenti++; if (casa()) { await giro(1.3); if (casa()) r.dentro.push([...qui(), casa().u.id]); } }
+    // messo a forza dentro la casa: deve uscirne da solo, e poi poter camminare
+    { const u = c.u; P.metti(u.cx, u.cz); if (casa()) { await giro(1.6); if (casa()) r.liberi.push([...qui(), u.id]); } }
+    // dopo il tasto si cammina davvero
+    { P.metti(u0(c)[0], u0(c)[1]); if (!G.salvagente.libera()) r.tasto.push([...qui(), 'non parte']); await giro(.3); const x0 = P.pos.x, z0 = P.pos.z; let m = 0; for (let i = 0; i < 4 && m < 4; i++) { P.metti(x0, z0); verso(P.r + i * 1.57); await giro(2, () => { tasti({ su: 1, corri: 1 }); m = Math.max(m, Math.hypot(P.pos.x - x0, P.pos.z - z0)); }); tasti({}); } if (m < 4) r.tasto.push([+x0.toFixed(1), +z0.toFixed(1), 'fermo', +m.toFixed(1)]); }
+    // auto lasciata di traverso contro il muro: si scende dal lato libero, mai dentro
+    if (v?.telaio || v?.fisica) for (const l of [1, -1]) { const h = v.meta.larghezza / 2 + .12, X = w.x + w.dx * m + w.nx * h, Z = w.z + w.dz * m + w.nz * h, a = Math.atan2(w.dx, w.dz) + (l < 0 ? Math.PI : 0); v.fisica?.(true); v.telaio?.metti?.(X, Z, a); await giro(.4); P.metti(X + w.nx * 2, Z + w.nz * 2); if (!await Promise.race([P.sali(v), giro(7)]) && P.stato !== 'auto') { await giro(1); } if (P.stato !== 'auto') { P.libera?.(); continue; } await giro(.5); P.scendi(true); await giro(4); r.auto++; if (casa()) r.dentro.push([...qui(), 'sceso', casa().u.id]); else if (P.stato !== 'piedi') r.fermi.push([...qui(), P.stato]); }
+  } return r;
+}; const u0 = c => [c.u.cx, c.u.cz];

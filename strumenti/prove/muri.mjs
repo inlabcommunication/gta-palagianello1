@@ -1,0 +1,5 @@
+// Nessuno finisce dentro una casa: node strumenti/prove/muri.mjs [quanti posti] [seme] [senza: spegne le difese] -> 1 se il giocatore resta in una casa o in un posto da cui non si esce
+// In ogni posto: corre contro i muri da tutte le parti, salta e scavalca, scende dall'auto addosso alle case, viene messo a forza dentro una casa (deve uscirne da solo), e il tasto «Sono incastrato» lo riporta in strada.
+import { pagina } from './pagina.mjs'; const [, , n = '12', seme = '3', senza = ''] = process.argv;
+const p = await pagina('strumenti/prove/muri-pagina.js', {}); await p.P.evaluate(o => window.avvia(o), { x: -160, z: -240, moduli: [] }); const r = await p.P.evaluate(([a, b, c]) => window.muri(a, b, c), [+n, +seme, senza]);
+console.log(JSON.stringify(r)); for (const e of p.errori.slice(0, 3)) console.log(e.slice(0, 300)); await p.chiudi(); const male = r.dentro.length || r.liberi.length || r.fermi.length || r.tasto.length || !r.corse; console.log(male ? 'DA RIVEDERE' : 'NESSUNO RESTA NEI MURI'); process.exit(male ? 1 : 0);

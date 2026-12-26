@@ -57,6 +57,7 @@ export const ATTIVITA = [
   {"n": "IL GUSTO", "t": "macelleria", "s": "MACELLERIA", "civ": "46", "via": "Corso Antonio Gramsci", "casa": 9403, "muro": 0, "x": 3.6, "l": 1.7, "p": [-193.1, -85.1], "r": 1.795},
   {"n": "IMMOBILIARE ACTIVA", "t": "agenzia", "s": "AGENZIA IMMOBILIARE", "civ": "20", "via": "Via Roma", "casa": 1420, "muro": 1, "x": 4.74, "l": 3.2, "p": [-51.1, -232.4], "r": -0.052},
   {"n": "INPOST POINT", "t": "agenzia", "s": "RITIRO PACCHI", "civ": "", "via": "Piazza Vittorio Emanuele II", "casa": 895, "muro": 3, "x": 3.4, "l": 3.2, "p": [-212.2, -285.1], "r": -1.596},
+  {"n": "INVICTUS", "t": "palestra", "s": "PALESTRA", "civ": "9", "via": "Via Luigi Settembrini", "casa": 928, "muro": 1, "x": 3.15, "l": 4.4, "p": [-172.7, -259.1], "r": 1.542},
   {"n": "L'ISOLA VERDE", "t": "pizzeria", "s": "PIZZERIA", "civ": "28", "via": "Via Giovanni Paisiello", "casa": 1815, "muro": 3, "x": 1.85, "l": 3.2, "p": [-38.8, -261.8], "r": -1.594},
   {"n": "LA BOTTEGA DELLA PIZZA", "t": "pizzeria", "s": "PIZZERIA", "civ": "9", "via": "Piazza Vittorio Emanuele II", "casa": 438, "muro": 1, "x": 1.91, "l": 3.2, "p": [-226.8, -252.3], "r": 1.714},
   {"n": "LA SPESA CON MARGHERITA", "t": "supermercato", "s": "SUPERMERCATO", "civ": "71", "via": "Via Giacomo Matteotti", "casa": 1833, "muro": 1, "x": 5.46, "l": 5.6, "p": [3.2, -170.3], "r": 0.074},
