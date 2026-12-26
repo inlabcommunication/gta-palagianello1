@@ -108,7 +108,7 @@ export default {
         } } } },
   nuove: { 9400: { p: [[x, z]…], k: [3, 1, 2, 1], pt } },   // corpi che la carta non ha (portale fra due case); poi si descrivono in case: come gli altri. Numeri: A 9000, B 9100, C 9200, D 9300, E 9400, F 9500, G 9600, H 9700, I 9800, L 9900
   suoli: [{ tipo: 'lastre'|'masselli'|'mattoncini'|'cubetti'|'basole'|'marciapiede'|'cotto'…, p: [[x, z]…], tinta: '#…', su: ['piazza', 'marciapiede'], base: 'piazza'|'marciapiede'|'asfalto'|'basole'|'prato'|'vialetto'|'cemento' }],   // tipo = materiale; su = solo su quei suoli; base = cambia proprio il suolo (piazza e marciapiede sono rialzati di 12 cm). Vale dopo aver rifatto il suolo (lo fa il capo)
-  recinti: [{ tipo: 'intonaco'|'tufo'|'secco'|'siepe'|'ferro'|'verde'|'catena', h, p: [[x, z]…], tinta, cappello: 'coppi'|'pietra', tcappello, sporco }],
+  recinti: [{ tipo: 'intonaco'|'tufo'|'secco'|'siepe'|'ferro'|'verde'|'catena'|'ruggine'|'pannelli'|'affissioni'|'rete_arancio'|… (elenco in citta.js), h, p: [[x, z]…], tinta, cappello: 'coppi'|'pietra', tcappello, sporco }],
   oggetti: [['lampione_due_lanterne', x, z, gradi], ['fila', 'sedia_ocra', x0, z0, x1, z1, quanti, gradi]],   // gradi di bussola verso cui guarda il davanti (0 nord, 90 est, 180 sud)
   alberi: [['arancio', x, z, grandezza], ['fila', 'palla', x0, z0, x1, z1, quanti, grandezza]],
   via: { oggetti: [[[x, z]…]], alberi: […], muri: […] }     // poligoni dove si tolgono arredo, alberi e muretti messi in automatico
@@ -193,4 +193,6 @@ Coordinate: metri, x est, z sud, y su. `rotation.y=r` guarda verso `(sin r, cos 
 - Tappe ogni 100 m: prossima verde, le altre gialle, traguardo a scacchi. `R.gara()` in `radar.js` le disegna su radar e mappa.
 - Chi aggiusta la Stoccarda con Gianmarco: `SQUADRA` in `capitoli.js` (nomi, mestieri, battute). `v.scarico = true` = scarico sportivo, rombo piu' basso e forte (`suono.js`).
 - Stoccarda e Toro sopra i 110 km/h si incollano alla strada (`incollata` in `telaio.js`); gli altri mezzi non sono toccati. Prova: `strumenti/prove/tenuta.mjs`. La gara guidata coi tasti: `strumenti/prove/gara.mjs`.
+- Le vie rifatte dalle foto di fine anno: `veri/zona-mt.js` (Via Matteotti e fine di Via Manzoni), `veri/zona-mg.js` (Via delle Magnolie e inizio di Via dello Sport), `veri/zona-mf.js` (ritocchi sparsi: quartiere sud, Corso Gramsci, Piazza del Rosario, Via Roma est, Via Lungogravina, piazza). I disegni a quadretti sui muri (`murale_cuore`, `murale_gufo`) e la rete arancione sono in `arredo_terrazza.mjs`.
+- Le scritte sui muri e sulle insegne stanno in una tela sola da 208 posti (`POSTI` in `vera.js`): prima di inventare un colore nuovo per la stessa scritta, riusare quello che c'e'. `schede.mjs tutte` dice quanti posti sono presi, `attivita.mjs` si ferma se non bastano.
 - La rotonda prima di Sacramento: `app/mondo/rotonda.js` (cordolo), `veri/zona-ro.js` (alberi), `veri/zona-m.js` (cartelli e frecce).

@@ -11,7 +11,6 @@ export default {
     886: { piani: 2, pt: 5, pi: 3.6, par: .9 }, 
     1428: { piani: 2, pt: 4.4, pi: 3.6, par: .6 },
     // il palazzo rosa a fasce bordo' dall'altra parte del parco
-    1438: { piani: 4, muro: 'intonaco', tinta: '#f0b7ae', sporco: .15, cornici: 0, marca: '#a14d50', cornicione: [1, '#a14d50'], zoccolo: { h: 1, tinta: '#b9807c' }, soletta: '#a14d50', tapp: '#efe6dc' }, 1439: { piani: 4, muro: 'intonaco', tinta: '#f0b7ae', sporco: .15, cornici: 0, marca: '#a14d50', cornicione: [1, '#a14d50'], zoccolo: { h: 1, tinta: '#b9807c' }, soletta: '#a14d50', tapp: '#efe6dc' }, 1440: { piani: 4, muro: 'intonaco', tinta: '#f0b7ae', sporco: .15, cornici: 0, marca: '#a14d50', cornicione: [1, '#a14d50'], zoccolo: { h: 1, tinta: '#b9807c' }, soletta: '#a14d50', tapp: '#efe6dc' }, 1441: { ringhiera: '#6f7478', auto: false, muri: { 7: { fori: [['saracinesca', [2.2, 6.4], 0, { l: 2.6 }], ['pf_avvolgibile', 5.6, [1, 2, 3]], ['fin_vetro', 1.8, [1, 2, 3]]], balconi: [[[3.4, 8.2], [1, 2, 3], { d: 1.3, ring: 'dritta' }]], pezzi: [['condizionatore', 3, 5.2, {}]] }, 5: { fori: [['pf_avvolgibile', 2.4, [1, 2, 3]]], balconi: [[[.4, 4.4], [1, 2, 3], { d: 1.2, ring: 'dritta', tondo: .5 }]] } }, piani: 4, muro: 'intonaco', tinta: '#f0b7ae', sporco: .15, cornici: 0, marca: '#a14d50', cornicione: [1, '#a14d50'], zoccolo: { h: 1, tinta: '#b9807c' }, soletta: '#a14d50', tapp: '#efe6dc' }, 1442: { piani: 4, muro: 'intonaco', tinta: '#f0b7ae', sporco: .15, cornici: 0, marca: '#a14d50', cornicione: [1, '#a14d50'], zoccolo: { h: 1, tinta: '#b9807c' }, soletta: '#a14d50', tapp: '#efe6dc' },
   },
   // --- la piazza della locomotiva e il parco, dalle foto dell'utente: da nord a sud passeggio chiaro, gradino, cubetti grigi, cordolo chiaro, pista ocra, prato col vialetto a curve
   suoli: [
@@ -43,7 +42,7 @@ export default {
   ],
   alberi: [['ulivo_antico', -198.2, -198.5, 1], 
     // alberelli tondi: lungo la strada, e in fila fra la pista e il prato
-    ['fila', 'palla', -196, -226, -136, -227, 7, 1], ['fila', 'palla', -84, -227.6, -34, -228.2, 6, 1],
+    ['fila', 'palla', -196, -226, -136, -227, 7, 1],
     ['fila', 'arancio', -170, -200.6, -44, -203, 17, 1.05], ['fila', 'palla', -156, -196.6, -52, -199, 9, .8],
     // i pini grandi dietro la locomotiva, il cedro e le palme
     ['pino_domestico', -178, -180.4, 1.05], ['pino_domestico', -168.5, -181.2, 1.15], ['pino_domestico', -158, -180.2, 1], ['pino_aleppo', -150, -181.6, 1.1], ['palma', -186.5, -181.4, .8], ['conifera', -74, -181, 1.25], ['pino_domestico', -118, -181, .9], ['palma', -96, -183, .7],

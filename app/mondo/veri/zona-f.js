@@ -7,7 +7,6 @@ export default {
     1895: palazzo({ 4: { fori: [['garage', 3.1, 0, { l: 2.8 }], pf([1.7, 4.5], [1, 2], 'pf_avvolgibile')], balconi: [bal(.4, 5.8, [1, 2], { d: 1 })] }, 2: { fori: [['garage', 2.3, 0, { l: 2.6 }], ['finestra_tapparella', 2.3, [1, 2], {}]] }, 1: { fori: [['finestra_tapparella', [2.4, 7.6], [1, 2], {}], ['fin_vetro', [2.4, 7.6], 0, {}]] }, 5: { fori: [pf([2.4, 7.6], [1, 2], 'pf_avvolgibile'), ['garage', 3, 0, {}]], balconi: [bal(.6, 9.8, [1, 2], { d: 1.1 })] } }, { piani: 3, pt: 3.4, pi: 3.2, par: 1, tinta: '#d9907c', sporco: .3, marca: '#b86a58', cornicione: [1, '#b86a58'], ringhiera: NERO, soletta: '#e6d2c2', tapp: '#8a5a44', serranda: '#8b8278', zoccolo: T(.8, '#cdb8a6') }),
     // le case gialle basse dietro la palma
     1892: giallo({ 26: { fori: [['fin_persiane', [2.4, 6.6], 0, {}], ['porta_pannelli', 4.6, 0, {}]] }, 27: { fori: [['fin_persiane', [2.6, 9], 0, {}], ['garage', 5.8, 0, {}]] }, 25: { fori: [['fin_persiane', [2.4, 6.4], 0, {}]] } }),
-    1839: palazzo({ 12: { fori: [['saracinesca', [3, 12.4], 0, { l: 2.4 }], ['porta_pannelli', 7.6, 0, {}], pf([3, 8, 13], [1, 2], 'pf_avvolgibile')], balconi: [bal(.4, 7.4, [1, 2], { d: 1.3 }), bal(8.4, 15.4, [1, 2], { d: 1.3 })] }, 11: { fori: [['fin_persiane', 4, [0, 1, 2], { tinta: '#8a5a34' }]] } }, { piani: 3, tinta: '#eeeeec', ringhiera: '#e4e6e6', soletta: '#d9d9d6', zoccolo: T(.9, '#cfccc4') }),
   },
   posti: [[-30, 34.6, 165], [-27.2, 35.2, 165], [-24.4, 35.8, 165], [1.5, 38.6, 165], [4.3, 38, 165]],
   // il muretto bianco coi coppi delle villette (foto 102)

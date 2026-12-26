@@ -72,7 +72,7 @@ export const ATTIVITA = [
   {"n": "NUOVA CASA IMMOBILIARE", "t": "agenzia", "s": "AGENZIA IMMOBILIARE", "civ": "36", "via": "Via Cavour", "casa": 1091, "muro": 0, "x": 1.85, "l": 3.2, "p": [-205.4, 98.3], "r": 3.081},
   {"n": "OTTICA DETTOLI", "t": "negozio", "s": "OTTICA", "civ": "141", "via": "Corso Antonio Gramsci", "casa": 1604, "muro": 2, "x": 4.9, "l": 5.6, "p": [-91.6, 309.1], "r": -1.36},
   {"n": "PANIFICIO SANTA LUCIA", "t": "panificio", "s": "PANIFICIO", "civ": "9", "via": "Via Giulio Cesare", "casa": 1539, "muro": 6, "x": 5.4, "l": 2.2, "p": [-116.7, 47.4], "r": -2.911},
-  {"n": "PAPAYA", "t": "ristorante", "s": "RISTORANTE PIZZERIA", "civ": "36", "via": "Via Gaetano Salvemini", "casa": 2184, "muro": 1, "x": 3.82, "l": 4.4, "p": [53.0, 144.9], "r": -3.112},
+  {"n": "PAPAYA", "t": "ristorante", "s": "RISTORANTE PIZZERIA", "civ": "36", "via": "Via Gaetano Salvemini", "casa": 2184, "muro": 1, "x": 6.42, "l": 4.4, "p": [50.4, 145.0], "r": -3.112},
   {"n": "PIZZERIA IL QUADRIFOGLIO", "t": "pizzeria", "s": "PIZZERIA TRATTORIA", "civ": "12", "via": "Via dello Sport", "casa": 2148, "muro": 5, "x": 2.76, "l": 3.2, "p": [49.8, -56.4], "r": -2.921},
   {"n": "PRINCIPE CARNI", "t": "macelleria", "s": "MACELLERIA", "civ": "6", "via": "Via Giosuè Carducci", "casa": 993, "muro": 4, "x": 9.45, "l": 4.4, "p": [-160.9, -89.4], "r": -2.925},
   {"n": "PROPOSTE", "t": "negozio", "s": "ABBIGLIAMENTO DONNA", "civ": "35", "via": "Via Mottola", "casa": 947, "muro": 1, "x": 5.51, "l": 4.4, "p": [-148.9, -288.8], "r": 1.541},
