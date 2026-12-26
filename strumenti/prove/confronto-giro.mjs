@@ -1,0 +1,15 @@
+// Le foto a piedi dell'utente (foto_utente/giro/NNNN.png, solo da guardare) accanto al gioco, dallo stesso punto: node strumenti/prove/confronto-giro.mjs 6700,6701|6690-6699|tutte cartella ['{"ora":15.5,"auto":true}']
+// GIRO: numero: [x, z, guarda x, guarda z, inclinazione in gradi (+ su), apertura verticale]
+import { pagina } from './pagina.mjs'; import sharp from 'sharp'; import { mkdirSync, readFileSync } from 'node:fs';
+const [, , quali = 'tutte', dir = '.', op = '{}'] = process.argv, o = { ora: 15.5, q: 'media', auto: false, ...JSON.parse(op) }, W = 380, H = Math.round(W * 2868 / 1320), DOVE = process.env.FOTO_VERE || 'foto_utente', t0 = Date.now(); mkdirSync(dir, { recursive: true });
+const GIRO = JSON.parse(readFileSync(new URL('./giro.json', import.meta.url)));
+const L = Object.keys(GIRO).map(Number).filter(n => quali === 'tutte' || quali.split(',').some(q => { const [a, b = a] = q.split('-').map(Number); return n >= a && n <= b; }));
+const p = await pagina('app/prova-gioco.js', { w: W, h: H, attesa: 110000 }), P = p.P;
+await P.evaluate(o => window.avvia({ q: o.q, moduli: ['traffico', 'gente', 'meteo', 'garage'], stato: { ora: o.ora, giorno: 1 } }), o); console.log('pronto', ((Date.now() - t0) / 1000).toFixed(0) + 's');
+for (const n of L) { const [x, z, ax, az, su = 0, fov = 67] = GIRO[n];
+  try {
+    await P.evaluate(async q => { const g = G.giocatore, l = Math.hypot(q.ax - q.x, q.az - q.z), dx = (q.ax - q.x) / l, dz = (q.az - q.z) / l, i = q.su * Math.PI / 180; await G.citta.prepara?.(q.x, q.z); g.metti(q.x - dx * 6, q.z - dz * 6, 0); G.fuoco.copy(g.pos); for (let i = 0; i < 12; i++) { G.passo(1 / 15); if (i % 4 === 0) await new Promise(r => setTimeout(r, 30)); } if (!q.auto) for (const v of G.veicoli.tutti) if (v.vista?.g) v.vista.g.visible = false; g.persona.g.visible = false; const y = G.T.quota(q.x, q.z) + 2.2; return window.foto({ cam: [q.x, y, q.z], a: [q.x + dx * Math.cos(i) * 10, y + Math.sin(i) * 10, q.z + dz * Math.cos(i) * 10], fov: q.fov, passa: false }); }, { x, z, ax, az, su, fov, auto: o.auto });
+    const gioco = await P.screenshot({ type: 'png' }), vera = await sharp(`${DOVE}/giro/${n}.png`).resize(W, H).toBuffer(), alta = Math.round(H * .9);
+    await sharp({ create: { width: W * 2 + 6, height: alta + 22, channels: 3, background: '#111' } }).composite([{ input: Buffer.from(`<svg width="${W * 2}" height="22"><text x="6" y="16" font-family="DejaVu Sans" font-size="13" fill="#fff">${n}  x ${x} z ${z}  VERA | GIOCO</text></svg>`), left: 0, top: 0 }, { input: await sharp(vera).extract({ left: 0, top: 0, width: W, height: alta }).toBuffer(), left: 0, top: 22 }, { input: await sharp(gioco).extract({ left: 0, top: 0, width: W, height: alta }).toBuffer(), left: W + 6, top: 22 }]).jpeg({ quality: 84 }).toFile(`${dir}/G_${n}.jpg`); console.log(n, ((Date.now() - t0) / 1000).toFixed(0) + 's');
+  } catch (e) { console.log(n, 'ERRORE', e.message.slice(0, 300)); } }
+for (const e of p.errori.slice(0, 5)) console.log(e.slice(0, 300)); await p.chiudi(); process.exit(0);

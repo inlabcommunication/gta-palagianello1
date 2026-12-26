@@ -56,7 +56,7 @@ export default {
   // muretti bassi con gli aranci davanti alle due file, lampioni a due lanterne in mezzo
   recinti: [...[[-233.5, -420.6, -234.1, -412.6], [-234.3, -409.6, -234.9, -401.6], [-235.1, -398.6, -235.7, -390.8], [-183.7, -418, -184.2, -410.6], [-184.4, -407.6, -184.9, -400], [-185.1, -397, -185.7, -389.4]].map(([a, b, c, d]) => ({ tipo: 'intonaco', h: .55, p: [[a, b], [c, d]], tinta: '#e6dfd0', cappello: 'pietra', tcappello: '#ece5d6', sporco: .3 })),
     // il muro di pietra lungo Via Cavalieri di Vittorio Veneto, sotto il castello (foto 15)
-    { tipo: 'secco', h: 2.9, p: [[-119.2, -563.3], [-124.9, -541.3], [-130.6, -519.3], [-132, -513], [-133, -505.9], [-133, -498.4], [-131.5, -470.2]], tinta: '#a9a6a4', sporco: .9 }],
+    { tipo: 'secco', h: 2.9, p: [[-119.2, -563.3], [-124.9, -541.3], [-130.6, -519.3], [-132, -513]], tinta: '#a9a6a4', sporco: .9 }, /* verso l'incrocio si abbassa e schiarisce (foto 6667, 6669) */ { tipo: 'secco', h: 2.2, p: [[-132, -513], [-133, -505.9], [-133, -498.4]], tinta: '#e3ddd2', sporco: .6 }, { tipo: 'secco', h: 1.5, p: [[-133, -498.4], [-132.4, -483]], tinta: '#f0e9dc', sporco: .5 }],
   alberi: [['fila', 'arancio', -234.6, -419.6, -236.8, -391.6, 9, .8], ['fila', 'arancio', -182.6, -417, -184.6, -390.4, 9, .8]],
   oggetti: [['lampione_due_lanterne', -200.5, -395.9, 90], ['lampione_due_lanterne', -197.7, -406.3, 90], ['lampione_due_lanterne', -219.4, -398.6, 90], ['lampione_due_lanterne', -219.6, -409.6, 90]]
 };

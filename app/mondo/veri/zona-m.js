@@ -20,7 +20,7 @@ export default {
     { base: 'prato', tipo: 'terra', tinta: '#ead6c2', p: striscia(VIALE, -13, 34) }, { base: 'vialetto', tipo: 'cemento', tinta: '#ffe4ba', p: striscia([[603, 2011], ...VIALE.slice(1)], -2.9, 2.9) },
   ],
   recinti: [
-    ...[[W(29.2, 28.6), W(-28.4, 35.4)], [W(-28.4, 35.4), W(-26.4, -38.4)], [W(-26.4, -38.4), W(24, -36)]].flatMap(p => [{ tipo: 'intonaco', h: .55, p, tinta: '#f3efe4' }, { tipo: 'griglia', sopra: .4, p }]), { tipo: 'intonaco', h: .4, tinta: '#ece6d8', p: [[147.2, 1493], [153.4, 1527]] },
+    ...[[[147, 1547.2], [100.3, 1558.4]], [[100.3, 1558.4], [87.8, 1483.4]], [[87.8, 1483.4], [137.2, 1474.1]]].flatMap(p => [{ tipo: 'intonaco', h: .55, p, tinta: '#f3efe4' }, { tipo: 'griglia', sopra: .4, p }]), { tipo: 'intonaco', h: .4, tinta: '#ece6d8', p: [[147.2, 1493], [153.4, 1527]] },
     { tipo: 'filo', p: lati(taglia(PAESE, 1756, 1660), 8.8) }, { tipo: 'filo', p: lati(taglia(PAESE, 1648, 1300), 8.8) },
     { tipo: 'guardrail', p: lati(STAT, 5.3).reverse() }, { tipo: 'guardrail', p: lati(STAT, 7.2) }, { tipo: 'guardrail', p: lati(COMPL.slice(1, 4), -4.6) }, { tipo: 'guardrail', p: lati(CURVA, -4.9).slice(1) }, { tipo: 'guardrail', p: lati([[540, 1965.7], [560, 1971.6], [583, 1978.4]], 4.7).reverse() },
     { tipo: 'siepe', h: 2.5, p: SIEPE_O }, { tipo: 'siepe', h: 2.5, p: SIEPE_E }, { tipo: 'steccato', p: lati(VIALE, 4.7) },
@@ -32,8 +32,8 @@ export default {
     muri: [[[118, 1288], [500, 1288], [500, 1890], [240, 1840], [212, 1792], [191, 1665]], striscia(PAESE, -9, 13), [[84, 1478], [152, 1468], [165, 1545], [98, 1562]], striscia([...COMPL, [595, 1993]], -7, 13), striscia(VIALE, -13, 12)],
     oggetti: [striscia(PAESE.slice(0, 5), 1, 12), [[84, 1478], [152, 1468], [165, 1545], [98, 1562]], striscia([...COMPL, [595, 1993], [602, 2008]], -7, 13)],
     guardrail: [striscia(PAESE, -12, 12), striscia([...COMPL, [595, 1993], [602, 2010]], -5.6, 13), striscia([[290, 1880.2], ...STAT, [600, 1973.5]], 3, 9), [[603, 1990], [660, 1990], [660, 2060], [590, 2060]]] },
-  alberi: [...pini, ['cipresso', ...W(-3, 28.8), .8], ['cipresso', ...W(-16, 30), .62], ['palma_bassa', ...W(20, -31), .8], ['palma_bassa', ...W(17, -32.5), .65],
-    ...lungo(lati(VIALE, 8.6), 5.2, (x, z, i) => ['ulivo', x + caso(i, 1), z, 1.12 + .3 * caso(i, 2)]), ...lungo(lati(VIALE, -7.6), 4.6, (x, z, i) => ['ulivo', x + caso(i, 3), z, 1.1 + .3 * caso(i, 4)]), ['ulivo', 594.5, 2015, 1.35],
+  alberi: [...pini, ['cipresso', 125.4, 1552.2, .8], ['cipresso', 112.6, 1555.3, .62], ['palma_bassa', 134.4, 1473.6, .8], ['palma_bassa', 130.8, 1474.2, .65],
+    ...lungo(lati(VIALE, 8.6), 5.2, (x, z, i) => ['ulivo', x + caso(i, 1), z, 1.12 + .3 * caso(i, 2)]), ...lungo(lati(VIALE, -7.6), 4.6, (x, z, i) => ['ulivo', x + caso(i, 3), z, 1.1 + .3 * caso(i, 4)]).filter(a => a[1] < 626 || a[2] < 2175 || a[2] > 2191), /* non dentro la casetta 9700 */ ['ulivo', 594.5, 2015, 1.35],
     ...lungo(striscia(ORLI, -5, -5).slice(0, ORLI.length), 5, (x, z, i) => ['erba_alta', x + 1.6 * caso(i, 5), z, .7 + .5 * caso(i, 6)]).filter(a => a[2] < 1466 || a[2] > 1546), ...lungo(lati(ORLI, 8.3), 9, (x, z, i) => ['erba_ciuffo', x, z, 1 + caso(i, 7)]), ...lungo(lati(COMPL, 6), 6, (x, z, i) => ['erba_alta', x, z + caso(i, 8) * 1.5, .5 + .4 * caso(i, 9)])],
   oggetti: [['lampione_alto', 216.8, 1910, 280], ['lampione_alto', 194, 1951, 0], ['lampione_alto', 251, 1929.3, 14], ['lampione_alto', 279, 1921.4, 14], ['lampione_alto', 309, 1913, 14], ['lampione_alto', 219, 1801, 270], ['lampione_alto', 215.4, 1768, 270], ['lampione_alto', 160, 1905, 45],
     ['segnale_curva', 602.8, 1980, 255], ['segnale_curva', 607.4, 1985, 260], ['segnale_curva', 610, 1995, 265], // segnaletica della rotonda: chi arriva dalla strada del paese, dalla statale (Taranto e Matera), dalla complanare

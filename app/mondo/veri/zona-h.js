@@ -11,7 +11,7 @@ export default {
   ],
   suoli: [
     { base: 'prato', tipo: 'erba_secca', su: ['marciapiede', 'natura'], p: [[-88, 425], [-79.8, 425], [-46, 580], [-50, 581], [-70, 575], [-100, 470]] },
-    { base: 'prato', tipo: 'terra', su: ['marciapiede'], p: [[-77, 425], [-68, 425], [-38, 580], [-44, 580]] }, { base: 'asfalto', su: ['marciapiede', 'natura', 'prato'], p: [[-68, 473.8], [-56, 474.8], [-56, 480.8], [-66, 480.8]] },
+    { base: 'prato', tipo: 'terra', su: ['marciapiede'], p: [[-77, 425], [-68, 425], [-38, 580], [-44, 580]] }, { base: 'asfalto', su: ['marciapiede', 'natura', 'prato'], p: [[-68, 473.8], [-59.8, 474.5], [-59.8, 480.8], [-66, 480.8]] },
   ],
   alberi: [['leccio', -58.4, 477.8, 1.35], ['ulivo', -75.6, 479.6, 1], ['ulivo', -75.4, 487, 1.15], ['ulivo', -73.4, 493.5, 1.05], ['ulivo', -72, 503, 1.1], ['ulivo', -78, 498, 1.2], ['cipresso', -66, 522, .8], ['erba_alta', -72.2, 473, 1], ['erba_alta', -70.6, 480, 1.1], ['erba_alta', -69.2, 486, 1], ['erba_alta', -67.6, 493, 1.1], ['erba_alta', -66, 500, 1], ['erba_ciuffo', -71.6, 476, 1.2], ['erba_alta', -65.2, 470, .8]],
   oggetti: [['palo_luce_legno', -72.4, 477, 0], ['centralina', -72, 478.6, 80], ['palo_luce_legno', -63.6, 516, 0]],

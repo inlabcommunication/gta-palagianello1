@@ -16,7 +16,7 @@ void main(){ vec3 d=normalize(vD); float y=clamp(d.y,0.,1.), c=clamp(dot(d,uSole
   float a=fbm(q*1.35+vec2(9.2,1.7)), b=fbm(q*4.6+a*1.6), den=a*.72+b*.36+branco*.34; float so=.945-uNuvole*.62-uCop*.5, f=smoothstep(so,so+.085+.25*uCop,den);
   float ver=fbm(q*1.35+vec2(9.2,1.7)+s2)*.72+b*.36+branco*.34; float lume=clamp(.62+(den-ver)*3.2-(den-so)*.55+(b-.48)*1.1,0.,1.); float bordo=pow(max(c,0.),6.);
   vec3 nu=mix(mix(uOriz*vec3(.70,.73,.80),vec3(1.22,1.21,1.19),lume),uCaldo*1.3,.10+.5*bordo)*(1.-uNotte*.93); nu*=1.-uCop*(.2+.34*fbm(q*1.7+9.));
-  float velo=smoothstep(.42,.95,fbm(q*vec2(.55,1.5)+21.))*.22; col=mix(col,vec3(1.)*(1.-uNotte*.93),velo*smoothstep(.05,.4,d.y)*(1.-uCop)); col=mix(col,nu,f*smoothstep(.012,.10,d.y)*.96); }
+  float velo=smoothstep(.42,.95,fbm(q*vec2(.55,1.5)+21.))*.13; col=mix(col,vec3(1.)*(1.-uNotte*.93),velo*smoothstep(.05,.3,d.y)*smoothstep(.75,.4,d.y)*(1.-uCop)); col=mix(col,nu,f*smoothstep(.012,.10,d.y)*.96); }
  if(uNotte>.02&&uCop<.6){ vec3 s=floor(d*230.); float st=step(.9972,h(s.xy+s.z*7.))*smoothstep(.02,.25,d.y); col+=vec3(.8,.88,1.)*st*uNotte*(.35+.65*h(s.zy)); float l=dot(d,uLuna); col+=vec3(.95,.97,1.)*(smoothstep(.99955,.9997,l)*1.6+pow(max(l,0.),900.)*.25)*uNotte; }
  col+=vec3(1.,.86,.66)*smoothstep(.99985,.99994,c)*uDisco*18.*(1.-uCop);
  if(!(col.r>=0.&&col.g>=0.&&col.b>=0.&&col.r<1e3&&col.g<1e3&&col.b<1e3)) col=uOriz;
@@ -29,10 +29,10 @@ const C = h => new THREE.Color(h);
 // chiavi lungo il giorno, per altezza del sole in gradi: colori lineari gia pronti. Di giorno sono tarate sulle foto vere del paese: calce al sole circa 245, la stessa in ombra 165-180, asfalto in ombra 45
 const CHIAVI = [
   { a: -18, z: C('#04070f'), o: C('#0a1120'), c: C('#0c1526'), sole: C('#8fb0ff'), i: .0, amb: .24, esp: 1.5, neb: C('#0a1120') },
-  { a: -7, z: C('#0e1a38'), o: C('#3a4468'), c: C('#8a5a5a'), sole: C('#ff9a5a'), i: .0, amb: .35, esp: 1.35, neb: C('#343d5c') },
-  { a: -1, z: C('#23407c'), o: C('#a58a92'), c: C('#ff8a48'), sole: C('#ff8a45'), i: .35, amb: .6, esp: 1.15, neb: C('#9a8a92') },
-  { a: 5, z: C('#2f5da6'), o: C('#e6bd93'), c: C('#ff9c4a'), sole: C('#ff9a4c'), i: 2.9, amb: .72, esp: 1.06, neb: C('#d9b797') },
-  { a: 15, z: C('#376eb8'), o: C('#e2d0b8'), c: C('#ffc286'), sole: C('#ffc083'), i: 4.8, amb: .9, esp: 1.06, neb: C('#d8ccba') },
+  { a: -7, z: C('#0e1a38'), o: C('#3a4468'), c: C('#8a5a5a'), sole: C('#ff9a5a'), i: .0, amb: .4, esp: 1.5, neb: C('#343d5c') },
+  { a: -1, z: C('#23407c'), o: C('#a58a92'), c: C('#ff8a48'), sole: C('#ff8a45'), i: .35, amb: .72, esp: 1.42, neb: C('#9a8a92') },
+  { a: 5, z: C('#2f5da6'), o: C('#e6bd93'), c: C('#ff9c4a'), sole: C('#ff9a4c'), i: 3.2, amb: .85, esp: 1.27, neb: C('#d9b797') },
+  { a: 15, z: C('#376eb8'), o: C('#e2d0b8'), c: C('#ffc286'), sole: C('#ffc083'), i: 4.8, amb: .95, esp: 1.12, neb: C('#d8ccba') },
   { a: 30, z: C('#3370c0'), o: C('#cbdae6'), c: C('#ffe6c0'), sole: C('#ffeed8'), i: 5.2, amb: 1.1, esp: 1.06, neb: C('#c8d4dd') },
   { a: 60, z: C('#2968be'), o: C('#c0d8ec'), c: C('#fff4e2'), sole: C('#fff8ee'), i: 5.4, amb: 1.2, esp: 1.03, neb: C('#c4d6e4') }];
 export function posizioneSole(ora, out = new THREE.Vector3()) {
@@ -49,7 +49,7 @@ export function creaCielo(scena, renderer, opz = {}) {
   const sole = new THREE.DirectionalLight('#fff', 4); sole.castShadow = true; const q = opz.ombre ?? 2048; sole.shadow.mapSize.set(q, q); sole.shadow.bias = -.0004; sole.shadow.normalBias = .035;
   const R = opz.raggioOmbre ?? 60; Object.assign(sole.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: 1, far: 420 }); scena.add(sole, sole.target);
   const riemp = new THREE.HemisphereLight('#bcd4ff', '#b89a72', .25); scena.add(riemp);
-  scena.fog = new THREE.FogExp2('#c3cfd8', opz.nebbia ?? .00042);
+  scena.fog = new THREE.FogExp2('#c3cfd8', opz.nebbia ?? .00028);
   // luce d'ambiente presa dal cielo stesso
   let pm = new THREE.PMREMGenerator(renderer); const sfera = new THREE.Scene(), v2 = new THREE.Mesh(volta.geometry, mat.clone()); const zAmb = { value: C('#000') }, oAmb = { value: C('#000') }, grigio = (d, s, k, f) => { const l = .2126 * s.r + .7152 * s.g + .0722 * s.b; d.setRGB(s.r + (l - s.r) * k, s.g + (l - s.g) * k, s.b + (l - s.b) * k).multiplyScalar(f); }; v2.material.uniforms = { ...u, uZenit: zAmb, uOriz: oAmb, uDisco: { value: 0 }, uForza: { value: 1 } }; v2.material.toneMapped = false; sfera.add(v2);
   const terra = new THREE.Mesh(new THREE.CircleGeometry(40, 32), new THREE.MeshBasicMaterial({ color: '#8d7f6a' })); terra.rotation.x = -Math.PI / 2; terra.position.y = -2.5; sfera.add(terra);
