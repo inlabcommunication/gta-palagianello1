@@ -5,7 +5,7 @@ const V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _n = V(), _f 
 /** potenza kW, velocita massima km/h, tenuta, trazione (a|p|4), molleggio in metri */
 export const PRESTAZIONI = {
   utilitaria: [55, 165, 1, 'a', .115], cittadina: [50, 158, 1, 'a', .11], compatta: [38, 142, .96, 'a', .12], cinquecento: [22, 112, .92, 'p', .115], media: [92, 198, 1.04, 'a', .105], berlina: [112, 212, 1.04, 'a', .11], suv: [100, 188, .98, '4', .13], furgone: [88, 152, .9, 'p', .13],
-  maggiolina: [110, 196, 1.05, 'a', .1], sportiva: [330, 292, 1.32, 'p', .065], toro: [480, 328, 1.42, '4', .055], carabinieri: [155, 232, 1.16, 'a', .095], vespa: [11, 108, 1, 'p', .09], moto: [62, 178, 1.02, 'p', .09], bicicletta: [.6, 32, .95, 'p', .05], ape: [7, 56, .85, 'p', .09]
+  maggiolina: [110, 196, 1.05, 'a', .1], sportiva: [330, 220, 1.32, 'p', .065], toro: [480, 328, 1.42, '4', .055], carabinieri: [155, 232, 1.16, 'a', .095], vespa: [11, 108, 1, 'p', .09], moto: [62, 178, 1.02, 'p', .09], bicicletta: [.6, 32, .95, 'p', .05], ape: [7, 56, .85, 'p', .09]
 };
 const PRESA = { asfalto: 1, basole: .95, cordolo: .95, marciapiede: .95, piazza: .95, vialetto: .9, cemento: 1, sterrato: .74, campo: .58, prato: .64, orto: .56, natura: .6, bordo: .9 }, ATTRITO = { sterrato: .02, campo: .06, prato: .045, orto: .07, natura: .05 };
 /** posa di un veicolo fermo appoggiato al terreno: scrive p (Vector3) e q (Quaternion) */
