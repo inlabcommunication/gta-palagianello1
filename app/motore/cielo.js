@@ -11,8 +11,12 @@ void main(){ vec3 d=normalize(vD); float y=clamp(d.y,0.,1.), c=clamp(dot(d,uSole
  float verso=clamp(.5+.5*dot(normalize(vec3(d.x,0.0001,d.z)),normalize(vec3(uSole.x,0.0001,uSole.z))),0.,1.);
  col=mix(col,uCaldo,pow(1.-y,7.)*pow(verso,2.2)*.95*(1.-uNotte));
  col+=uCaldo*(pow(max(c,0.),24.)*.35+pow(max(c,0.),180.)*.9)*(1.-uNotte);
- if(d.y>0.015){ vec2 q=d.xz/(d.y+.12)*1.15+vec2(uTempo*.004,uTempo*.002); float f=smoothstep(1.-uNuvole,1.35-uNuvole*.6,fbm(q)+.25*fbm(q*3.1)); float bordo=pow(max(c,0.),6.);
-  float gonfio=smoothstep(.1,.75,f+.35*(fbm(q*2.3+4.)-.5)); vec3 nu=mix(mix(uOriz*.95,vec3(1.04),.3+.5*gonfio),uCaldo*1.35,.18+.55*bordo)*(1.-uNotte*.93); nu*=1.-uCop*(.2+.34*fbm(q*1.7+9.)); col=mix(col,nu,f*smoothstep(.015,.16,d.y)*.85); }
+ if(d.y>0.012){ // cumuli d'estate come nelle foto del paese: batuffoli col bordo netto, bianchi verso il sole e grigi sotto, a gruppi; col cielo coperto si chiudono in un velo unico
+  vec2 q=d.xz/(d.y+.13)*1.05+vec2(uTempo*.004,uTempo*.002); vec2 s2=normalize(uSole.xz+vec2(1e-4))*.11; float branco=n(q*.55+3.7);
+  float a=fbm(q*1.35+vec2(9.2,1.7)), b=fbm(q*4.6+a*1.6), den=a*.72+b*.36+branco*.34; float so=.945-uNuvole*.62-uCop*.5, f=smoothstep(so,so+.085+.25*uCop,den);
+  float ver=fbm(q*1.35+vec2(9.2,1.7)+s2)*.72+b*.36+branco*.34; float lume=clamp(.62+(den-ver)*3.2-(den-so)*.55+(b-.48)*1.1,0.,1.); float bordo=pow(max(c,0.),6.);
+  vec3 nu=mix(mix(uOriz*vec3(.70,.73,.80),vec3(1.22,1.21,1.19),lume),uCaldo*1.3,.10+.5*bordo)*(1.-uNotte*.93); nu*=1.-uCop*(.2+.34*fbm(q*1.7+9.));
+  float velo=smoothstep(.42,.95,fbm(q*vec2(.55,1.5)+21.))*.22; col=mix(col,vec3(1.)*(1.-uNotte*.93),velo*smoothstep(.05,.4,d.y)*(1.-uCop)); col=mix(col,nu,f*smoothstep(.012,.10,d.y)*.96); }
  if(uNotte>.02&&uCop<.6){ vec3 s=floor(d*230.); float st=step(.9972,h(s.xy+s.z*7.))*smoothstep(.02,.25,d.y); col+=vec3(.8,.88,1.)*st*uNotte*(.35+.65*h(s.zy)); float l=dot(d,uLuna); col+=vec3(.95,.97,1.)*(smoothstep(.99955,.9997,l)*1.6+pow(max(l,0.),900.)*.25)*uNotte; }
  col+=vec3(1.,.86,.66)*smoothstep(.99985,.99994,c)*uDisco*18.*(1.-uCop);
  if(!(col.r>=0.&&col.g>=0.&&col.b>=0.&&col.r<1e3&&col.g<1e3&&col.b<1e3)) col=uOriz;
