@@ -101,7 +101,7 @@ export const STANZE = {
       for (const [x, z] of [[-3.2, -2.5], [-.9, -2.5], [2.6, -4.6], [1.4, .4], [-1.9, 2.4], [2.4, 3]]) A.plafone(S, x, z, z === -2.5 ? .2 : 1.5, z === -2.5 ? 2 : .2, { i: 15, c: '#f4f7ff', d: 9 });
     } },
   paresteta: { l: 8.2, p: 8.8, h: 3.1, porta: 2.5, luce: [0, .4], esp: .55, amb: .95, aperture: [{ lato: 'f', x: 2.5, w: 1.35, y: 0, h: 2.4, passa: 1 }, { lato: 'f', x: -1.1, w: 4.4, y: .5, h: 1.95 }],
-    gente: [['T', 'donna05', -.9, -3.05, 0, 'fermo_donna'], ['c1', 'donna01', 2.83, .95, D, 'siedi'], ['c2', 'donna04', -2.7, .3, -D, 'fermo_donna']],
+    gente: [['T', 'mariagrazia', -.9, -3.05, 0, 'fermo_donna'], ['c1', 'donna01', 2.83, .95, D, 'siedi'], ['c2', 'donna04', -2.7, .3, -D, 'fermo_donna']],
     punti: { titolare: [-.9, -3.05, 0], banco: [-.9, -1.45, PI], gioco: [2.0, .95, D, [1.35, 1.75, 2.3], [2.85, 1.15, .85], 44] },
     fa(S) {
       const m = A.MATERIALI(S), ac = '#c2386b', acc = S.M(null, { c: ac, r: .35 }), bi = S.M(null, { c: '#ffffff', r: .3 }), C = ['#ffffff', '#c2386b', '#1c1c1f', '#e9c9a0', '#7fb8b0', '#f1b8c8', '#b99ad0', '#e0a23a', '#3f6f9a'], SF = ['#141012', '#2a1a14', '#45281a', '#6b3c22', '#8f5a30', '#b98448', '#d9b070', '#efd9a6', '#a8321e', '#c2386b', '#7a2a5a', '#3a4a8a']; S.guscio({ pav: ['marmo', { c: '#f6f3ef', r: .22 }], muri: ['intonaco', { c: '#fdfbf8', ns: .35 }], soff: ['intonaco', { c: '#ffffff', ns: .3 }], zoccolo: [null, { c: ac, r: .4 }] }).infissi('#f2f0ec');
