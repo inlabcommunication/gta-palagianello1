@@ -2,12 +2,12 @@
 export default {
   nuove: {
     // casa 442 della carta = terrazza bassa; il palazzo e la casetta dietro sono questi due corpi
-    9200: { p: [[-233.2, -236.7], [-232.2, -229], [-231.8, -225.4], [-224.05, -226.48], [-225.66, -237.8]], k: [1, 1, 2, 3, 0], y: 32, pt: 6.1, pi: 5, piani: 2, par: .5 },
+    9200: { p: [[-233.2, -236.7], [-232.2, -229], [-231.8, -225.4], [-224.05, -226.48], [-225.66, -237.8]], k: [1, 1, 2, 3, 0], y: 32, pt: 5.8, pi: 4.4, piani: 2, par: 1.5 },
     9201: { p: [[-228.7, -222.5], [-223.2, -220.8], [-218.76, -221.2], [-219.26, -226.74], [-224.05, -226.54], [-231.8, -225.4], [-232, -224.6]], k: [0, 0, 3, 3, 0, 0, 0], y: 31.6, pt: 4.2, par: .3 },
   },
   case: {
-    442: { piani: 1, pt: .9, par: 0 },
-    438: { piani: 2, pt: 4.6, pi: 3.6, par: .8 },
+    // la terrazza de La Veneziana: muretto di pietra chiara e ringhiera di tubo grigio
+    442: { piani: 1, pt: .9, par: 0, muro: 'lastre', tinta: '#e6dcc8', sporco: .4, zoccolo: 0, cornicione: 0, cornici: 0, marca: 0, tettoCose: 0, auto: false, muri: Object.fromEntries([[9, 4.3], [10, 2.25], [11, 4.3], [12, 4.2]].map(([j, L]) => [j, { fasce: [[0, L, .84, .96, { tinta: '#efe7d8', sp: .06 }]], pezzi: Array.from({ length: Math.round(L) }, (_, i, n = Math.round(L)) => ['ring_dritta', +(L * (i + .5) / n).toFixed(2), .9, { l: +(L / n).toFixed(2), z: -.1, tinta: '#8d8f8c' }]) }])) },
     886: { piani: 2, pt: 5, pi: 3.6, par: .9 }, 
     1428: { piani: 2, pt: 4.4, pi: 3.6, par: .6 },
     // il palazzo rosa a fasce bordo' dall'altra parte del parco

@@ -8,18 +8,18 @@ IL GRIGLIATOR;BRACERIA;ristorante;Via Galileo Galilei;2;-350 105;1
 BRACERIA U MASSAFRES;BRACERIA;ristorante;Piazza Lorenzo Greco;;-130 5;1
 PIZZERIA IL QUADRIFOGLIO;PIZZERIA TRATTORIA;pizzeria;Via dello Sport;12;51 -51;1
 GIGANTE D'ITALIA;FOCACCERIA PIZZERIA;pizzeria;Via Fratelli Cairoli;70;-85 -65;1
-LA BOTTEGA DELLA PIZZA;PIZZERIA;pizzeria;Piazza Vittorio Emanuele II;9;-229 -252;1
+LA BOTTEGA DELLA PIZZA;PIZZERIA;pizzeria;Piazza Vittorio Emanuele II;9;-226.6 -251;1
 L'ISOLA VERDE;PIZZERIA;pizzeria;Via Giovanni Paisiello;28;-36 -263;1
 AL POSTO GIUSTO;PIZZERIA DA ASPORTO;pizzeria;Corso Antonio Gramsci;36;-199 -108;1
-HAPPY BURGER;HAMBURGERIA;pizzeria;Corso Repubblica;10;-214 -249;1
-ALEPH CAFFÈ;BAR;bar;Piazza Vittorio Emanuele II;6;-226 -246;1
+HAPPY BURGER;HAMBURGERIA;pizzeria;Corso Repubblica;10;-213 -254.7;1
+ALEPH CAFFÈ;BAR;bar;Piazza Vittorio Emanuele II;6;-225.9 -245.6;1
 AMARCORD CAFFÈ;BAR;bar;Piazza Lorenzo Greco;5;-144 60;1
 BAR GELATERIA FORTUNATO;BAR GELATERIA;bar;Via Giuseppe Garibaldi;33;-121 -343;1
 BAR NAMÌ;BAR;bar;Via Roma;28;19 -234;1
 CHIOCCIOLA CAFFÈ;BAR;bar;Corso Antonio Gramsci;131;-93 291;1
 CIN CIN;BAR;bar;Corso Antonio Gramsci;8;-217 -188;1
 FASHION CAFÈ;CAFFETTERIA;bar;Via Roma;16;;
-LA VENEZIANA;PASTICCERIA;bar;Piazza Vittorio Emanuele II;2;-222 -231;1
+LA VENEZIANA;PASTICCERIA;bar;Piazza Vittorio Emanuele II;2;-223.6 -230.3;1
 AL DISCOUNT;SUPERMERCATO;supermercato;Via Giuseppe Garibaldi;65;-119 -414;1
 BRIÓ DISCOUNT;SUPERMERCATO;supermercato;Corso Antonio Gramsci;160;-133 213;1
 DOK;SUPERMERCATO;supermercato;Via Giacomo Matteotti;;-136 -132;
@@ -92,5 +92,5 @@ GROTTA IMPERIALE;HOTEL;alloggio;Via Antico Santuario;5;;
 AUTOSCUOLA DIVISIONE M;AUTOSCUOLA;studio;Via Fratelli Bandiera;43;-24 96;1
 OTTICA DETTOLI;OTTICA;negozio;Corso Antonio Gramsci;141;-92 309;1
 MARINUZZI;CASEIFICIO;caseificio;Via Alessandro Manzoni;;-94.5 27.3;1
-SALA GIOCHI;BILIARDO E FLIPPER;giochi;Corso Repubblica;;-212.3 -242.9;1
+SALA GIOCHI;BILIARDO E FLIPPER;giochi;Corso Repubblica;;-213.3 -241.2;1
 INVICTUS;PALESTRA;palestra;Via Luigi Settembrini;9;-172.5 -260;1
