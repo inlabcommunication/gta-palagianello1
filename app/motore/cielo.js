@@ -32,9 +32,9 @@ const CHIAVI = [
   { a: -7, z: C('#0e1a38'), o: C('#3a4468'), c: C('#8a5a5a'), sole: C('#ff9a5a'), i: .0, amb: .35, esp: 1.35, neb: C('#343d5c') },
   { a: -1, z: C('#23407c'), o: C('#a58a92'), c: C('#ff8a48'), sole: C('#ff8a45'), i: .35, amb: .6, esp: 1.15, neb: C('#9a8a92') },
   { a: 5, z: C('#2f5da6'), o: C('#e6bd93'), c: C('#ff9c4a'), sole: C('#ff9a4c'), i: 2.9, amb: .72, esp: 1.06, neb: C('#d9b797') },
-  { a: 15, z: C('#376eb8'), o: C('#e2d0b8'), c: C('#ffc286'), sole: C('#ffc083'), i: 4.3, amb: .9, esp: 1.06, neb: C('#d8ccba') },
-  { a: 30, z: C('#3370c0'), o: C('#cbdae6'), c: C('#ffe6c0'), sole: C('#ffeed8'), i: 4.5, amb: 1.1, esp: 1.06, neb: C('#c8d4dd') },
-  { a: 60, z: C('#2968be'), o: C('#c0d8ec'), c: C('#fff4e2'), sole: C('#fff8ee'), i: 4.7, amb: 1.2, esp: 1.03, neb: C('#c4d6e4') }];
+  { a: 15, z: C('#376eb8'), o: C('#e2d0b8'), c: C('#ffc286'), sole: C('#ffc083'), i: 4.8, amb: .9, esp: 1.06, neb: C('#d8ccba') },
+  { a: 30, z: C('#3370c0'), o: C('#cbdae6'), c: C('#ffe6c0'), sole: C('#ffeed8'), i: 5.2, amb: 1.1, esp: 1.06, neb: C('#c8d4dd') },
+  { a: 60, z: C('#2968be'), o: C('#c0d8ec'), c: C('#fff4e2'), sole: C('#fff8ee'), i: 5.4, amb: 1.2, esp: 1.03, neb: C('#c4d6e4') }];
 export function posizioneSole(ora, out = new THREE.Vector3()) {
   // giornata d'estate a 40.6 N: alba ~5.3, tramonto ~20.4; altezza massima ~72 gradi
   const t = (ora - 12.85) / 24 * Math.PI * 2, lat = 40.6 * Math.PI / 180, dec = 21 * Math.PI / 180;
