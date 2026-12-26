@@ -4,6 +4,7 @@
 import { ATTIVITA } from './attivita-dati.js';
 const VS = ['porta_vetri', .95, 0, '#2b2d30'], VP = ['porta_vetri', 1, 0, '#2b2d30']; // vetri della Strega
 export const FACCIATE = {
+  'INVICTUS': { f: '#17181a', k: '#d7f03a', entrata: [['porta_vetri', 1.2, 0, '#17181a'], ['porta_vetri', 1.2, 0, '#17181a'], ['porta_vetri', 1.2, 0, '#17181a']], vicini: .06, tenda: 0 },
   'SALA GIOCHI': { f: '#1b1f45', k: '#ffd84a', entrata: [['porta_vetri', 1.15, 0, '#17181a'], ['porta_vetri', 1.15, 0, '#17181a'], ['porta_vetri', 1.15, 0, '#17181a']], vicini: .06, tenda: 0 },
   'IMMOBILIARE ACTIVA': { f: '#d9e23c', k: '#2f7a35', c: 'dritto', entrata: [['saracinesca', 1.6, 2.7, '#7d7f80']], targa: { x: 0, y: 2.95, l: 1.5, h: .8 }, tenda: 0, luci: 0 },
   'LA STREGA': { f: '#e3e1db', k: '#5a5350', c: 'grazie', entrata: [...Array(3).fill(VS), VP, VP, VS, VS, [null, .45], VS, ['porta_vetri', .8, 0, '#2b2d30'], ['porta_vetri', .8, 0, '#2b2d30'], VS, VS], vicini: .05, telaio: '#2b2d30', montanti: .15, targa: { x: -2, y: 3.02, l: 2.9, h: .58 }, seconda: { t: 'RISTORANTE', f: '#e3e1db', k: '#5a5350', x: -2, y: 2.78, l: 1.4, h: .2 }, parete: { tinta: '#f1f0ec', muro: 'intonaco', zoccolo: 0 }, tenda: 0, luci: 0 }, // vetrata di dodici metri in fondo alla terrazza (zona-v.js)
