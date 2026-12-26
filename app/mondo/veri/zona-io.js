@@ -68,29 +68,29 @@ export default {
   ],
   recinti: [
     // giardino del palazzo crema: muretto intonacato e ferri rossi (foto 6688), siepe dietro
-    ...[[[107.6, -389], [107.6, -346.6], [109, -344.9], [124.6, -344.4]]].flatMap(p => [{ tipo: 'intonaco', h: 1.15, tinta: '#efe2c6', sporco: .4, p }, { tipo: 'rossa', sopra: 1.15, p }]),
+    ...[[[109.2, -389], [109.2, -347.4], [110.4, -345.6], [124.6, -345]]].flatMap(p => [{ tipo: 'intonaco', h: 1.15, tinta: '#efe2c6', sporco: .4, p }, { tipo: 'rossa', sopra: 1.15, p }]),
     { tipo: 'intonaco', h: .75, tinta: '#e9dfca', sporco: .5, p: [[129.4, -390], [129.4, -347]] },
     // l'uliveto fra il municipio e Via Sansonetti: muretto e rete
     { tipo: 'intonaco', h: .8, tinta: '#d9d0bf', sporco: .7, p: [[60.6, -335.6], [104, -334.4], [132, -332]] }, { tipo: 'intonaco', h: .5, tinta: '#d9d0bf', sporco: .7, p: [[132, -332], [132.2, -306]] }, { tipo: 'verde', sopra: .5, p: [[132, -332], [132.2, -306]] },
     { tipo: 'tufo', h: .9, tinta: '#c6cedd', sporco: .7, p: [[60.4, -348.6], [84, -347.6], [101.4, -346.4]] },
     // il muro lungo di tufo della casa col giardino, prima di Via Mignogna (foto 6690, 81)
-    { tipo: 'tufo', h: 1.75, cappello: 'pietra', tinta: '#b4c0d8', sporco: .9, p: [[-9.6, -336], [-10, -346.2], [-8.6, -347.2], [9.6, -345.4]] },
+    { tipo: 'tufo', h: 1.75, cappello: 'pietra', tinta: '#b4c0d8', sporco: .9, p: [[-9, -336], [-9.4, -342.6], [-8.4, -343.8], [9.6, -342.4]] },
     // i ferri a pancia attorno ai due tetti (foto 6689)
     { tipo: 'scura', sopra: 13.4, p: [[27.4, -390.4], [27, -352.4], [40, -352], [41, -390]] }, { tipo: 'scura', sopra: 13.4, p: [[25.4, -308], [26.4, -337.2], [38, -336.8], [37.4, -308]] },
   ],
   oggetti: [
-    ['segnale_divieto_fermata', 110, -343.4, 150], ['segnale_freccia_obbligo', 128.6, -279.6, 230], ['lampione_alto', 128.8, -281.8, 200], ['lampione_alto', 131, -300, 90], ['lampione_alto', 131.6, -330, 90], ['lampione_alto', 104.2, -342.8, 180], ['lampione_alto', 58, -339.4, 0], ['lampione_alto', 0, -343.6, 0],
-    ['segnale_stop', 58.6, -347.4, 90], ['bidoncino', 133.6, -335.4, 90], ['segnale_divieto_sosta', -43, -347.4, 90]
+    ['segnale_divieto_fermata', 109.4, -344.9, 150], ['lampione_alto', 128.8, -281.8, 200], ['lampione_alto', 131, -300, 90], ['lampione_alto', 131.6, -330, 90], ['lampione_alto', 101.6, -345.4, 180], ['lampione_alto', 58, -339.4, 0], ['lampione_alto', 0, -343.6, 0],
+    ['segnale_stop', 58.6, -347.4, 90], ['bidoncino', 131.8, -330.6, 90], ['segnale_divieto_sosta', -43, -347.4, 90]
   ],
   alberi: [
     // la bouganvillea e l'ulivo dalle parti dell'ingresso delle Poste, la palma al municipio (foto 6682, 6683)
-    ['bouganvillea', 117.6, -279.6, 1], ['bouganvillea', 119.6, -279.8, .9], ['ulivo', 126.4, -279.4, .95], ['ulivo', 128.6, -285.6, 1.1], ['cespuglio', 122.6, -279.6, 1.1], ['leccio', 129.6, -291.4, .8], ['ulivo', 129.8, -297, .9], ['palma_bassa', 100.2, -276.6, 1.25], ['palma_bassa', 93.4, -270.6, .8],
+    ['bouganvillea', 117.6, -279.6, 1], ['bouganvillea', 119.6, -279.8, .9], ['ulivo', 126.4, -279.4, .95], ['ulivo', 128.6, -285.6, 1.1], ['cespuglio', 122.6, -279.6, 1.1], ['leccio', 129.6, -291.4, .8], ['ulivo', 129.8, -297, .9], ['palma_bassa', 100.2, -276.6, 1.25], ['cespuglio', 99.4, -279.6, 1.2],
     // giardino del palazzo crema
     ['leccio', 110.4, -348, .95], ['oleandro_alto', 109.6, -353, 1.2], ['agrume', 109.8, -358, 1.1], ['leccio', 109.8, -364, .8], ['oleandro_alto', 109.6, -371, 1.1], ['cespuglio', 114.6, -346, 1.3], ['cespuglio', 118.6, -345.8, 1.2], ['cespuglio', 122, -345.8, 1],
     // il boschetto oltre la via, a ponente
     ['pino_aleppo', 93, -372, 1], ['leccio', 96, -366, 1.4], ['pino_aleppo', 91, -360, .85], ['leccio', 100, -356, 1.2], ['leccio', 95, -352, 1], ['leccio', 98.6, -380, 1.3], ['ulivo', 73, -363, 1.2], ['ulivo', 66, -356, 1.1], ['ulivo', 80, -355, 1], ['ulivo', 84, -370, 1.1], ['ulivo', 65, -371, 1.1],
     // l'uliveto dietro le Poste
-    ...[[63, -329], [70, -328.6], [80, -328.6], [90, -328], [64, -320], [70, -319.6], [80, -320], [90, -322], [100, -318], [107, -310], [115.4, -329], [116, -322], [121, -328], [125, -323], [130, -328], [116, -314], [120, -309], [126, -315], [129, -309], [115.6, -308]].map(([x, z], i) => ['ulivo', x, z, 1 + (i * 37 % 5) * .06]), ['oleandro_alto', 104, -331, 1.3],
+    ...[[63, -329], [70, -328.6], [80, -328.6], [90, -328], [64, -320], [70, -319.6], [90, -322], [100, -318], [107, -310], [115.4, -329], [116, -322], [121, -328], [125, -323], [130, -328], [116, -314], [120, -309], [126, -315], [129, -309], [115.6, -308]].map(([x, z], i) => ['ulivo', x, z, 1 + (i * 37 % 5) * .06]), ['oleandro_alto', 104, -331, 1.3],
     // giardino della casa col muro di tufo
     ['agrume', -5, -340, 1], ['arancio', 0, -339, 1], ['agrume', 5, -338, .9], ['palma_bassa', 3, -342, .4], ['fila', 'oleandro', -124, 0, -124, 0, 0, 1]
   ].filter(a => a[0] !== 'fila'),
