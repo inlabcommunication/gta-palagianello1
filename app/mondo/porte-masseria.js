@@ -1,10 +1,10 @@
 // Le due porte della Masseria si capiscono da lontano: a destra il RISTORANTE (tenda bordeaux, insegna, lavagna del menu, tappeto), a sinistra CASA TUA (porta verde, tettoia, zerbino, cassetta della posta).
-import * as THREE from 'three'; import { caratteriInsegne } from './stanze-locali.js';
+import * as THREE from 'three'; import { caratteriInsegne } from './stanze-locali.js'; import { casaMia } from '../gioco/luoghi.js';
 const SER = '"Insegna P",Georgia,serif', SANS = '"Insegna M",Inter,system-ui,sans-serif', PI = Math.PI;
-const tela = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
-const riga = (k, t, x, y, px, c, f, max) => { k.fillStyle = c; k.textAlign = 'center'; k.textBaseline = 'middle'; k.font = `700 ${px}px ${f}`; const l = k.measureText(t).width; if (l > max) k.font = `700 ${px * max / l}px ${f}`; k.fillText(t, x, y); };
+export const tela = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+export const riga = (k, t, x, y, px, c, f, max) => { k.fillStyle = c; k.textAlign = 'center'; k.textBaseline = 'middle'; k.font = `700 ${px}px ${f}`; const l = k.measureText(t).width; if (l > max) k.font = `700 ${px * max / l}px ${f}`; k.fillText(t, x, y); };
 const posate = (k, x, y, s, c) => { k.save(); k.translate(x, y); k.scale(s, s); k.fillStyle = k.strokeStyle = c; k.lineCap = 'round'; k.lineWidth = 9; k.beginPath(); k.moveTo(-22, -6); k.lineTo(-22, 56); k.stroke(); k.lineWidth = 5; for (const a of [-34, -22, -10]) { k.beginPath(); k.moveTo(a, -56); k.lineTo(a, -22); k.stroke(); } k.beginPath(); k.arc(-22, -22, 13, 0, PI); k.fill(); k.lineWidth = 9; k.beginPath(); k.moveTo(24, 6); k.lineTo(24, 56); k.stroke(); k.beginPath(); k.moveTo(20, 8); k.lineTo(20, -58); k.quadraticCurveTo(44, -34, 34, 8); k.fill(); k.restore(); };
-const casetta = (k, x, y, s, c, porta) => { k.save(); k.translate(x, y); k.scale(s, s); k.fillStyle = c; k.beginPath(); k.moveTo(0, -56); k.lineTo(62, 2); k.lineTo(44, 2); k.lineTo(44, 52); k.lineTo(-44, 52); k.lineTo(-44, 2); k.lineTo(-62, 2); k.closePath(); k.fill(); k.fillStyle = porta; k.fillRect(-13, 12, 26, 40); k.restore(); };
+export const casetta = (k, x, y, s, c, porta) => { k.save(); k.translate(x, y); k.scale(s, s); k.fillStyle = c; k.beginPath(); k.moveTo(0, -56); k.lineTo(62, 2); k.lineTo(44, 2); k.lineTo(44, 52); k.lineTo(-44, 52); k.lineTo(-44, 2); k.lineTo(-62, 2); k.closePath(); k.fill(); k.fillStyle = porta; k.fillRect(-13, 12, 26, 40); k.restore(); };
 export async function portaMasseria(G) {
   const c = G.citta.posti?.masseria; if (!c?.porte) return null; await caratteriInsegne(); const [ox, oz] = c.W(0, 0), base = c.y ?? G.T.altezza(ox, oz), via = [], tutto = new THREE.Group(); tutto.name = 'porte-masseria';
   const tieni = o => (via.push(o), o), M = o => tieni(new THREE.MeshStandardMaterial({ roughness: .75, ...o })), luci = [];
@@ -12,7 +12,7 @@ export async function portaMasseria(G) {
   const legno = M({ color: '#4a2d1c' }), verde = M({ color: '#2f6b46', roughness: .5 }), verdeS = M({ color: '#23543a', roughness: .5 }), ottone = M({ color: '#c79a3c', roughness: .3, metalness: .8 }), coppo = M({ color: '#a9603c', side: THREE.DoubleSide }), ferro = M({ color: '#1f1f21', roughness: .5 });
   const met = (p, geo, m, x, y, z, rx = 0, ry = 0, rz = 0) => { const o = new THREE.Mesh(tieni(geo), m); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); o.castShadow = o.receiveShadow = true; p.add(o); return o; }, box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
   const insegna = (p, m, bordo, y) => { met(p, box(2.7, .74, .07), bordo, 0, y, .06); met(p, new THREE.PlaneGeometry(2.6, .65), m, 0, y, .1).castShadow = false; };
-  for (const q of c.porte) {
+  let segno = null, mTua = null, mCamere = null, eraMia = false; for (const q of c.porte) {
     const g = new THREE.Group(); g.position.set(q.x, q.y ?? base + .4, q.z); g.rotation.y = q.r; tutto.add(g);
     if (q.nome === 'ristorante') {
       insegna(g, scritta(tela(1024, 256, (k, w, h) => { k.fillStyle = '#7a1f2b'; k.fillRect(0, 0, w, h); k.strokeStyle = '#e9c777'; k.lineWidth = 7; k.strokeRect(14, 14, w - 28, h - 28); posate(k, 112, h / 2, 1.25, '#f7e3b0'); riga(k, 'RISTORANTE', w / 2 + 62, h / 2 + 6, 142, '#f7e3b0', SER, 770); })), legno, 3.3);
@@ -22,7 +22,7 @@ export async function portaMasseria(G) {
       const l = new THREE.Group(); l.position.set(1.28, 0, .95); l.rotation.y = -.22; g.add(l); const men = scritta(tela(384, 576, (k, w, h) => { k.fillStyle = '#20272a'; k.fillRect(0, 0, w, h); posate(k, w / 2, 84, .85, '#f3ecd9'); riga(k, 'MENÙ', w / 2, 186, 84, '#f2c65a', SER, 330); ['Orecchiette', 'Grigliata', 'Focaccia', 'Dolci'].forEach((t, i) => riga(k, t, w / 2, 280 + i * 72, 54, '#f3ecd9', SER, 330)); })); for (const s of [1, -1]) { met(l, box(.66, 1.0, .03), legno, 0, .55, s * .14, -s * .2); } met(l, new THREE.PlaneGeometry(.58, .87), men, 0, .555, .163, -.2);
       met(g, box(1.3, .015, 1.9), M({ color: '#7a1f2b', roughness: 1 }), 0, .012, 1.1);
     } else if (q.nome === 'casa') {
-      insegna(g, scritta(tela(1024, 256, (k, w, h) => { k.fillStyle = '#f6f0df'; k.fillRect(0, 0, w, h); k.strokeStyle = '#2f6b46'; k.lineWidth = 12; k.strokeRect(14, 14, w - 28, h - 28); casetta(k, 142, h / 2, 1.3, '#2f6b46', '#f6f0df'); riga(k, 'CASA TUA', w / 2 + 84, h / 2 + 6, 142, '#2f6b46', SANS, 700); })), verdeS, 3.3);
+      const gi = new THREE.Group(); g.add(gi); segno = gi; const sua = t => scritta(tela(1024, 256, (k, w, h) => { k.fillStyle = '#f6f0df'; k.fillRect(0, 0, w, h); k.strokeStyle = '#2f6b46'; k.lineWidth = 12; k.strokeRect(14, 14, w - 28, h - 28); casetta(k, 142, h / 2, 1.3, '#2f6b46', '#f6f0df'); riga(k, t, w / 2 + 84, h / 2 + 6, 142, '#2f6b46', SANS, 700); })); mTua = sua('CASA TUA'); insegna(gi, mTua, verdeS, 3.3); mCamere = () => sua('CAMERE');
       for (const s of [-1, 1]) { met(g, box(.605, 2.42, .05), verde, s * .308, 1.22, .02); for (const [y, h] of [[1.74, 1.08], [.6, .84]]) met(g, box(.4, h, .03), verdeS, s * .308, y, .045); met(g, new THREE.SphereGeometry(.035, 14, 10), ottone, s * .07, 1.02, .08); }
       for (const s of [-1, 1]) { met(g, box(1.06, .06, .8), coppo, s * .46, 2.68, .42, 0, 0, -s * .5); met(g, box(.06, .06, .7), legno, s * .84, 2.36, .38); met(g, box(.05, .5, .05), legno, s * .84, 2.12, .06); }
       met(g, box(1.1, .02, .68), scritta(tela(512, 320, (k, w, h) => { k.fillStyle = '#8c6a42'; k.fillRect(0, 0, w, h); k.strokeStyle = '#3f2c18'; k.lineWidth = 14; k.strokeRect(22, 22, w - 44, h - 44); casetta(k, w / 2, h / 2, 1.5, '#3f2c18', '#8c6a42'); })), 0, .014, .62); /* zerbino */
@@ -30,5 +30,5 @@ export async function portaMasseria(G) {
     }
   }
   G.scena.add(tutto); let t = 0; const [cx, cz] = [c.porte[0].x, c.porte[0].z];
-  return { tutto, aggiorna(dt) { if ((t -= dt) > 0) return; t = .5; const f = G.cam.position; tutto.visible = Math.hypot(f.x - cx, f.z - cz) < 260; const n = .5 * (G.cielo?.notte ?? 0); for (const m of luci) m.emissiveIntensity = n; }, via() { tutto.removeFromParent(); via.forEach(o => o.dispose()); } };
+  return { tutto, aggiorna(dt) { if ((t -= dt) > 0) return; t = .5; const mia = casaMia(G); if (segno && mia !== eraMia) { eraMia = mia; if (typeof mCamere === 'function') mCamere = mCamere(); segno.children[1].material = mia ? mCamere : mTua; } const f = G.cam.position; tutto.visible = Math.hypot(f.x - cx, f.z - cz) < 260; const n = .5 * (G.cielo?.notte ?? 0); for (const m of luci) m.emissiveIntensity = n; }, via() { tutto.removeFromParent(); via.forEach(o => o.dispose()); } };
 }

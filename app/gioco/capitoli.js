@@ -1,18 +1,8 @@
-// La storia di Palagianello in dieci capitoli, scritta come una sceneggiatura: si legge dall'alto in basso.
+// La prima parte della storia: trenta missioni, scritte come una sceneggiatura che si legge dall'alto in basso. Qui le prime dieci (si conosce la gente e il paese); le altre venti stanno in capitoli-vita.js.
 // Ogni capitolo ha delle tappe; ogni tappa e' un punto di controllo (si salva e si riprova da li), quindi deve poter ricominciare da sola.
 // S e' la regia (regia.js). S.di(a, b): a = giochi il tuo personaggio e Nico ti guida; b = giochi Nico e con te c'e' Vito, appena arrivato in paese.
 // 'amico' = Nico oppure Vito. 'io' = chi gioca. {o|a} = maschile o femminile secondo chi gioca.
-import { posto, puntoLibero, strada } from './luoghi.js'; import * as Spiega from './spiega.js'; import { vestiDiram } from './furgone-diram.js';
-const BLU = '#0d3f8f';
-/** l'auto di Nico e' il Maggiolino cabrio, sempre quello: si usa quello che c'e' gia' in paese (garage.js), portato qui se e' lontano */
-async function autoNico(S, dove) { const p = posto(S.G, dove), L = S.G.veicoli.tutti.filter(v => v.nome === 'maggiolina' && !v.morta), v = L.find(v => v === S.P.auto || v.danni < .7 && Math.hypot(v.pos.x - p.x, v.pos.z - p.z) < 60); if (v) { await v.pronta; return v; } for (const w of L) if (!w.occupante) w.via(); const n = await S.auto('nico', 'maggiolina', dove, { mia: true, tinta: '#a80c12' }); n.simbolo = true; return n; }
-/** la vecchia auto blu che Nico regala: e' della storia finche' non viene regalata, poi e' quella del giocatore, ovunque l'abbia lasciata */
-async function autoBlu(S, dove) { const tue = S.G.veicoli.tutti.find(v => v.prima && !v.morta && v.danni < .7); if (tue && Math.hypot(tue.pos.x - S.P.pos.x, tue.pos.z - S.P.pos.z) < 150) return tue; return S.auto('blu', 'utilitaria', dove, { tinta: BLU }); }
-/** da queste parti o a casa: la persona speciale, oppure Giulia se si e' rimasti amici */
-const speciale = S => S.G.stato.amica || S.mem.festeggiata || 'Giulia', lei = n => n !== 'Luca';
-
-/** un punto libero a meta' strada fra due luoghi (k = quanto vicino al secondo) */
-const presso = (G, l, m, k) => { const a = posto(G, l), b = posto(G, m), x = a.x + (b.x - a.x) * k, z = a.z + (b.z - a.z) * k; return puntoLibero(G, x, z) || { x, z }; };
+import { posto, puntoLibero, strada } from './luoghi.js'; import * as Spiega from './spiega.js'; import { vestiDiram } from './furgone-diram.js'; import { autoNico, autoBlu, speciale, lei, presso } from './compagnia.js'; import { VITA } from './capitoli-vita.js';
 export const CAPITOLI = [
   // ------------------------------------------------------------------ 1
   {
@@ -197,10 +187,10 @@ export const CAPITOLI = [
         for (const n of ['amico', 'Antonio', 'Mariangela', 'Stefano', 'Gianmarco', q]) { const t = i / 6 * Math.PI * 1.5 + .4, c0 = W(Math.sin(t) * 3 - .5, 6 + Math.cos(t) * 2.6), c = puntoLibero(S.G, c0.x, c0.z) || c0, a = await S.persona(n, null, { ...c, r: R }); a.metti(c.x, c.z, Math.atan2(W(0, 7).x - c.x, W(0, 7).z - c.z)); via.push(a); i++; }
         await S.ora(20, 'La festa comincia alle 20', { fino: 5 }); via.forEach((a, k) => a.fai(['balla_1', 'balla_2', 'applaude'][k % 3], { ciclo: true, fade: .3, da: k * .4 })); const m = S.G.suono?.ciclo?.('festa', { p: { x: M.x, y: S.P.pos.y, z: M.z }, vol: .6 }); if (m?.ferma) S.tieni(() => m.ferma());
         await S.incontra(e, { testo: 'Brinda con Enrico', invito: 'Brinda' }); const giu = await S.inMano('bicchiere_spritz'); if (!S.prova) { S.P.persona.fai('beve_piedi', { fade: .25 }); }
-        await S.parla([['Chef Enrico', 'Brindiamo! Ormai sei un{o|a} di noi.'], [q, S.G.stato.amica ? 'E quest{o|a} balla con me, sia chiaro.' : 'E adesso tutti a ballare!'], ['Nico', S.di('La storia finisce qui, la tua vita a Palagianello no. Lavora, gioca, gira: il paese è tuo.', 'La storia finisce qui, la vita a Palagianello no. Si lavora, si gioca, si gira: il paese è nostro.')]]); giu();
-        if (!S.prova) { S.P.persona.fai('balla_1', { ciclo: true, fade: .3 }); await S.pausa(6); S.P.persona.smetti(.3); } S.G.vita?.effetti?.({ divertimento: 100, socialita: 100 }); S.G.bus.di('finale', {});
+        await S.parla([['Chef Enrico', 'Brindiamo! Ormai sei un{o|a} di noi.'], [q, S.G.stato.amica ? 'E quest{o|a} balla con me, sia chiaro.' : 'E adesso tutti a ballare!'], ['Nico', S.di('Adesso conosci tutti e tutti i posti. Però si comincia da qui: un lavoro vero, qualcuno accanto, un giorno una casa… Un passo alla volta.', 'Adesso conosci tutti e tutti i posti. Però si comincia da qui: un lavoro vero, qualcuno accanto, un giorno una casa… Un passo alla volta.')]]); giu();
+        if (!S.prova) { S.P.persona.fai('balla_1', { ciclo: true, fade: .3 }); await S.pausa(6); S.P.persona.smetti(.3); } S.G.vita?.effetti?.({ divertimento: 100, socialita: 100 });
       }]
-  }];
+  }, ...VITA];
 
 /** chi rimette a posto la vecchia Stoccarda insieme a Gianmarco: due amici di Palagiano. Nomi, mestieri e battute si cambiano solo qui */
 export const SQUADRA = [

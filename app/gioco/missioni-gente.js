@@ -82,7 +82,7 @@ export const GENTE = {
     ]
   },
   tesoro: {
-    titolo: 'Il tesoro di Palagianello', sotto: 'Quattro indovinelli, nessuna freccia', premio: 25, dopo: 4, da: 'Maestro Nardelli', dove: 'locomotiva', lato: 2, modello: 'uomo05',
+    titolo: 'Il tesoro di Palagianello', sotto: 'Quattro indovinelli, nessuna freccia', premio: 25, dopo: 9, da: 'Maestro Nardelli', dove: 'locomotiva', lato: 2, modello: 'uomo05',
     invito: [['Maestro Nardelli', 'Ah, una mente fresca! In quarant’anni di scuola ho nascosto un tesoro e nessuno l’ha mai trovato.'], ['Maestro Nardelli', 'Quattro indovinelli sul paese. Chi li risolve tutti si tiene il premio. Te la senti?']],
     tappe: [
       async S => { await S.parla([['Maestro Nardelli', 'Ecco il primo. E niente telefono, che poi non vale!']]); await indovinello(S, 'castello', '“Ho mura spesse e nessun nemico, guardo la gravina e sono il più antico.”', 'ha le mura, e una volta ci abitava un signore.', 26); },
@@ -93,7 +93,7 @@ export const GENTE = {
     ]
   },
   ballo: {
-    titolo: 'Tutti in piazza, si balla!', sotto: 'Un ballo a sorpresa che nessuno si aspetta', premio: 20, dopo: 5, da: 'Lucia', dove: 'arrivo', lato: 3, modello: 'donna02',
+    titolo: 'Tutti in piazza, si balla!', sotto: 'Un ballo a sorpresa che nessuno si aspetta', premio: 20, dopo: 11, da: 'Lucia', dove: 'arrivo', lato: 3, modello: 'donna02',
     invito: [['Lucia', 'Sssh! Sto organizzando una cosa segreta: un ballo a sorpresa in piazza. Mi mancano i ballerini!', 'saluta'], ['Lucia', 'Convinci i tre più timidi del paese. Io penso alla musica.']],
     tappe: [
       ...[['Gino il barbiere', 'ottica', 'uomo05', 'Io? Ballare? Ho una reputazione. E un’anca.', ['L’anca si scioglie ballando', 'Allora chiamo l’altro barbiere', 'Ti pago un caffè'], ['Medicina, quindi. Va bene, vengo per la salute.', 'QUELLO? Dammi cinque minuti, che mi pettino!', 'Con la panna? Arrivo.']], ['Signora Anna', 'sublime', 'donna01', 'Alla mia età? Che dirà la gente?', ['Diranno: “Ma quella è Anna? Che forza!”', 'Verranno tutte le sue amiche', 'La gente sarà troppo stupita'], ['Lo diranno, vero? Prendo le scarpe buone!', 'Anche Rosetta? Allora vengo, e ballo meglio di lei.', 'Brav{o|a}: stupiamoli!']], ['Michele', 'comune', 'uomo06', 'Io conosco una mossa sola.', ['È quella giusta', 'Facciamo che la ripeti', 'Fammi vedere… no, meglio in piazza'], ['Lo sapevo! Lo dico da anni!', 'Cento volte? Posso farlo.', 'Capito: l’effetto sorpresa. Ci sto!']]].map(([n, l, mod, no, voci, si]) => async S => { const a = await S.persona(n, l, { lato: 2.2, modello: mod }); await S.incontra(a, { testo: `Convinci ${n}` }); await S.parla([['io', 'C’è un ballo in piazza e manchi solo tu!'], [n, no]]); const k = await S.scegli(`Come convinci ${n}?`, voci); await S.parla([[n, si[k] || si[0], 'ride']]); S.relazione(n, 6); }),
@@ -157,7 +157,7 @@ export const GENTE = {
     ]
   },
   mister: {
-    titolo: 'Il rigorista', sotto: 'Domenica si gioca, e chi tira i rigori si è fatto male. A carte', premio: 14, dopo: 4, da: 'Mister Rino', dove: 'campo', lato: 2, modello: 'uomo04',
+    titolo: 'Il rigorista', sotto: 'Domenica si gioca, e chi tira i rigori si è fatto male. A carte', premio: 14, dopo: 8, da: 'Mister Rino', dove: 'campo', lato: 2, modello: 'uomo04',
     invito: [['Mister Rino', 'Tu! Ce l’hai un piede? Uno solo, mi basta quello.', 'indica'], ['Mister Rino', 'Il mio rigorista si è fatto male. Giocando a carte, non chiedere. Fammi vedere cinque tiri!']],
     tappe: [
       async S => { await S.parla([['io', 'Al massimo prendo la traversa.'], ['Mister Rino', 'La traversa è già meglio di lui. Tre gol su cinque e sei in squadra!']]); await S.attivita('rigori', { testo: 'Segna tre rigori su cinque', abilita: 'forma' }); },
@@ -165,7 +165,7 @@ export const GENTE = {
     ]
   },
   thermos: {
-    titolo: 'Il caffè di Piero', sotto: 'Un thermos bollente da portare alla rotonda', premio: 15, dopo: 4, da: 'Nunzio', dove: 'distributore', lato: 6, modello: 'uomo01',
+    titolo: 'Il caffè di Piero', sotto: 'Un thermos bollente da portare alla rotonda', premio: 15, dopo: 16, da: 'Nunzio', dove: 'distributore', lato: 6, modello: 'uomo01',
     invito: [['Nunzio', 'Scusa, vai verso Sacramento? Mio cugino Piero lavora al distributore della rotonda, e da stamattina non ha visto un caffè.', 'saluta'], ['Nunzio', 'Ho qui il thermos. Ti presto la macchina, ma fai presto: il caffè freddo, Piero, lo prende come un’offesa.']],
     tappe: [
       async S => {
@@ -190,7 +190,7 @@ export const GENTE = {
     ]
   },
   polvere: {
-    titolo: 'Polvere e ulivi', sotto: 'La gara di campagna che non sta su nessun manifesto', premio: 20, dopo: 6, da: 'Rosario', dove: 'campagna', lato: 3, modello: 'uomo05',
+    titolo: 'Polvere e ulivi', sotto: 'La gara di campagna che non sta su nessun manifesto', premio: 20, dopo: 13, da: 'Rosario', dove: 'campagna', lato: 3, modello: 'uomo05',
     invito: [['Rosario', 'Hai sbagliato strada? No? Allora sei qui per la gara!', 'indica'], ['Rosario', 'Un chilometro e passa fra gli ulivi, tre rivali e nessun premio Nobel. Ci stai?']],
     tappe: [
       async S => { await S.parla([['io', 'E le regole?'], ['Rosario', 'Una: gli ulivi hanno trecento anni e tu no. Quindi li schivi tu.']]); await S.attivita('gara', { testo: 'Corri la gara fra gli ulivi', una: true, abilita: 'guida' }); },
