@@ -58,12 +58,12 @@ export const CAPITOLI = [
     tappe: [
       async S => {
         const a = await S.persona('amico', 'ottica', { lato: -1.8 }), m = await S.persona('Mariangela', 'ottica', { lato: 1.6 }); await S.incontra(a, { testo: `Raggiungi ${a.nome} da VisionOttica` });
-        await S.parla([['Nico', 'Lei è Mariangela. Le curo le foto delle nuove montature.'], ['Mariangela', S.di('Piacere! Se ti serve un paio di occhiali, sai dove trovarmi.', 'Piacere, Vito! Se ti serve un paio di occhiali, sai dove trovarmi.')], ['Nico', S.di('Fai tu lo scatto alla vetrina: la macchina fotografica è questa.', 'Uno scatto alla vetrina e siamo a posto.')]]); S.relazione('Mariangela', 8, { numero: true });
-        await S.fotografa('capone', { nome: 'la vetrina di VisionOttica', lontano: 6 }); void m;
+        await S.parla([['Nico', 'Lei è Mariangela. Le curo le foto delle nuove montature.'], ['Mariangela', S.di('Piacere! Se ti serve un paio di occhiali, sai dove trovarmi.', 'Piacere, Vito! Se ti serve un paio di occhiali, sai dove trovarmi.')], ['Nico', S.di('Fai tu le foto agli occhiali nuovi: la macchina fotografica è questa.', 'Mi servono le foto dei cinque occhiali nuovi, e siamo a posto.')], ['Mariangela', 'La vetrina è ancora al buio: cercali con l’obiettivo. Sono cinque, voglio vederli tutti!']]); S.relazione('Mariangela', 8, { numero: true });
+        await S.attivita('vetrina', { testo: 'Fotografa i cinque occhiali in vetrina', colpi: 3, nome: 'Foto', abilita: 'fotografia' }); void m;
       },
       async S => {
         const m = await S.persona('Mariangela', 'ottica', { lato: 1.6 }), giu = await S.inMano('macchina_foto'); await S.incontra(m, { testo: 'Consegna le foto a Mariangela', invito: 'Consegna le foto' }); giu();
-        await S.parla([['io', 'Ecco le foto della vetrina: guarda come sono venute.'], ['Mariangela', 'Che belle! Le nuove montature sembrano gioielli. Questi sono per te.'], ['Mariangela', 'E torna quando vuoi: qui da VisionOttica puoi aiutare i clienti a scegliere gli occhiali, e guadagni.'], ['Nico', 'Adesso passa da Stefano, ad Arte Oro. Ha un lavoro delicato da finire.']]); S.paga(10, 'foto per VisionOttica'); S.relazione('Mariangela', 6);
+        await S.parla([['io', 'Cinque occhiali, cinque foto: guarda come sono venute.'], ['Mariangela', 'Che belle! Le nuove montature sembrano gioielli. Questi sono per te.'], ['Mariangela', 'E torna quando vuoi: qui da VisionOttica puoi aiutare i clienti a scegliere gli occhiali, e guadagni.'], ['Nico', 'Adesso passa da Stefano, ad Arte Oro. Ha un lavoro delicato da finire.']]); S.paga(10, 'foto per VisionOttica'); S.relazione('Mariangela', 6);
       },
       async S => {
         const st = await S.persona('Stefano', 'arteoro', { lato: 1.5 }); await S.incontra(st, { testo: 'Passa da Stefano, ad Arte Oro' });
