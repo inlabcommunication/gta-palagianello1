@@ -22,3 +22,18 @@ Ogni foto e' stata confrontata pezzo per pezzo col gioco (`confronto.mjs`). Per 
 - **Diverso**: persiana rossa enorme, garage verde, vasi e ciuffi in strada; mancavano balcone di cemento, persiane arancio, balconcini di vetro, sportelli, pluviali.
 - **Fatto**: case 882, 872, 906, 851, 849, 845 rifatte sulle misure.
 - **Resta**: auto parcheggiate e riga gialla (sono segnali a terra), traccia della vecchia scala sul muro.
+
+## Foto 1, 2, 3, 4 (Piazza De Gasperi)
+- **Diverso**: niente muretti in vista (erano addosso alle case); aranci tondi in fila perfetta; case di ovest tutte uguali, porte tutte mogano; nessuna antenna; casa a due piani col balcone mancante (779); serramenti di est troppo rossi e ringhiere nere; sotto la torre mancavano la fascia di calce chiara, la cornice, gli armadietti grigi; lampioni fuori posto; palazzo d'angolo 817 troppo basso.
+- **Fatto**: sette muretti bassi di pietra nei posti misurati, col passaggio fra uno e l'altro; aranci bassi e larghi di misure diverse; case 737, 751, 767, 779, 760, 818, 812, 809, 817, 717, 719, 755, 734, 733, 761 ritoccate; antenne, parabola, comignolo alto e muretti sui tetti; lampioni spostati.
+- **Resta**: verde degli aranci e del prato piu' acceso del vero (richiesta 5; per il prato c'e' `erba_secca` in `suoli`); lampioni bianchi col paralume giallo: veri = grigio acciaio, alti 6 m (richiesta 4); torre, lati della scalinata della chiesa (modelli: richieste 2 e 6); le case a est del vero stanno circa 1,5 m piu' in basso: nel gioco il terreno li' sale di piu' (richiesta 7).
+
+## Foto 14, 87 (castello e retro della chiesa)
+- **Diverso**: la casa bianca era un corpo solo; vera = corpo col balcone, torrino alto della scala, ala bassa coi coppi, scaletta coi fianchi rossi e ringhiera, persiane arancio col tettuccio; mancava il palo del parcheggio; lampione e panchine automatici davanti alla chiesa; persiane verdi in fondo; niente praticello.
+- **Fatto**: 714 divisa in 9003, 9004, 9005; scaletta, vasi, palo; tolti gli oggetti automatici; lampione a due braccia; due lecci e un arancio a sinistra; persiane color legno.
+- **Resta**: strisce gialle dei parcheggi (nel gioco solo bianche: richiesta 8), auto, asfalto crepato.
+
+## Foto 15 (Via Cavalieri di Vittorio Veneto)
+- **Diverso**: pietre grandi grigie, cima dritta, marciapiede sotto il muro.
+- **Fatto**: muro bruno con sassi sporgenti in cima, striscia di roccia al piede, lampione a tre lanterne; marciapiede tolto in `suoli` (si vedra' col suolo nuovo).
+- **Resta**: la superficie vera e' terra e tufo impastati, senza pietre leggibili: serve un materiale nuovo (richiesta 9).
