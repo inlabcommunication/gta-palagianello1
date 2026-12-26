@@ -6,7 +6,7 @@ export const LOCALI = {
   capone: { nome: 'VisionOttica Capone', insegna: 'VISIONOTTICA CAPONE', via: 'Corso della Repubblica 4', titolare: 'Mariangela', tipo: 'ottica', casa: 9200, muro: 3, x: 9.45, l: 2.16, h: 3.5 } /* foto 9: sta nel palazzo ocra, fra il portone rosso e la sala slot */,
   arteoro: { nome: 'Arte Oro', insegna: 'ARTE ORO', sotto: 'Laboratorio orafo', via: 'Corso della Repubblica 46', titolare: 'Stefano', tipo: 'gioielleria', casa: 881, muro: 3, x: 4.6, l: 1.62, h: 3.15 },
   sublime: { nome: 'Sublime Tentazione', insegna: 'SUBLIME TENTAZIONE', via: 'Corso Antonio Gramsci 29', titolare: 'Angelo', tipo: 'dolci', casa: 990, muro: 2, l: 6, h: 3.1 },
-  diram: { nome: 'DIRAM Ricambi', insegna: 'DIRAM', sotto: 'Ricambi auto e moto', via: 'Piazza Regina del Santo Rosario 10', titolare: 'Gianmarco', tipo: 'ricambi', casa: 1881, muro: 3, l: 5.5, h: 3 },
+  diram: { nome: 'DIRAM Ricambi', insegna: 'DIRAM', sotto: 'Ricambi auto e moto', via: 'Via dei Gladioli 1', titolare: 'Gianmarco', tipo: 'ricambi', casa: 9982, muro: 3, x: 8.4, l: 5.5, h: 3 },
   paresteta: { nome: 'Paresteta', insegna: 'PARESTETA', sotto: 'Prodotti per capelli ed estetica', via: 'Via Giacomo Matteotti 91', titolare: 'Mariagrazia', tipo: 'bellezza', casa: 1837, muro: 5, l: 6, h: 2.85 }
 };
 /** locali con l'interno ma con la facciata delle altre attivita' (attivita.csv): nome in strada -> chi e'. porta = metri dal centro al centro della porta */

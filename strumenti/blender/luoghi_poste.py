@@ -56,5 +56,5 @@ def costruisci(B):
     x0=lambda z:111.62+(z+296.6)*.026
     B.urto(111.8,126.9,-296.9,-285.2,-1,5.9); B.urto(115.2,127,-285.2,-281.4,-1,5.9); B.urto(115.4,123.4,-299.7,-296.8,-1,3.2); p=W.p(L-.72,0,-.3); B.urto(p.x-.3,p.x+.3,p.z-.72,p.z+.72,-1,3.6); p=W.p(UP+.42,0,-.28); B.urto(p.x-.28,p.x+.28,p.z-.43,p.z+.43,-1,3.6)
     d=D.p(1.8,fl,0); B.porte=[dict(nome='poste',p=[d.x,fl,d.z],verso=round(math.atan2(D.n.x,D.n.z),3),larghezza=1.7)]; q=W.p(L-2,3.2,-1.6); B.luci=[[q.x,3.2,q.z]]
-MAT['cassetta']=(None,1,(.45,.03,.03),.5,.1); MAT['fasciab']=(None,1,(.80,.69,.50),.6,.05); MAT['portico']=TINTI['portico']=('neutro',4,(.98,.82,.52),.9,0)
+MAT['cassetta']=(None,1,(.45,.03,.03),.5,.1); MAT['fasciab']=(None,1,(.90,.86,.76),.6,.05); MAT['portico']=TINTI['portico']=('neutro',4,(.98,.82,.52),.9,0)
 if __name__=='__main__': produci('poste',costruisci,ORI,0,[(111.6,-296.6),(112,-281.2),(119,-281.4),(127.2,-281.7),(126.9,-289.6),(126.7,-297.1),(123.5,-297),(123.4,-299.9),(115.4,-299.7),(115.5,-296.8),(112.4,-296.8),(112.4,-304.6),(111.3,-304.6),(111.3,-296.7)],None,extra=dict(fronte=-1.55,nota='Ufficio postale dalla foto vera I_077; facciata verso ovest; pavimento del portico a +0.76'))
