@@ -5,7 +5,7 @@ export const ATTIVITA = [
   {"n": "AL BUONGUSTAIO", "t": "macelleria", "s": "MACELLERIA", "civ": "112", "via": "Corso Antonio Gramsci", "casa": 1066, "muro": 1, "x": 8.1, "l": 4.4, "p": [-151.8, 104.9], "r": 1.78},
   {"n": "AL DISCOUNT", "t": "supermercato", "s": "SUPERMERCATO", "civ": "65", "via": "Via Giuseppe Garibaldi", "casa": 730, "muro": 2, "x": 4.66, "l": 5.6, "p": [-118.1, -409.5], "r": 1.532},
   {"n": "AL POSTO GIUSTO", "t": "pizzeria", "s": "PIZZERIA DA ASPORTO", "civ": "36", "via": "Corso Antonio Gramsci", "casa": 981, "muro": 1, "x": 1.85, "l": 3.2, "p": [-198.9, -111.1], "r": 1.792},
-  {"n": "ALEPH CAFFÈ", "t": "bar", "s": "BAR", "civ": "6", "via": "Piazza Vittorio Emanuele II", "casa": 432, "muro": 2, "x": 2.45, "l": 4.4, "p": [-226.0, -246.6], "r": 1.714},
+  {"n": "ALEPH CAFFÈ", "t": "bar", "s": "BAR", "civ": "6", "via": "Piazza Vittorio Emanuele II", "casa": 432, "muro": 2, "x": 4.2, "l": 3.9, "p": [-226.3, -248.3], "r": 1.714},
   {"n": "AMARCORD CAFFÈ", "t": "bar", "s": "BAR", "civ": "5", "via": "Piazza Lorenzo Greco", "casa": 1532, "muro": 2, "x": 1.2, "l": 2.2, "p": [-151.3, 57.1], "r": -1.35},
   {"n": "ANTICA TABACCHERIA", "t": "tabacchi", "s": "TABACCHI", "civ": "28/30", "via": "Via Mottola", "casa": 916, "muro": 3, "x": 5.48, "l": 3.2, "p": [-140.9, -277.3], "r": -1.605},
   {"n": "ANTONICELLI", "t": "negozio", "s": "BOMBONIERE", "civ": "62", "via": "Corso Antonio Gramsci", "casa": 1027, "muro": 3, "x": 2.45, "l": 4.4, "p": [-180.3, -25.5], "r": 1.79},
