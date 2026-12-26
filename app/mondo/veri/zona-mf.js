@@ -83,7 +83,8 @@ export default {
     { tipo: 'intonaco', h: 1.9, p: [[-10.6, -342.8], [-10.1, -345], [2.4, -344.95]], tinta: '#d9d0bd', sporco: .9 }, // il muro vecchio con dietro il cortile della palazzina rosa
     { tipo: 'tufo', h: .8, p: [[204, -223.4], [226, -223]], tinta: '#e9dfca', cappello: 'pietra' },
     { tipo: 'intonaco', h: .55, p: [[219.2, -238.4], [219.2, -232.3], [226, -232.3]], tinta: '#f6f4ee', cappello: 'pietra' }, // l'aiuola bianca della palma
-    { tipo: 'siepe', h: .8, p: [[-66, -224.2], [-53.4, -224.5]] },
+    // cordolo dell'aiuola del palo (foto 69)
+    ...[[[-43.7, -224.7], [-47.8, -224.1]], [[-47.8, -224.1], [-47.6, -220.6]], [[-47.6, -220.6], [-43.9, -220.9]]].map(p => ({ tipo: 'intonaco', h: .16, p, tinta: '#e3d8c2' })),
     { tipo: 'gialla', h: 1.2, p: [[240, -50.6], [236.6, -50.7]] }, { tipo: 'blu', h: 1.2, p: [[236.4, -50.7], [233, -50.8]] }, { tipo: 'gialla', h: 1.2, p: [[232.8, -50.8], [229.4, -50.9]] },
   ],
   suoli: [
@@ -98,13 +99,13 @@ export default {
     // i due pini d'Aleppo e gli alberelli a ombrello davanti all'asilo
     ['pino_aleppo', 258.6, -49.4, 1.35], ['pino_aleppo', 255.6, -48.4, 1.5], ['leccio', 241.6, -48.4, .7], ['leccio', 234.4, -47.6, .85], ['leccio', 229.6, -48.4, .9], ['yucca', 268, -50, 1.3], ['yucca', 266.6, -50.6, 1],
     // il giardino con gli ombrelloni: salici dietro, palma, bambu' nei vasi
-    ['salice', -64.5, -213.6, 1], ['salice', -57.5, -213.2, 1.1], ['salice', -70.5, -214.4, .95], ['fila', 'palla', -84, -224.6, -72, -224.5, 3, 1],
+    ['canne', -48.8, -219.4, .85], ['canne', -50, -219.1, .75], ['leccio', -43.4, -201.4, .7], ['leccio2', -37.4, -203.8, .75], ['salice', -64.5, -213.6, 1], ['salice', -57.5, -213.2, 1.1], ['salice', -70.5, -214.4, .95], ['fila', 'palla', -84, -224.6, -72, -224.5, 3, 1],
   ],
   oggetti: [
     ['murale_gufo', -164, -236.5, 180], ['murale_cuore', -123.9, -222, 270], ['lampione_tre_lanterne', -126.4, -227.2, 270], // i disegni a quadretti sulla casa delle informazioni e sulla vecchia stazione (foto 6703-6704)
     ['ombrellone_grande', -55.4, -220.6, 0], ['ombrellone_grande', -59.8, -220.5, 0], ['ombrellone_grande', -64.2, -220.4, 0], ['ombrellone_grande', -57.6, -217, 0], ['ombrellone_grande', -62.2, -216.9, 0],
     ...[[-54, -219.4], [-56.8, -221.6], [-58.4, -219.4], [-61.2, -221.6], [-62.8, -219.4], [-65.4, -221.6], [-58.8, -216], [-63.4, -216]].flatMap(([x, z]) => [['tavolo_tondo', x, z, 0], ['sedia_bianca', x - .75, z, 90], ['sedia_bianca', x + .75, z, 270]]),
-    ['albero_vaso', -51.8, -221.6, 0], ['albero_vaso', -51.6, -219.8, 0], ['vaso_bianco_grande', -51.4, -218.2, 0],
+    ['vaso_bianco_grande', -48.8, -219.4, 0], ['vaso_bianco_grande', -50, -219.1, 0], ['colonna_bianca', -46.5, -222.4, 0], ['panchina', -41.2, -208, 180],
     ['panchina', 217, -219.6, 0], ['barile_nero', 48.2, 145.6, 0], ['sgabello_nero', 55.4, 145.1, 0], ['sgabello_nero', 53.3, 145.1, 0],
   ],
   via: {

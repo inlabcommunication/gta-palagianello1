@@ -18,7 +18,7 @@ export default {
     // palline a gettoni accanto alla sala slot
     ['distributore_palline', -225.4, -239.7, 98], ['distributore_palline', -225.5, -240.2, 98],
     // davanti al Mixo': pedana col telaio bruno, lampione a tre lanterne; all'angolo le palline e la macchinina a gettoni
-    ['gazebo_bruno', -181, -223.9, 0], ['vaso_nero_alto', -185.3, -224.8, 0], ['vaso_nero_alto', -176.7, -224.8, 0], ['lampione_tre_lanterne', -190.6, -225.4, 0],
+    ['gazebo_bruno', -182.4, -224.4, 0], ['gazebo_bruno', -174.9, -224.3, 0], ['vaso_nero_alto', -187, -225.4, 0], ['vaso_nero_alto', -183.9, -226.2, 0], ['vaso_nero_alto', -178.6, -226, 0], ['vaso_nero_alto', -170.4, -225.4, 0], ['sedia_bianca', -185, -222.6, 0], ['sedia_bianca', -184.2, -222.5, 20], ['lampione_tre_lanterne', -188.2, -225.2, 0], ['lampione_tre_lanterne', -185.8, -235.2, 0], ['lampione_tre_lanterne', -173.4, -235.2, 0],
     ['distributore_palline', -190.9, -236.9, 180], ['distributore_palline', -190.3, -236.9, 180], ['macchinina_gettoni', -188.2, -236.6, 95],
     // Fashion Cafe': la veranda sull'angolo (origine nello spigolo della casa); di la' da Via Tateo il prato finto coi tavoli bianchi
     ['veranda_fashion', -89.74, -234.55, 182.6], ['tappeto_verde', -101.6, -241.4, 0], ['ombrellone_grande', -101.6, -241.4, 0], ...lungo(-102.9, -241.4, 'tavolo_tondo', 'sedia_bianca'), ...lungo(-100.3, -241.4, 'tavolo_tondo', 'sedia_bianca'),
