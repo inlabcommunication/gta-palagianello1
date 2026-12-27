@@ -13,7 +13,8 @@ const GIRO = [ // q = dove sta Enrico (x, z), da/a = telecamera: metri dal centr
   { q: [-.3, -2.9], da: [.4, 1.6, -.5], a: [-.75, 1.15, -3.1], r: ['Qui in cucina mangi: la fame passa e ti torna un po’ di energia.'] },
   { q: [4.0, -3.35], da: [2.5, 1.6, -2.15], a: [4.35, 1.15, -3.5], r: ['Qui c’è la doccia, per l’igiene. E al lavandino ti lavi viso e denti.'] },
   { q: [-4.3, .1], da: [-1.75, 1.7, -.75], a: [-4.3, 1.1, .75], r: ['Sul divano guardi la partita: quello è il divertimento.', 'La socialità invece la fai fuori: parla con la gente e vieni alle serate.'] },
-  { q: [2.75, 1.7], da: [1.3, 1.65, 3.3], a: [3.4, .95, 1.2], r: ['E questo è il tuo letto. Dormi, e ti tornano salute ed energia. E la partita si salva.'] }];
+  { q: [2.75, 1.7], da: [1.3, 1.65, 3.3], a: [3.4, .95, 1.2], r: ['E questo è il tuo letto. Dormi, e ti tornano salute ed energia. E la partita si salva.'] },
+  { q: [3.55, 3.55], da: [2.35, 1.6, 2.0], a: [4.6, 1.0, 3.0], r: ['E questo è il computer di InLab: Nico l’ha lasciato qui per chi ha voglia di lavorare.', 'Ogni giorno c’è un post da scrivere per un’attività del paese: scegli quello giusto e ti pagano subito.', 'Guarda anche la posta: spesso qualcuno ti anticipa che cosa sta per succedere. E dal negozio puoi cambiare la camera: muri, coperta, quadri.'] }];
 /** Enrico accompagna in casa e indica una cosa alla volta */
 export async function casa(S) {
   const G = S.G, P = G.giocatore, I = G.interni, era = P.bloccato, dette = GIRO.flatMap(g => g.r); P.bloccato = true; /* anche mentre si apre la porta: non si scappa via */ if (S.prova || !I?.entra || !await Promise.resolve(I.entra('casa')).then(() => I.dentro === 'casa', () => false)) { P.bloccato = era; S.viva(); return S.parla(dette.map(t => ['Chef Enrico', t])); }
