@@ -90,7 +90,7 @@ Dopo l'unione col ramo del capo (luci e chiome nuove) tutte le foto sono state r
 ### 110
 - Corretto: via l'ulivo in mezzo e le strisce, 12 pini d'Aleppo dietro il muretto a secco, muro bianco della villa. Resta: muro a onde coi coppi rosa, slargo di terra senza marciapiede (voce `suoli`), palo coi cartelli, tenda del posto auto, chioma piu' rada.
 ### 111
-- Corretto: via i due pini in mezzo, un pino largo a destra, due cipressi vicini, cespugli in fila, lampione doppio. Scritte 11 auto in sosta e gli autobloccanti. Resta: nel confronto le auto non si vedono (non ho verificato che nel gioco compaiano); i cespugli sono troppo chiari e regolari; il pino vero e' inclinato e ha la chioma piu' larga; le strisce tratteggiate nel piazzale nel vero non ci sono.
+- Corretto: via i due pini in mezzo, un pino largo a destra, due cipressi vicini, cespugli in fila, lampione doppio. Scritte 11 auto in sosta e gli autobloccanti. Resta: le auto ci sono (viste con il traffico acceso) ma meno e in punti un po' diversi dalla foto; gli autobloccanti si vedranno col suolo rifatto; i cespugli sono troppo chiari e regolari; il pino vero e' inclinato e ha la chioma piu' larga; le strisce tratteggiate nel piazzale nel vero non ci sono.
 
 ## Campagna: 30, 31 (Masseria)
 - Solo guardate, nessun confronto: la 30 e' dall'alto, la 31 non ha una direzione. Nessuna correzione.
