@@ -108,4 +108,4 @@ const roulette = casa('roulette', { titolo: 'Roulette', punto: 'roulette', icona
     }); } finally { incassa(); } return { punti: 0, riuscita: netto > 0, netto, giri };
   } });
 const superficieTavolo = p => p.fondo('tappeto', k => { superficie(k, 'velluto', 0, 0, p.W, p.H, { c: '#14583a' }); });
-export default [biliardino, flipper, slot, roulette];
+export default [biliardino, flipper, slot, roulette, /* lo stesso tavolo, al circolo di Peppino */ { ...biliardino, id: 'biliardino_circolo', luogo: 'numberone', testo: 'Una partita contro i soci del Number One: vince chi arriva prima a tre gol.' }];

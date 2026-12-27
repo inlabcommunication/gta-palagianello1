@@ -149,11 +149,11 @@ export const GENTE = {
     ]
   },
   tinta: {
-    titolo: 'Emergenza biondo', sotto: 'Tre clienti in poltrona e nemmeno un tubetto di tinta', premio: 12, dopo: 3, da: 'Loredana', dove: 'paresteta', lato: 2.4, modello: 'donna03',
-    invito: [['Loredana', 'Aiuto! Ho il salone pieno, tre signore con la mantellina e la tinta è finita!', 'indica'], ['Loredana', 'Da Paresteta hanno tutto quello che serve a noi parrucchieri. Mi prepari tu l’ordine? Io devo tenerle calme.']],
+    titolo: 'La fila di Loredana', sotto: 'Un salone pieno, l’armadietto vuoto e nessuno che risponde al telefono', premio: 12, dopo: 3, da: 'Loredana', dove: 'paresteta', lato: 2.4, modello: 'donna03',
+    invito: [['Loredana', 'Aiuto! Ho il salone pieno, tre signore in poltrona e l’armadietto vuoto!', 'indica'], ['Loredana', 'Da Paresteta hanno tutto quello che ci serve, ma oggi in negozio c’è la fila. Dai una mano tu, così il mio ordine parte prima?']],
     tappe: [
-      async S => { await S.parla([['io', 'Che colore ti serve?'], ['Loredana', 'Quello giusto! L’ultima volta è uscita verde, e il matrimonio era il suo.']]); await S.attivita('salone', { testo: 'Prepara l’ordine da Paresteta' }); },
-      async S => { const giu = await S.inMano('scatola'), l = await S.persona('Loredana', 'paresteta', { lato: 2.4, modello: 'donna03' }); await S.incontra(l, { testo: 'Dai il pacco a Loredana', invito: 'Dai il pacco' }); giu(); await S.parla([['Loredana', 'Biondo, biondissimo! Mi hai salvato tre pieghe e un matrimonio.', 'abbraccia'], ['Loredana', 'E se un giorno vuoi cambiare colore tu, sai dove venire: basta fare un ordine come si deve.']]); S.relazione('Loredana', 15, { numero: true }); }
+      async S => { await S.parla([['io', 'Che cosa ti serve?'], ['Loredana', 'Tutto quello che c’è sulla lista! L’ultima volta mancava il balsamo, e il matrimonio era il suo.']]); await S.attivita('salone', { testo: 'Dai una mano da Paresteta' }); },
+      async S => { const giu = await S.inMano('scatola'), l = await S.persona('Loredana', 'paresteta', { lato: 2.4, modello: 'donna03' }); await S.incontra(l, { testo: 'Dai il pacco a Loredana', invito: 'Dai il pacco' }); giu(); await S.parla([['Loredana', 'C’è tutto, pure il balsamo! Mi hai salvato tre pieghe e un matrimonio.', 'abbraccia'], ['Loredana', 'E se un giorno vuoi cambiare taglio tu, vai da Barberude: digli che ti mando io.']]); S.relazione('Loredana', 15, { numero: true }); }
     ]
   },
   mister: {

@@ -1,5 +1,5 @@
 // Briscola al tavolo del Mixo, uno contro uno con le carte napoletane: tre carte in mano, vince chi passa i 60 punti.
-import { incontri, scena, cl } from './mixo-comuni.js'; import { apriPiano, nota } from './piano.js'; import { ciclo } from './fuori-comuni.js'; import { T, superficie, ombra, rr, lin } from './disegno.js'; import { immagineCarta, nomeCarta, SEMI, LA, AL } from './carte-disegno.js';
+import { incontri, scena, cl, RIVALI_CIRCOLO } from './mixo-comuni.js'; import { apriPiano, nota } from './piano.js'; import { ciclo } from './fuori-comuni.js'; import { T, superficie, ombra, rr, lin } from './disegno.js'; import { immagineCarta, nomeCarta, SEMI, LA, AL } from './carte-disegno.js';
 export const PUNTI = [0, 11, 0, 10, 0, 0, 0, 0, 2, 3, 4], FORZA = [0, 10, 1, 9, 2, 3, 4, 5, 6, 7, 8];
 /** la seconda carta batte la prima? */ export const batte = (a, b, br) => (b.s === a.s ? FORZA[b.v] > FORZA[a.v] : b.s === br);
 export function mazzo(caso = Math.random) { const l = []; for (let s = 0; s < 4; s++) for (let v = 1; v < 11; v++) l.push({ s, v }); for (let i = l.length - 1; i > 0; i--) { const j = caso() * (i + 1) | 0; [l[i], l[j]] = [l[j], l[i]]; } return l; }
@@ -12,7 +12,7 @@ export function scegliCarta(mano, sul, br, b, lui = null) {
   const p = PUNTI[sul.v], prende = mano.filter(c => batte(sul, c, br)), liscio = prende.filter(c => c.s !== br).sort((p, q) => PUNTI[q.v] - PUNTI[p.v] || FORZA[p.v] - FORZA[q.v]), briscole = prende.filter(c => c.s === br).sort((p, q) => FORZA[p.v] - FORZA[q.v]); if (liscio.length && (p || PUNTI[liscio[0].v])) return liscio[0]; if (briscole.length && (p >= 10 || p >= 3 && PUNTI[briscole[0].v] === 0 || PUNTI[basse[0].v] >= 10)) return briscole[0]; return basse[0];
 }
 async function partita(G, v, scritta, ctx) {
-  const sc = scena(G, 'giocaCarte'), { U, P, cam } = sc; const p = apriPiano(G, { titolo: 'Briscola', luogo: 'Mixò' }); G.attivita.piano = p; U.poi(() => { p.chiudi(); if (G.attivita.piano === p) G.attivita.piano = null; }); P.posa('seduto_parla', { x: sc.q.x, y: sc.q.y + .67, z: sc.q.z, r: sc.q.r, ciclo: true, fade: .2 });
+  const sc = scena(G, 'giocaCarte'), { U, P, cam } = sc; const p = apriPiano(G, { titolo: 'Briscola', luogo: ctx.sala || 'Mixò' }); G.attivita.piano = p; U.poi(() => { p.chiudi(); if (G.attivita.piano === p) G.attivita.piano = null; }); P.posa('seduto_parla', { x: sc.q.x, y: sc.q.y + .67, z: sc.q.z, r: sc.q.r, ciclo: true, fade: .2 });
   /* da sopra la spalla: l'avversario sta nella parte di schermo libera dalle carte */ const vede = () => { const q = sc.q, or = innerWidth > innerHeight, fov = or ? 50 : 58, da = [q.x + 1.05, q.y + 1.62, q.z + .2], a = [q.x, q.y + .98, q.z - 1.35], dx = a[0] - da[0], dz = a[2] - da[2], d = Math.hypot(dx, dz), tv = Math.tan(fov * Math.PI / 360) * d, s = or ? .66 * tv * innerWidth / innerHeight : 0; sc.guarda(da, [a[0] - dz / d * s, a[1] + .08 - (or ? 0 : .72 * tv), a[2] + dx / d * s], fov, .016, 60); for (const n of G.interni?.gente?.() || []) if (n.persona?.g) n.persona.g.visible = true; P.persona.g.visible = true; }; vede(); let finita = false; ciclo(G, () => { if (finita) return true; vede(); return null; }); U.poi(() => { finita = true; }); void cam;
   try {
     await p.carta(`<h2>Briscola</h2><p class="gr">${scritta}</p><div class="come"><div><i>1</i><span>Butta una carta delle tre che hai in mano</span></div><div><i>2</i><span>Prende la più alta dello stesso seme, o la briscola</span></div><div><i>3</i><span>Asso 11, tre 10, re 4, cavallo 3, fante 2: vince chi passa 60</span></div></div>`, [{ testo: 'Dai le carte', oro: true }]);
@@ -36,3 +36,5 @@ async function partita(G, v, scritta, ctx) {
   } catch (e) { if (!e?.annullato) throw e; return { chiuso: true }; } finally { U.via(); }
 }
 export const carte = (G, ctx = {}) => incontri(G, 'carte', 'Briscola', ctx, (v, i, t) => partita(G, v, t, ctx));
+/** la briscola del Number One: stesso gioco, altri avversari */
+export const carteCircolo = (G, ctx = {}) => { const c = { rivali: RIVALI_CIRCOLO, poste: [2, 5, 10], ...ctx, sala: 'Number One' }; return incontri(G, 'carte_circolo', 'Briscola', c, (v, i, t) => partita(G, v, t, c)); };

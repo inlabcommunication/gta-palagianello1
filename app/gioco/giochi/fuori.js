@@ -1,5 +1,5 @@
 // L'elenco dei giochi all'aperto per il registro delle attivita'. Le regole stanno nei file accanto (fuori-*.js).
-import { padel } from './fuori-padel.js'; import { consegne, gara } from './fuori-strada.js'; import { foto, oggetti, rigori } from './fuori-paese.js'; import { biliardo, biliardoSala } from './biliardo.js'; import { freccette } from './freccette.js'; import { carte } from './carte.js'; import { cortile } from './cortile.js'; import { barbiere } from './barbiere.js';
+import { padel } from './fuori-padel.js'; import { consegne, gara } from './fuori-strada.js'; import { foto, oggetti, rigori } from './fuori-paese.js'; import { biliardo, biliardoSala } from './biliardo.js'; import { freccette } from './freccette.js'; import { carte, carteCircolo } from './carte.js'; import { cortile } from './cortile.js'; import { barbiere } from './barbiere.js';
 /** libero = si gioca nel mondo vero, senza la carta del registro: i soldi li da' il registro (consegna). Chi smette prima della fine esce come "annullato" */
 const libero = L => L.map(g => ({ libero: true, ...g, async gioca(G, ctx = {}) { const r = await g.gioca(G, ctx); if (r.chiuso && !r.riuscita) throw Object.assign(new Error('annullata'), { annullato: true, esito: r }); return r; } }));
 export default libero([
@@ -16,4 +16,5 @@ export default libero([
   { id: 'biliardo_sala', titolo: 'Biliardo', luogo: 'Sala Giochi', locale: 'salagiochi', interno: true, orario: [9, 3], premio: 4, abilita: 'forma', icona: 'punto', effetti: { socialita: 4 }, testo: 'All’americana, piene contro mezze, con gli amici di Domenico. Chi imbuca le sue sette e poi la nera ha vinto.', gioca: biliardoSala },
   { id: 'freccette', titolo: 'Freccette', luogo: 'Mixò Lounge Bar', locale: 'mixo', interno: true, premio: 2, abilita: 'bar', icona: 'trofeo', testo: 'Quattro giri da tre freccette: vince chi fa più punti.', gioca: freccette },
   { id: 'carte', titolo: 'Briscola', luogo: 'Mixò Lounge Bar', locale: 'mixo', interno: true, premio: 2, abilita: 'bar', icona: 'trofeo', testo: 'Una partita a briscola al tavolo vicino alla vetrina.', gioca: carte },
+  { id: 'carte_circolo', titolo: 'Briscola al Number One', luogo: 'Number One', locale: 'numberone', interno: true, premio: 4, abilita: 'bar', icona: 'trofeo', effetti: { socialita: 6 }, testo: 'Al tavolo col panno verde contro i soci del circolo: Ciccillo, Mest’Antonio e Peppino.', gioca: carteCircolo },
 ]);

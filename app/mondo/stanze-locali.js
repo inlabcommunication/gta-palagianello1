@@ -1,11 +1,11 @@
 // Le stanze vere e proprie: misure, aperture, chi ci sta, punti utili e la funzione che le arreda. (0,0) al centro, +z verso la strada.
 // gente: [chi, persona, x, z, r, clip]; chi 'T' = titolare. punti: x,z,r nella stanza; cam da/a [x,y,z].
 import * as THREE from 'three';
-import * as A from './arredi.js'; import * as K from './merci.js'; import { arredaCamera } from './camera-mia.js'; import { SALA } from './sala-giochi.js'; import { PALESTRA } from './palestra.js'; import { SCOMMESSE } from './scommesse.js'; import { BOTTEGA } from './bottega.js'; import { casaMia } from '../gioco/luoghi.js'; import { ASPETTO } from '../gioco/attore.js';
+import * as A from './arredi.js'; import * as K from './merci.js'; import { arredaCamera } from './camera-mia.js'; import { SALA } from './sala-giochi.js'; import { PALESTRA } from './palestra.js'; import { SCOMMESSE } from './scommesse.js'; import { BOTTEGA } from './bottega.js'; import { CIRCOLO } from './circolo.js'; import { casaMia } from '../gioco/luoghi.js'; import { ASPETTO } from '../gioco/attore.js';
 import { paesaggio } from './scritte-dentro.js'; export { caratteriInsegne } from './scritte-dentro.js'; import * as VERE from './stanze-vere.js';
 const PI = Math.PI, D = PI / 2, caso = A.caso;
 export const STANZE = {
-  mixo: VERE.MIXO, capone: VERE.OTTICA, arteoro: VERE.ORAFO, sublime: VERE.DOLCI, diram: VERE.RICAMBI, paresteta: VERE.PRODOTTI, ristorante: VERE.SALA_MASSERIA, salagiochi: SALA, invictus: PALESTRA, scommesse: SCOMMESSE, bottega: BOTTEGA,
+  mixo: VERE.MIXO, capone: VERE.OTTICA, arteoro: VERE.ORAFO, sublime: VERE.DOLCI, diram: VERE.RICAMBI, paresteta: VERE.PRODOTTI, ristorante: VERE.SALA_MASSERIA, salagiochi: SALA, invictus: PALESTRA, scommesse: SCOMMESSE, numberone: CIRCOLO, bottega: BOTTEGA,
   casa: { l: 11.4, p: 8.6, h: 3.25, porta: -2.6, luce: [-1.8, .6], esp: 0.85, amb: .5, aperture: [{ lato: 'f', x: -2.6, w: 1.1, y: 0, h: 2.25, passa: 1 }, { lato: 'f', x: -4.5, w: 1.0, y: .95, h: 1.2 }, { lato: 'f', x: -.4, w: 1.1, y: .95, h: 1.2 }, { lato: 'f', x: 4.0, w: 1.1, y: .95, h: 1.2 }], legno: '#5f7a5a',
     gente: G => { const n = G.stato.memoria?.convivenza && casaMia(G) && G.stato.amica; return n ? [['s', (ASPETTO[n] || ['donna02'])[0], -2.35, -2.75, PI, n === 'Luca' ? 'fermo' : 'fermo_donna', 0, { nome: n }]] : []; }, /* chi vive con te sta in cucina */ punti: { banco: [-1.2, -2.7, PI], gioco: [-1.2, -2.85, PI, [-2.2, 1.7, -2.2], [-1.1, 1.0, -3.7], 46], letto: [2.75, .6, D], armadio: [3.0, 3.1, 0], cucina: [-1.2, -2.85, PI], camino: [-4.0, .2, -D], tv: [-4.75, 1.75, -D], computer: [4.3, 2.88, D], bagno: [4.7, -2.6, PI], lavabo: [2.6, -3.3, PI] },
     dormire: { x: 4.3, z: .75, r: -D },
