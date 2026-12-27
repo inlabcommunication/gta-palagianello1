@@ -71,6 +71,8 @@ export default {
   ],
   via: { alberi: [[[-239, -470], [-179, -470], [-179, -424], [-182, -378], [-240, -384]], [[-112, -566], [-126, -515], [-127, -470], [-138, -470], [-139, -500], [-136, -516], [-122, -568]]], oggetti: [[[-206, -454], [-180, -454], [-180, -430], [-198, -430]], [[-138, -566], [-110, -566], [-116, -500], [-138, -500]], [[-236.5, -428], [-181.5, -428], [-184.5, -380.5], [-237, -384.5]]] },
   // muretti bassi con gli aranci davanti alle due file, lampioni a due lanterne in mezzo
+  // i gradini larghi che dividono la piazza bassa da quella alta: a sinistra e a destra della chiesa, dalle aiuole al prato, e quello lungo davanti al sagrato (righe della foto 1, vista dall'alto)
+  scalinate: [{ p: [[-226.95, -419.0], [-217.48, -418.0], [-217.96, -413.84], [-227.45, -414.82]], n: 3 }, { p: [[-197.9, -414.08], [-187.75, -412.93], [-187.95, -410.14], [-198.22, -411.29]], n: 2 }, { p: [[-217.76, -413.77], [-198.22, -411.24], [-198.41, -409.61], [-218.52, -412.0]], n: 1 }],
   recinti: [...AIUOLE.map(p => ({ tipo: 'intonaco', h: .6, p: [...p, p[0]], tinta: '#c6b49c', cappello: 'pietra', tcappello: '#d9ccb6', sporco: .6 })), { tipo: 'intonaco', h: .55, p: [[-196, -385], [-201.6, -384]], tinta: '#c9bca6', cappello: 'pietra', tcappello: '#d9ccb6', sporco: .6 },
     // il muro lungo Via Cavalieri di Vittorio Veneto, sotto il castello (foto 15): tufo color terra, striscia di roccia al piede, sassi in cima
     { tipo: 'terroso', h: 2.85, p: MURO.slice(0, 4), tinta: '#d3bb98', sporco: .55 }, { tipo: 'intonaco', h: .5, p: MURO.slice(0, 4).map(([x, z]) => [x + .22, z + .06]), tinta: '#b7a088', sporco: .1, cappello: 'pietra', tcappello: '#a8917a' },
