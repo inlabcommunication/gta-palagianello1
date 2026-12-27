@@ -4,15 +4,17 @@ const BI = '#f3f1ec', ROS = '#a03a34', PI = '#edc3b5', PIE = '#ebe6dc';
 const pietra = (L, h = 3.2, tinta = PIE) => ({ tratti: [{ da: 0, a: L, y0: 0, y1: h, muro: 'conci', tinta }] }); // piano terra di pietra chiara
 const gar = (...x) => x.map(v => ['garage', v, 0, {}]), por = (x, tinta = '#7a4a30') => ['porta_pannelli', x, 0, { tinta }], fin = (...x) => ['finestra_tapparella', x, 0, {}];
 const rosso = { d: 1.15, ring: 'panciuta', tinta: ROS }, nero = { d: 1.2, ring: 'dritta', tinta: NERO };
+const BELVEDERE = [[-328.7, -60], [-329.6, -60.6, .3], [-331.4, -59, .35], [-333, -57.6, .95], [-334.6, -56.2, 1.3], [-336.2, -54.6, 1.25], [-337.4, -52.8, 1.65], [-338, -50.6, 1.75], [-338, -48.4, 1.15], [-337.9, -46.6, .7]]; // il ciglio dove la strada gira verso nord: x z e altezza del cordolo, cosi' la ringhiera resta in piano anche dove il terreno scende
 export default {
   recinti: [
     // la gravina: ringhiera gialla lungo il giardino, che diventa bianca dove la strada gira verso nord
-    { tipo: 'bianca', p: [[-328.6, -61], [-334.4, -56.4], [-336.7, -52], [-337.9, -46.6]] }, { tipo: 'gialla', p: [[-337.9, -46.6], [-338.9, -42.4], [-345.6, -35.2], [-353, -28.4], [-361.4, -22.2], [-364.4, -17.2]] },
+    // foto 17 e 18: cordolo di cemento con sopra la ringhiera bianca a due correnti, in curva sul ciglio
+    ...BELVEDERE.slice(1).flatMap(([x, z, h], i) => { const p = [BELVEDERE[i].slice(0, 2), [x, z]]; return [{ tipo: 'intonaco', h, p, tinta: '#cfc9be', sporco: .3, cappello: 'pietra', tcappello: '#cdc6b9' }, { tipo: 'bianca', sopra: h, p }]; }), { tipo: 'gialla', p: [[-337.9, -46.6], [-338.9, -42.4], [-345.6, -35.2], [-353, -28.4], [-359, -24.6]] }, { tipo: 'bianca', p: [[-359, -24.6], [-363.4, -23], [-368, -22.6]] },
     // il giardino: cordolo di pietra tutto intorno e una fioriera lunga
     { tipo: 'intonaco', h: .28, p: [[-362.6, -16.9], [-352, -19.2], [-341, -21.6], [-334.4, -23.6], [-333.2, -27], [-336.8, -42]], tinta: '#b3a893', cappello: 'pietra', sporco: .5 },
     ...[[[-351.4, -22.6], [-345, -24]], [[-345, -24], [-344.6, -22.6]], [[-344.6, -22.6], [-351, -21.2]], [[-351, -21.2], [-351.4, -22.6]]].map(p => ({ tipo: 'intonaco', h: .42, p, tinta: '#bdb3a0', cappello: 'pietra', sporco: .45 })),
   ],
-  oggetti: [['armadio_grigio', -362.4, -19.4, 170], ['lampione_alto', -346.4, -32.6, 130], ['panchina_pietra', -342, -30, 300], ['panchina_pietra', -350, -26.6, 330], ['cestino', -340.8, -32.4, 300]],
+  oggetti: [['armadio_grigio', -358.4, -20.8, 170], ['lampione_alto', -366, -21.4, 160], ['lampione_alto', -346.4, -32.6, 130], ['panchina_pietra', -342, -30, 300], ['panchina_pietra', -350, -26.6, 330], ['cestino', -340.8, -32.4, 300]],
   alberi: [['yucca', -349.8, -22.4, 1.15], ['yucca', -348, -22.9, 1.3], ['yucca', -346.2, -23.2, 1.1], ['yucca', -337.4, -30.4, 1.5], ['yucca', -336.4, -27.2, 1.2], ['yucca', -341.4, -36.4, 1.2], ['yucca', -357, -21, 1.1], ['oleandro_alto', -340.6, -27, .8], ['leccio', -344.6, -28.6, .7], ['leccio', -339.2, -34.6, .55], ['leccio', -352.6, -24.4, .5], ['cespuglio', -336, -24.6, 1.5], ['cespuglio', -347, -30, 1.2], ['cespuglio', -355.6, -23.4, 1.2], ['cespuglio', -338.4, -39, 1.2], ['oleandro', -336.2, -34.4, .9], ['oleandro', -359, -20.4, .8], ['fico_dindia', -347.6, -37, 1], ['fico_dindia', -357, -28.4, 1]],
   suoli: [{ base: 'prato', tipo: 'terra', tinta: '#e8ead9', p: [[-366, -15], [-352, -17.4], [-334, -20], [-328, -22], [-329, -27], [-335, -46], [-338, -47], [-340, -41], [-346, -34.4], [-353.6, -27.6], [-362, -21.4]] }],
   via: { oggetti: [[[-370, -24], [-340, -48], [-344, -52], [-374, -30]], [[-360, -30], [-342, -30], [-342, -40], [-360, -40]], [[-368, -16], [-332, -22], [-335, -47], [-340, -47], [-368, -22]]], alberi: [[[-367, -15.6], [-332, -22], [-335, -47], [-341, -47], [-368, -23]]], muri: [[[-368, -15], [-331, -21], [-326, -64], [-333, -64], [-343, -46], [-370, -20]]] },
