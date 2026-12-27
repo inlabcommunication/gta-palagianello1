@@ -106,6 +106,9 @@ export const terrazza = {
   ringhiera_grigia(f) { stecche(f, '#c9ccca', 1.25, 13, .06); return sca(1, .62, .05); },
   ringhiera_scura(f) { stecche(f, '#4a3530', 1.2, 14, .045); return sca(1, .6, .05); },
   ringhiera_azzurra(f) { stecche(f, '#4b8fd0', 1.3, 13, .055); return sca(1, .65, .05); },
+  // il cancelletto di Via Roma 35: quadretti grigio azzurri sfalsati fra due correnti (foto 71); la ringhierina a tondini blu scuro del Papaya (foto 104)
+  ringhiera_quadretti(f) { const c = '#8ea3b4'; for (const x of [-.985, 0]) f.scatola(.03, .85, .03, 'liscio', { at: [x, .425, 0], c, r: 0 }); for (const y of [.03, .84]) f.scatola(2, .024, .024, 'liscio', { at: [0, y, 0], c, r: 0 }); for (let i = 0; i < 12; i++) for (let j = 0; j < 5; j++) { if ((i + j) % 2) continue; const X = -.915 + i * .1665, Y = .115 + j * .16, q = .083; for (const s of [-1, 1]) { f.scatola(.166, .013, .012, 'liscio', { at: [X, Y + s * q, 0], c, r: 0 }); f.scatola(.013, .166, .012, 'liscio', { at: [X + s * q, Y, 0], c, r: 0 }); } } return sca(1, .43, .05); },
+  ringhiera_navy(f) { const c = '#2d3f66'; for (const y of [.12, .93]) f.scatola(1, .03, .03, 'liscio', { at: [0, y, 0], c, r: 0 }); f.scatola(.035, .95, .035, 'liscio', { at: [-.48, .475, 0], c, r: 0 }); for (let i = 0; i < 8; i++) f.scatola(.014, .82, .014, 'liscio', { at: [-.37 + i * .121, .525, 0], c, r: 0 }); return sca(.5, .48, .05); },
   ringhiera_fumo(f) { stecche(f, '#83878c', 1.2, 13, .06); return sca(1, .6, .05); },
   // cancello scorrevole a doghe grigie
   doghe_grigie(f) { const c = '#747c80'; for (const x of [-.97, .97]) f.scatola(.06, 1.85, .06, 'liscio', { at: [x, .95, 0], c, r: 0 }); for (let i = 0; i < 6; i++) f.scatola(1.96, .25, .03, 'liscio', { at: [0, .24 + i * .3, 0], c, r: 0 }); return sca(1, .95, .06); },

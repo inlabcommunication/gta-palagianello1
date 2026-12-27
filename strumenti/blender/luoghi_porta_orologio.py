@@ -3,7 +3,7 @@
 import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from luoghi_base import *
 ORI=(-210.3,-378.78); ROT=-.083; LO,MO=telaio(ORI,ROT); TV=terreno_vero(); Y0=TV(*ORI); qt=lambda x,z:TV(*MO(x,z))-Y0
-C='concio'; ZS=7.3
+C='concio'; ZS=7.3; MAT['opalino']=(None,1,(.40,.54,.49),.35,0)
 LN,LS=(0,1.52,2.3),(.33,1.75,1.75)     # fornice: centro x, raggio, quota d'imposta (lato piazza, lato corso)
 CO=[(0,0),(.05,.02),(.08,.08),(.18,.14),(.18,.22),(0,.24)]
 def arco(cx,r,y,n,w=0): return [(cx-(r+w)*math.cos(pi*i/n),y+(r+w)*math.sin(pi*i/n)) for i in range(n+1)]
@@ -93,13 +93,29 @@ def costruisci(B):
             if fori.get(i)==0: continue
             W=Parete(B,a,b); W.muro([(0,G),(W.L,G),(W.L,h+par),(0,h+par)],m,fori.get(i) or [])
             if W.L>3: W.fascia(0,W.L,h+par-.22,[(0,0),(.05,.0),(.08,.07),(.17,.13),(.17,.2),(0,.22)],m,.95)
+            if h==6.05 and W.n.z>.7 and not B.lod: # foto 5: a sinistra il muro grigiastro col condizionatore, a destra la porta coi vetri opachi
+                for q in ((0,1.0,G,3.0),(2.0,3.7,G,3.0),(1.0,2.0,1.22,3.0)): W.box(*q,0,.012,'calce',0,.74)
+                # BARBERUDE, il barbiere: portoncino coi riquadri e l'arco in rilievo, nome sul vetro in alto, striscia di vetro colorato a sinistra
+                z=-.13; u0,u1,v0,v1=1.0,2.0,-1.38,1.22; W.B.quad(W.p(u0,v0,z),W.p(u1,v0,z),W.p(u1,v1,z),W.p(u0,v1,z),'legno',W.n,.8)
+                for q in ((u0,u0+.06,v0,v1),(u1-.06,u1,v0,v1),(u0+.06,u1-.06,v1-.05,v1),(u0+.06,u1-.06,v1-.36,v1-.30),(1.17,1.21,v0,v1-.36),(1.06,1.17,-.30,-.18),(1.06,1.17,v0,-1.2)): W.box(*q,z,z+.05,'legno',.006)
+                for q in ((1.30,1.53,-1.10,-.80),(1.63,1.86,-1.10,-.80),(1.30,1.53,-.70,-.36),(1.63,1.86,-.70,-.36)): W.box(*q,z,z+.03,'legno',.03,1.12)
+                W.box(1.30,1.86,-.05,.50,z,z+.03,'legno',.03,1.12); W.curva([(1.58+.28*math.cos(pi-pi*i/14),.48+.26*math.sin(pi-pi*i/14)) for i in range(15)],.03,z,z+.035,'legno')
+                f_=lambda a,b,c,e,U:W.B.f([W.p(a,c,z+.02),W.p(b,c,z+.02),W.p(b,e,z+.02),W.p(a,e,z+.02)],'scritta',W.n,[(U[0],U[2]),(U[1],U[2]),(U[1],U[3]),(U[0],U[3])])
+                f_(u0+.06,u1-.06,v1-.30,v1-.05,(.502,.998,.377,.498)); f_(1.065,1.165,-.18,v1-.36,(.505,.557,.18,.353)); f_(1.065,1.165,-1.2,-.30,(.505,.557,.004,.17))
+                W.box(1.40,1.74,-.22,-.18,z+.05,z+.10,'ferro'); W.box(1.27,1.30,-.24,-.16,z,z+.04,'ferro')
+                # pietre lasciate a vista intorno alla porta, finestrella col bordo di pietra
+                for a,b,c,e in ((2.04,2.30,1.02,1.18),(2.04,2.38,.84,1.0),(2.2,2.42,-1.0,-.76),(2.42,2.66,-1.16,-.96),(2.66,2.9,-1.08,-.84),(2.24,2.40,-1.18,-1.02),(.70,.94,-.86,-.66),(.46,.80,-1.06,-.88),(.60,.95,-1.26,-1.08),(.18,.36,.32,.80),(.62,.80,.32,.80),(.36,.62,.66,.82),(.36,.62,.30,.42)): W.box(a,b,c,e,0,.022,'tufo',.008,W.B.rnd.uniform(.9,1.1))
+                W.box(.36,.62,.42,.66,0,.016,'buio')
+                for v0,v1 in ((-1.22,-.26),(-.10,.86)):
+                    for u0 in (4.56,5.04): W.box(u0,u0+.40,v0,v1,-.19,-.075,'opalino')
+                W.box(4.6,5.4,-.21,-.15,-.17,-.05,'ferro'); condizionatore(W,2.75,1.35,.035); W.box(3.2,3.46,-.15,.27,.035,.13,'verdecanc'); W.box(5.72,5.86,-.05,.2,0,.04,'bianco'); W.box(5.0,5.45,1.02,1.18,0,.02,'bianco')
             if fori.get(i) and not B.lod:
                 for q in fori[i]:
-                    if q.get('stile')!='porta': W.mostra(q,.12,.04,m)
-                if any(q.get('stile')=='porta' for q in fori[i]):
-                    d=0; X=sorted((q['u']-q['w']/2-.02,q['u']+q['w']/2+.02) for q in fori[i] if q.get('stile')=='porta'); X=[(-1,0)]+X+[(W.L,W.L+1)]
+                    if q.get('stile') not in('porta','niente'): W.mostra(q,.12,.04,m)
+                if any(q.get('stile') in('porta','niente') for q in fori[i]):
+                    d=0; X=sorted((q['u']-q['w']/2-.02,q['u']+q['w']/2+.02) for q in fori[i] if q.get('stile') in('porta','niente')); X=[(-1,0)]+X+[(W.L,W.L+1)]
                     for (_,a_),(b_,_) in zip(X,X[1:]):
-                        if b_-a_>.1: W.box(a_,b_,G,-.55,0,.03,'profilo')
+                        if b_-a_>.1 and not(h==6.05 and W.n.z>.7): W.box(a_,b_,G,-.55,0,.03,'profilo')
         B.piano(pol,h,'lastre',passo=9)
         for i in range(len(pol)):
             a,b=pol[i],pol[(i+1)%len(pol)]; d=V((b[0]-a[0],0,b[1]-a[1])); n_=d.cross(SU)
@@ -108,7 +124,7 @@ def costruisci(B):
     D=lambda u,w=.95,h=2.3,v=-1.38,m1='mattone':dict(u=u,v=v,w=w,h=h,prof=.18,stile='porta',m1=m1); Fi=lambda u,v=3.4,p=1,w=.95,h=1.45:dict(u=u,v=v,w=w,h=h,prof=.2,pers=p,nu=2)
     ov=[(-2.18,ZS),(-2.73,13.96),(-8.77,14.04),(-8.85,7.44)]; es=[(2.92,13.4),(2.89,ZS),(10.78,6.8),(10.82,13.31)]
     giro=lambda p:p if sum(p[i][0]*p[(i+1)%len(p)][1]-p[(i+1)%len(p)][0]*p[i][1] for i in range(len(p)))<0 else p[::-1]
-    casa(giro([(-2.73,13.96),(-2.18,ZS),(-8.85,7.44),(-8.77,14.04)]),6.05,'calce',LATO(giro([(-2.73,13.96),(-2.18,ZS),(-8.85,7.44),(-8.77,14.04)]),{'s':[D(1.5),D(5.0,1.05,2.35),Fi(1.6),Fi(4.6)],'e':[Fi(3.4,3.5,0,.7,1.0),D(4.9,.9,2.2,-1.36)],'n':[]}))
+    casa(giro([(-2.73,13.96),(-2.18,ZS),(-8.85,7.44),(-8.77,14.04)]),6.05,'calce',LATO(giro([(-2.73,13.96),(-2.18,ZS),(-8.85,7.44),(-8.77,14.04)]),{'s':[{**D(1.5,1.0,2.6),'stile':'niente','m1':'legno'},D(5.0,1.05,2.35),Fi(1.6),Fi(4.6)],'e':[Fi(3.4,3.5,0,.7,1.0),D(4.9,.9,2.2,-1.36)],'n':[]}))
     casa(giro([(2.92,13.4),(2.89,ZS),(10.78,6.8),(10.82,13.31)]),5.85,'intonaco',LATO(giro([(2.92,13.4),(2.89,ZS),(10.78,6.8),(10.82,13.31)]),{'s':[D(2.0),D(6.0,1.1,2.4),Fi(2.0),Fi(5.9)],'o':[D(3.3,1.0,2.3,-1.05),Fi(1.9,.25,0,.35,.5),Fi(2.3,3.3,0,.8,1.1)],'n':[]}))
     for k,i in prima.items():      # infissi e persiane di queste case: rosso mattone, come nelle foto
         if k in B.F: B.F.setdefault('mattone',[]).extend(B.F[k][i:]); B.F[k]=B.F[k][:i]

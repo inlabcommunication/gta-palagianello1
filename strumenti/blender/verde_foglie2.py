@@ -29,14 +29,14 @@ def ramo_conifera(W, H, seme, tinte, passo, ang, ago, spesso, arcua, fitto=1.0):
 
 def aghi_aleppo(S, seme):
     """nuvoletta di ciuffi di aghi sottili: fitta nel mezzo, rada e sfrangiata sull'orlo, mai foglie larghe"""
-    r = random.Random(seme); T = Image.new('RGBA', (S, S)); d = ImageDraw.Draw(T); c = S / 2; base = (c, S * .62); N = 300; punte = []
+    r = random.Random(seme); T = Image.new('RGBA', (S, S)); d = ImageDraw.Draw(T); c = S / 2; base = (c, S * .62); N = 210; punte = []
     for i in range(N): # nel mezzo fitti, sull'orlo pochi e staccati
-        orlo = i % 5 == 0; a = (i * 2.39996) % (2 * math.pi) - math.pi; q = (r.uniform(.29, .43) if orlo else r.random() ** .5 * .27) * S; punte.append((c + math.sin(a) * q, S * .5 - math.cos(a) * q * .95, orlo))
+        orlo = i % 5 == 0; a = (i * 2.39996) % (2 * math.pi) - math.pi; q = (r.uniform(.29, .43) if orlo else r.random() ** .5 * .33) * S; punte.append((c + math.sin(a) * q, S * .5 - math.cos(a) * q * .95, orlo))
     r.shuffle(punte)
     for i, (x, y, orlo) in enumerate(punte):
         k = i / (N - 1); a = math.atan2(x - base[0], base[1] - y); kk = .72 + .28 * k
         if orlo or i % 22 == 0: d.line([base, ((x + base[0]) / 2 + r.uniform(-.03, .03) * S, (y + base[1]) / 2 + .02 * S), (x, y)], fill=sc((98, 84, 58), .6 + .4 * k) + (255,), width=5)
-        col = var(r.choice([(112, 134, 56), (126, 146, 62), (142, 158, 74), (100, 124, 50)]), r, .09); R = S * (r.uniform(.055, .078) if orlo else r.uniform(.04, .06))
+        col = var(r.choice([(98, 114, 66), (110, 126, 74), (124, 138, 86), (88, 104, 60)]), r, .09); R = S * (r.uniform(.055, .078) if orlo else r.uniform(.04, .06))
         for n in range(15 if orlo else 20):
             b = a + r.gauss(0, .8); l = R * r.uniform(.65, 1.15); h = math.cos(b - a) * .5 + .5
             d.line([(x, y), (x + math.sin(b) * l, y - math.cos(b) * l)], fill=sc(col, kk * (.8 + .32 * h) * r.uniform(.86, 1.14)) + (255,), width=5 if orlo else 4)

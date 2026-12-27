@@ -76,7 +76,7 @@ vec3 piega(vec3 N,vec3 p,vec2 uv,vec3 m){ vec3 q0=dFdx(p),q1=dFdy(p); vec2 a=dFd
    else if((vStr<${S.basole + .5}&&vStr>${S.basole - .5})||(vStr<${(S.lastre ?? S.basole) + .5}&&vStr>${(S.lastre ?? S.basole) - .5})){ // lastricato: ogni lastra ha il suo grigio, qualcuna rosata o scura, con tratti piu' consumati (foto 1, 3, 8)
     vec3 l1=texture(tP,vMondo.xz*.137).rgb,l2=texture(tP,vMondo.zx*.047+.4).rgb; int il=int(vStr+.5); vec2 ql=vM/uLato[il]; float li=log2(float(textureSize(tC,0).x)); vec3 me=vec3(.3,.55,.15); float am=dot(textureLod(tC,vec3(ql,vStr),li-4.).rgb,me)/max(dot(textureLod(tC,vec3(ql,vStr),li).rgb,me),.02);
     c=mix(c,vec3(dot(c,me))*vec3(1.03,1.,.95),.4); c*=pow(clamp(am,.5,1.4),il==${S.basole}?.2:.75)*(.86+.20*l1.r)*(.91+.18*l2.r); c*=mix(vec3(1.),vec3(1.05,.96,.92),smoothstep(.48,.6,l2.g)); c*=.84; }
-   c*=vTin.rgb*1.275*(.62+.42*a+.34*b); if(vStr<${S.asfalto_rattoppato + .5}) c*=1.16; }
+   c*=vTin.rgb*1.275*(1.+vTin.a) /* pavimenti piu' chiari della loro foto */ *(.62+.42*a+.34*b); if(vStr<${S.asfalto_rattoppato + .5}) c*=1.16; }
   gN=n;
  }
  if(uBagnato>.01){ float su=smoothstep(.5,.85,dot(normalize(vNormal),(viewMatrix*vec4(0.,1.,0.,0.)).xyz)); float nn=texture(tP,vMondo.xz*.043).r*.6+nuvola(vMondo.zx*.017)*.5; gW=uBagnato*(vStr<-.5?su*.45:${eTerra('vStr')}?su:su*.6); gPz=${eTerra('vStr')}?gW*smoothstep(.46,.53,nn):0.; c*=1.-gW*.4-gPz*.2; }

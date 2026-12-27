@@ -1,7 +1,7 @@
 // Zona MT, Via Giacomo Matteotti da Corso Gramsci alla scuola D'Annunzio, col fondo di Via Manzoni: undici foto a piedi piu' le 100, 101 e 105. Vedi indice.js e PROGETTO.md
 // x si legge da sinistra guardando la casa dalla strada: a nord (sinistra andando a est) parte da ovest, a sud parte da est.
 import { palazzo, pf, bal, pieno, fascia, T } from './mani.js';
-const BRUNO = '#7a4a34', ROSA = '#f2b3a3', ROSAC = '#f4cbbb', CORALLO = '#dd7468', SOL = '#e79a8b', PIANI = [1, 2, 3, 4], CENERE = '#b7a9ac';
+const BRUNO = '#7a4a34', ROSA = '#eeb9ab', ROSAC = '#f1cfc2', CORALLO = '#d27f73', SOL = '#edc0b3', PIANI = [1, 2, 3, 4], CENERE = '#b7a9ac';
 const GRANITO = { muro: 'piastre', tinta: '#8b8e97', sporco: .1 }, CEM = '#dedcd8', FASCIA = '#f4f2ee', SUP = (x, y) => ['insegna_piatta', x, y, { l: 3.1, h: .5, testo: 'SUPERMERCATI', f: FASCIA, k: '#3b3a3c', c: 'dritto', z: .08 }];
 const rosa = { piani: 5, tinta: ROSAC, sporco: .18, cornicione: [1, SOL], soletta: SOL, ringhiera: '#54504f', tapp: '#efe6dc', torrino: false }, dok = { piani: 3, pi: 3.1, tinta: CEM, sporco: .3, zoccolo: 0, cornicione: .35, soletta: '#d3d1cd', tapp: '#e9e8e4', persiana: '#8a5a48', auto: false, torrino: false };
 const fila = { piani: 3, pi: 3.05, tinta: '#efe0d8', sporco: .2, soletta: '#d8c5c0', persiana: '#efe9dc', tapp: '#efe9dc', torrino: false }, conci = (l, h = 3.3) => ({ da: 0, a: l, y0: 0, y1: h, tinta: '#eee3d2' }), pietra = T(1.05, '#d9ccb6', { mat: 'conci', sp: .05 });
@@ -59,7 +59,7 @@ export default {
   nuove: { 9950: { p: [[-135.44, -155.6], [-137.13, -162.35], [-129.4, -164.3], [-127.7, -157.5]], k: [3, 2, 0, 1], pt: 3.6, pi: 3.4, piani: 2 } }, // il pezzo alto della casa bianca su Via Manzoni
   recinti: [
     // l'orto: intonaco vecchio e manifesti su Via Matteotti, tufo nudo su Via Manzoni
-    { tipo: 'intonaco', h: 3.1, p: [[-163.6, -138.2], [-143.1, -142.7]], tinta: '#efdfbe', sporco: .95 }, { tipo: 'affissioni', p: [[-156.2, -139.6], [-152.3, -140.45]] }, { tipo: 'tufo', h: 3.1, p: [[-143.1, -142.7], [-148.2, -166.6]], tinta: '#b2b2be', sporco: .9 }, { tipo: 'tufo', h: 2.6, p: [[-148.2, -166.6], [-155, -164.3]], tinta: '#e6e0d4', sporco: .8 },
+    { tipo: 'intonaco', h: 3.1, p: [[-163.6, -138.2], [-143.1, -142.7]], tinta: '#efdfbe', sporco: .95 }, { tipo: 'affissioni', p: [[-156.2, -139.6], [-152.3, -140.45]] }, { tipo: 'tufo', h: 3.1, p: [[-143.1, -142.7], [-148.2, -166.6]], tinta: '#b9c4d6', sporco: .5 }, { tipo: 'tufo', h: 2.6, p: [[-148.2, -166.6], [-155, -164.3]], tinta: '#e6e0d4', sporco: .8 },
     // in fondo a Via Manzoni il muro di pietra chiara della vecchia ferrovia, con la ringhiera sopra
     { tipo: 'secco', h: 3.3, p: [[-178, -174.2], [-164, -176.3], [-150, -177.7], [-133.2, -178.6]], tinta: '#fff2d6', cappello: 'pietra' }, { tipo: 'griglia', sopra: 3.2, p: [[-178, -174.2], [-164, -176.3], [-150, -177.7], [-133.2, -178.6]] },
     // la scuola: muretto di pietra e inferriata arrugginita lungo tutta la strada

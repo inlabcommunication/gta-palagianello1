@@ -423,7 +423,7 @@ const NUOVE = {
   arancio: [(M, l) => arancio(M, l, 71, { tronco: 1.2, piega: .12, N: 150, ciuffi: [[-.62, 1.86, .1, .4], [-.12, 2.2, -.3, .44], [.42, 2.12, .22, .46], [.86, 1.86, -.12, .36], [.1, 1.72, .62, .36], [.2, 1.8, -.72, .36], [-.42, 1.62, -.46, .3]] }),
     (M, l) => arancio(M, l, 72, { tronco: .98, piega: -.14, N: 145, ciuffi: [[-.52, 1.92, .2, .42], [.02, 2.42, .02, .36], [.42, 1.86, -.2, .42], [.68, 1.44, .22, .32], [-.1, 1.62, -.56, .36], [.02, 1.66, .6, .36], [-.7, 1.46, -.18, .28]] })],
   palla: [(M, l) => palla(M, l, 73, { tronco: 1.75, centro: 2.95, r: [1.45, 1.2, 1.45], gobbe: 19, N: 235 }), (M, l) => palla(M, l, 74, { tronco: 1.6, centro: 2.7, r: [1.32, 1.12, 1.36], gobbe: 17, N: 235 })],
-  pino_aleppo: [(M, l) => aleppo(M, l, 75, { alto: 7.6, r: .23, piega: 1.1, n: 58, carta: .92, nuvole: NUVOLE_A }), (M, l) => aleppo(M, l, 76, { alto: 9.4, r: .25, piega: -.5, n: 46, carta: 1.02, nuvole: NUVOLE_B })],
+  pino_aleppo: [(M, l) => aleppo(M, l, 75, { alto: 9.0, r: .185, piega: 1.1, n: 58, carta: .92, nuvole: NUVOLE_A }), (M, l) => aleppo(M, l, 76, { alto: 10.8, r: .205, piega: -.5, n: 46, carta: 1.02, nuvole: NUVOLE_B })],
   conifera: [(M, l) => abete(M, l, 77), (M, l) => araucaria(M, l, 78)], palma_bassa: [(M, l) => palmaBassa(M, l, 79)], banano: [(M, l) => banano(M, l, 80)], salice: [(M, l) => salice(M, l, 83)], ulivo_antico: [(M, l) => ulivoAntico(M, l, 84)],
   rampicante: [(M, l) => rampicante(M, l, 81)], siepe_fiorita: [(M, l) => siepeFiorita(M, l, 82)], yucca: [(M, l) => yucca(M, l, 85)], oleandro_alto: [(M, l) => oleandroAlto(M, l, 86)],
 };
