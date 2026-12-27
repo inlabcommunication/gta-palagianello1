@@ -18,7 +18,7 @@ export default {
   },
   posti: [[-30, 34.6, 165], [-27.2, 35.2, 165], [-24.4, 35.8, 165], [1.5, 38.6, 165], [4.3, 38, 165]],
   recinti: [
-    ...[[[-34.2, 45.4], [-32.45, 54.5]], [[-32.1, 56.1], [-29.7, 67.2]]].map(p => ({ tipo: 'intonaco', h: 2.45, p, tinta: '#fbf9f5', cappello: 'coppi' })), ...[0, 1].map(sopra => ({ tipo: 'scura', sopra, p: [[-32.45, 54.5], [-32.1, 56.1]] })), // il muretto bianco coi coppi delle villette (foto 102)
+    ...[[[-34.2, 45.4], [-32.45, 54.5]], [[-32.1, 56.1], [-29.7, 67.2]]].map(p => ({ tipo: 'intonaco', h: 2.45, p, tinta: '#fbf9f5', cappello: 'coppi' })), // il muretto bianco coi coppi delle villette (foto 102)
     // davanti alle villette: muretto bianco e ringhiera, cancello scuro; accanto al palazzo salmone il muro traforato e la pensilina rossa (foto 24, 25)
     ...[[[-19.4, 40.1], [-26.4, 39.9]], [[-28.8, 39.8], [-34.6, 40], [-34.2, 45.4]]].flatMap(p => [{ tipo: 'intonaco', h: .8, p, tinta: '#f6f4ef', cappello: 'pietra' }, { tipo: 'scura', p, sopra: .75 }]),
     ...[0, .9].map(sopra => ({ tipo: 'scura', sopra, p: [[-26.4, 39.9], [-28.8, 39.8]] })), { tipo: 'traforata', h: 2, p: [[-11.4, 41.3], [-14.2, 41.6]], tinta: '#f6f4ef' }, ...[0, .9].map(sopra => ({ tipo: 'grigia', sopra, p: [[-14.6, 41.6], [-18.6, 41]] })),
@@ -29,7 +29,7 @@ export default {
     ['palma', 15, 40, 1.6], ['pino_aleppo', 12.8, 42.4, .95], ['oleandro_alto', 11, 41, 1.35], ['ulivo', 18.6, 40, 1.35], ['oleandro', 17, 38.8, 1.2], ['palma', 25.6, 42, 1], ['oleandro_alto', 24, 40.4, 1.2], ['oleandro_alto', 42.4, 14.4, 1.3], ['oleandro', 28.4, 22.6, .8], ['oleandro', 21.4, 22.2, .5],
     ['conifera', -24.7, 41.9, 1.05], ['conifera', -28.4, 41.9, 1.05], ['conifera2', -32.4, 42.2, 1.75], ['leccio', -31.35, 52.4, .85], ['ulivo', -30.6, 57.6, 1.1],
   ],
-  oggetti: [
+  oggetti: [['cancelletto_volute', -32.28, 55.3, 281], ['rombo_mattoni', -32.9, 53, 281], 
     ['lampione_alto', -13, 39.4, 0], ['lampione_alto', 12.8, 36.9, 0], ['lampione_alto', 10.4, 47, 270], ['lampione_alto', 17.9, 9.2, 180], ['lampione_alto', -42.9, 48.4, 90], ['lampione_alto', -42.1, 16.9, 270], ['lampione_alto', 28.6, 40.7, 40], ['lampione_alto', 3, 70, 180],
     ['segnale_divieto_accesso', -16, 16.3, 150], ['segnale_divieto_accesso', -7.6, 13.6, 200], ['segnale_divieto_accesso', 9, 37, 0], ['segnale_divieto_accesso', 1.2, 39.6, 0],
   ],

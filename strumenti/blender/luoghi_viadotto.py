@@ -9,7 +9,7 @@ def asse(x):
         if a[0]<=x<=b[0]: t=(x-a[0])/(b[0]-a[0]); return a[1]+(b[1]-a[1])*t
     return ASSE[-1][1]
 PILE=[-420.5,-403,-385.5,-368,-350.5,-333,-315.5,-298]
-MAT.update({'viad':('viadoro',3,(1,1,1),.94,0),'mattoni':('mattoni',1.2,(1,1,1),.95,0),'legnogrigio':(None,1,(.115,.085,.06),.9,0),'ferrozinco':(None,1,(.25,.26,.26),.5,.5)})
+MAT.update({'viad':('viadoro',3,(1,1,1),.94,0),'mattoni':('mattoni',1.2,(1,1,1),.95,0),'legnogrigio':(None,1,(.215,.195,.17),.9,0),'ferrozinco':(None,1,(.25,.26,.26),.5,.5)})
 def costruisci(B):
     B.passo=3.4; m='viad'; SP=3.4; FO=-45; imp=-12.2  # imposta degli archi
     X0,X1=ASSE[0][0],ASSE[-1][0]

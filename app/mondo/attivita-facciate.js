@@ -5,6 +5,7 @@ import { ATTIVITA } from './attivita-dati.js';
 const VS = ['porta_vetri', .95, 0, '#2b2d30'], VP = ['porta_vetri', 1, 0, '#2b2d30']; // vetri della Strega
 export const FACCIATE = {
   'RED BARBER': { f: '#22403a', k: '#f2f4f1', c: 'dritto', entrata: [['porta_vetri', .95, 2.3, '#9aa09b'], ['porta_vetri', .8, 2.3, '#9aa09b']], vicini: .08, targa: { x: -.48, y: 1.5, l: .62, h: .4 }, tenda: 0, luci: 0 }, // vetrata verde acqua sullo spigolo (foto 6727)
+  'SPEED BIKE': { f: '#f4ecdd', k: '#a62c3c', c: 'dritto', entrata: [['porta_vetri', 1.05, 2.45, '#e9e7e0']], targa: { x: -.1, y: 2.95, l: 1.9, h: .62 }, grate: 1, tenda: 0, luci: 0 }, // porta con la grata bianca e scritta rossa sul muro (foto 6)
   'CENTRO SCOMMESSE': { f: '#a3a6aa', k: '#2a2b2e', c: 'corsivo', entrata: [['porta_pannelli', 1.72, 2.3, '#e9eaf0'], ['porta_vetri', 1, 2.3, '#c9ccce']], targa: { x: 0, y: 3.22, l: 2.9, h: .58 }, vicini: .05, tenda: 0, luci: 0 }, // Corso Gramsci, all'angolo prima della macelleria (foto 57), senza marca,
   'IL COCCHIERE': { f: '#17181b', k: '#d5d8da', entrata: [], resta: 1, muta: 1, tenda: 0, luci: 0 }, // B&B all'angolo di Via Forno: la porta sta nella carta della casa (zona-xn.js), la targa nera in cocchiere.js
   'INVICTUS': { f: '#17181a', k: '#2fb3dc', entrata: [['porta_vetri', 1.2, 0, '#17181a'], ['porta_vetri', 1.2, 0, '#17181a'], ['porta_vetri', 1.2, 0, '#17181a']], vicini: .06, tenda: 0 },

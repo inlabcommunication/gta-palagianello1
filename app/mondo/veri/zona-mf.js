@@ -103,9 +103,9 @@ export default {
     2586: palazzo({ 4: asilo([2.6, 6.8], { fasce: [fascia(0, 9.4, 3.9, 4.5, '#c97b48', .5)] }), 3: asilo([3, 7], { tinta: '#ead9bd' }), 1: asilo([3, 7.6], { tinta: '#ead9bd' }), 0: asilo([4]), 5: asilo([3]), 12: asilo([3.2]), 14: asilo([1.7]), 16: asilo([2.6]), 17: asilo([3.2]) }, SCUOLA), 2585: palazzo({ 0: asilo([3.4]), 2: asilo([2.8]), 3: asilo([2.8, 7.6]), 4: asilo([3.2]), 7: asilo([3.6]) }, SCUOLA),
   },
   recinti: [
-    { tipo: 'intonaco', h: 1.55, p: [[223.4, 189.6], [249.6, 187.6]], tinta: '#fbfaf6', cappello: 'pietra', tcappello: '#cf8f7c' }, // il muro bianco della villa dietro la pineta (foto 110)
+    { tipo: 'intonaco', h: 2.05, onde: [2.9, .62], p: [[223.4, 189.6], [249.6, 187.6]], tinta: '#fbfaf6', cappello: 'pietra', tcappello: '#cf8f7c' }, // il muro bianco della villa dietro la pineta (foto 110)
     { tipo: 'siepe', h: 1.5, p: [[11.6, 9.2], [14.2, 8.75]] }, { tipo: 'intonaco', h: .7, p: [[11.5, 9.6], [14.3, 9.05]], tinta: '#ecdfca', cappello: 'pietra' }, { tipo: 'ruggine', h: 1.7, p: [[14.5, 8.95], [16.5, 8.55]] }, { tipo: 'ruggine', h: 1.7, p: [[18, 8.2], [17.6, 6.8]] }, { tipo: 'intonaco', h: 2.1, p: [[18.1, 8.25], [19.1, 8]], tinta: '#e0a688', cappello: 'coppi' }, // il cortile del palazzo del DIRAM: siepe, cancello marrone con un'anta aperta (dal cortile si deve poter uscire) e la tettoia coi coppi
-    { tipo: 'siepe', h: 2.2, p: [[-6.6, 12.1], [-3.4, 11.3]] }, { tipo: 'intonaco', h: .6, p: [[-7.4, 11.7], [-7, 12.6], [-3.4, 11.7]], tinta: '#ecdfca', cappello: 'pietra' }, { tipo: 'siepe', h: 2.2, p: [[4, 10.7], [8.4, 9.55]] }, { tipo: 'intonaco', h: .6, p: [[3.9, 11.15], [8.5, 9.95]], tinta: '#ecdfca', cappello: 'pietra' }, // le siepi della casa bianca, col passaggio aperto davanti al DIRAM
+    { tipo: 'siepe', h: 2.45, p: [[-6.6, 13.4], [4.1, 10.72]] }, { tipo: 'intonaco', h: .6, p: [[-7.6, 11.9], [-7.2, 14.35], [4.4, 11.5]], tinta: '#ecdfca', cappello: 'pietra' }, { tipo: 'intonaco', h: .6, p: [[5.9, 11.1], [9, 10.3]], tinta: '#ecdfca', cappello: 'pietra' }, // la siepe lunga della casa bianca sul muretto, con l'ingresso a destra (foto 23, 26, 41)
     ...[0, .5].map(sopra => ({ tipo: 'fumo', sopra, p: [[344, -284], [352.6, -284.4], [354.4, -288]] })), { tipo: 'rete_arancio', p: [[356.4, -290.4], [366.6, -289]] },
     // davanti alla scuola arancione: muretto grigio basso con la rete (foto 109); aperto a ovest e verso la palazzina
     ...[[[240.4, -50.4], [252, -49.2], [262, -48]], [[215.6, -53], [229, -51.4]]].flatMap(p => [{ tipo: 'intonaco', h: .8, p, tinta: '#b9b4aa', sporco: .8 }, { tipo: 'filo', p, sopra: .75 }]), { tipo: 'intonaco', h: .8, p: [[265.4, -47.6], [265.6, -51], [273.5, -49.6]], tinta: '#b9b4aa', sporco: .8 }, // il cancello della casa crema e la rete arancio del cantiere in Via Don Sturzo (foto 80)
@@ -120,6 +120,7 @@ export default {
     { tipo: 'gialla', h: 1.2, p: [[240, -50.6], [236.6, -50.7]] }, { tipo: 'blu', h: 1.2, p: [[236.4, -50.7], [233, -50.8]] }, { tipo: 'gialla', h: 1.2, p: [[232.8, -50.8], [229.4, -50.9]] },
   ],
   suoli: [
+    { base: 'marciapiede', su: ['asfalto', 'natura', 'cordolo'], p: [[-8.2, 12.5], [-7.9, 15.7], [-6.9, 15.75], [6.5, 12.7], [10.8, 11.6], [10.8, 10.4], [4, 11.4], [-3, 12.6]] }, // il marciapiede davanti alla siepe, largo come nelle foto
     { tipo: 'terra', p: [[356, -36], [372, -32.6], [414, -22], [414, -16], [356, -21.4]] }, // sotto i pini dello stadio
     { base: 'prato', tipo: 'terra', p: [[252.6, 187.8], [259.6, 188], [258.4, 203.6], [255.6, 206], [238, 206.8], [238, 204.4], [252.4, 203.4], [255.6, 200]] },
     { base: 'marciapiede', tipo: 'masselli', tinta: '#e2dccf', p: [[652.6, 216.4], [655, 216], [657.4, 221.6], [662, 222.8], [692, 215.4], [692, 217.4], [662, 224.4], [656, 223]] }, // autobloccanti attorno all'aiuola della stazione (foto 111)

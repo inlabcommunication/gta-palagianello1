@@ -291,7 +291,7 @@ function arancio(M, lod, seme, o) {
   M.tubo(ramo([0, -.08, 0], cima, n, r, .075, 0), Array.from({ length: n + 1 }, (_, k) => .07 + .035 * Math.pow(1 - k / n, 3) + .022 * Math.pow(k / n, 4)), lod ? 5 : 8, 2, { costole: .16, giro: 1.2, seme, tile: .6, ao: [.6, .45] });
   const FR = []; C.forEach(([x, y, z, R], i) => { const c = [x, y, z], b = ramo(add(cima, [0, -.07, 0]), c, lod ? 2 : 5, r, .12, .16); M.tubo(b, assottiglia(lod ? 2 : 5, .046, .012), lod ? 3 : 5, 2, { vento: [0, .3], seme: seme + i, ao: [.42, .3], punta: false });
     const mucchi = [[c, [R, R * .82, R], Math.round(o.N * R)]]; /* un ciuffo piu' piccolo che scappa fuori: rompe il contorno */ const a = Math.atan2(z - cm[2], x - cm[0]) + tra(r, -.7, .7), e = add(c, [Math.cos(a) * R * .95, tra(r, -.35, .6) * R, Math.sin(a) * R * .95]); mucchi.push([e, [R * .5, R * .42, R * .5], Math.round(o.N * R * .3)]);
-    chioma(M, lod, r, mucchi, R2.arancio, .33, cm, y + R, { k1: 5, ingr: 1.9, verso: .25, ombra: .3, frangia: .22 }); if (i % 2 === 0) for (let k = 0; k < (lod ? 1 : 3); k++) { const d = nor([Math.cos(a + k), tra(r, -.8, .1), Math.sin(a + k)]); FR.push(add(c, mul(d, R * .92))); } });
+    chioma(M, lod, r, mucchi, R2.arancio, .33, cm, y + R, { k1: 5, ingr: 1.9, verso: .25, ombra: .3, frangia: .22 }); if (i % 3 === 0) for (let k = 0; k < (lod ? 1 : 2); k++) { const d = nor([Math.cos(a + k), tra(r, -.8, .1), Math.sin(a + k)]); FR.push(add(c, mul(d, R * .92))); } });
   for (const f of FR) M.pallina(f, lod ? .055 : .042, R2.arancia, .4, .9, 1, !lod);
 }
 /** albero tondo di piazza (foto 8, 63): una chioma sola ma a gobbe, con rametti che scappano e sotto si vedono i rami */
@@ -456,8 +456,8 @@ function pepe(M, lod, seme) {
 const NUOVE = {
   washingtonia: [(M, l) => washingtonia(M, l, 91)], cedro: [(M, l) => cedro(M, l, 92)], pioppo: [(M, l) => pioppo(M, l, 93)], falso_pepe: [(M, l) => pepe(M, l, 94)], // il pino basso e storto della stazione (foto 111)
   pino_storto: [(M, l) => aleppo(M, l, 95, { alto: 5.6, r: .23, piega: 2.6, n: 50, carta: .95, nuvole: NUVOLE_C })],
-  arancio: [(M, l) => arancio(M, l, 71, { tronco: 1.2, piega: .12, N: 150, ciuffi: [[-.62, 1.86, .1, .4], [-.12, 2.2, -.3, .44], [.42, 2.12, .22, .46], [.86, 1.86, -.12, .36], [.1, 1.72, .62, .36], [.2, 1.8, -.72, .36], [-.42, 1.62, -.46, .3]] }),
-    (M, l) => arancio(M, l, 72, { tronco: .98, piega: -.14, N: 145, ciuffi: [[-.52, 1.92, .2, .42], [.02, 2.42, .02, .36], [.42, 1.86, -.2, .42], [.68, 1.44, .22, .32], [-.1, 1.62, -.56, .36], [.02, 1.66, .6, .36], [-.7, 1.46, -.18, .28]] })],
+  arancio: [(M, l) => arancio(M, l, 71, { tronco: 1.2, piega: .12, N: 112, ciuffi: [[-.62, 1.86, .1, .4], [-.12, 2.2, -.3, .44], [.42, 2.12, .22, .46], [.86, 1.86, -.12, .36], [.1, 1.72, .62, .36], [.2, 1.8, -.72, .36], [-.42, 1.62, -.46, .3]] }),
+    (M, l) => arancio(M, l, 72, { tronco: .98, piega: -.14, N: 108, ciuffi: [[-.52, 1.92, .2, .42], [.02, 2.42, .02, .36], [.42, 1.86, -.2, .42], [.68, 1.44, .22, .32], [-.1, 1.62, -.56, .36], [.02, 1.66, .6, .36], [-.7, 1.46, -.18, .28]] })],
   palla: [(M, l) => palla(M, l, 73, { tronco: 1.75, centro: 2.95, r: [1.45, 1.2, 1.45], gobbe: 19, N: 235 }), (M, l) => palla(M, l, 74, { tronco: 1.6, centro: 2.7, r: [1.32, 1.12, 1.36], gobbe: 17, N: 235 })],
   pino_aleppo: [(M, l) => aleppo(M, l, 75, { alto: 9.0, r: .185, piega: 1.1, n: 58, carta: .92, nuvole: NUVOLE_A }), (M, l) => aleppo(M, l, 76, { alto: 10.8, r: .205, piega: -.5, n: 46, carta: 1.02, nuvole: NUVOLE_B })],
   conifera: [(M, l) => abete(M, l, 77), (M, l) => araucaria(M, l, 78)], palma_bassa: [(M, l) => palmaBassa(M, l, 79)], banano: [(M, l) => banano(M, l, 80)], salice: [(M, l) => salice(M, l, 83)], ulivo_antico: [(M, l) => ulivoAntico(M, l, 84)],

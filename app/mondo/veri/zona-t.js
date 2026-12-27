@@ -31,7 +31,7 @@ export default {
   // aranci e masselli davanti alla casa bianca di Via Roma 12
   suoli: [{ base: 'marciapiede', tipo: 'masselli', tinta: '#e6d9c4', p: [[-135.6, -243], [-124.9, -243.4], [-124.4, -238.7], [-135.4, -238.9]] }],
   // aiuole basse di cemento con gli aranci irregolari, uno alto e due piccoli piu' avanti (foto 64 e 65)
-  alberi: [['agrume', -129, -240.3, .82], ['agrume', -125.5, -240.2, .8], ['cespuglio2', -125.1, -239.9, .5], ['rampicante', -98.75, -263.9, 1.05], ['agrume', -115.6, -241.4, .72], ['agrume', -112, -241.2, .72]],
+  alberi: [['arancio', -129, -240.3, 1], ['arancio', -125.5, -240.2, .96], ['cespuglio2', -125.1, -239.9, .5], ['rampicante', -98.75, -263.9, 1.05], ['arancio', -115.6, -241.4, .9], ['arancio', -112, -241.2, .9]],
   recinti: [[-129, -240.3], [-125.5, -240.2]].flatMap(([x, z]) => [[[x - .75, z - .55], [x + .75, z - .55]], [[x - .75, z + .55], [x + .75, z + .55]], [[x - .75, z - .55], [x - .75, z + .55]], [[x + .75, z - .55], [x + .75, z + .55]]].map(p => ({ tipo: 'intonaco', h: .2, p, tinta: '#cfcac0' }))),
   via: { oggetti: [[[-100.5, -270], [-94.5, -270], [-94.5, -261], [-100.5, -261]], [[-86, -298], [-82.4, -298], [-82.4, -294], [-86, -294]], [[-121, -247], [-116.4, -247], [-116.4, -241.6], [-121, -241.6]]] },
   oggetti: [['lampione_tre_lanterne', -114.6, -241, 0], ['tombino', -123.5, -234.1, 0], ['tombino', -130.2, -239.8, 0], ['fioriera', -98.35, -263.7, 90], 

@@ -24,7 +24,7 @@ def conci(nome,file,base,var,giunto,bianchi):
             t=1+R.normal()*var; tt=np.array([1,1+R.normal()*.008,1+R.normal()*.025])*t; q=np.array([.90,.87,.80]) if R.random()<bianchi else np.array(base)
             ix=np.arange(a,b)%N; c[r*H:(r+1)*H,ix]=q*tt; u=np.minimum(np.arange(b-a),np.arange(b-a)[::-1]); v=np.minimum(np.arange(H),np.arange(H)[::-1]); h[r*H:(r+1)*H,ix]=np.clip(np.minimum(v[:,None],u[None])/2.2,0,1)
     g=1-h; c*=(1+.02*rum(1.2)+.03*rum(16))[...,None]; c=mescola(c,g*giunto,np.array(base)*.62); c=mescola(c,np.clip(rum(4,40)-1.2,0,1)*.25,(.55,.50,.43)); salva(nome,c,h*1.6+.12*rum(1.4),.7)
-conci('conci',16,(.80,.735,.635),.05,.5,.10)
+conci('conci',16,(.82,.755,.655),.016,.45,.015) # tinta unita e chiara, come nella foto 95
 # muro a secco: sassi irregolari (3 m)
 P=R.uniform(0,N,(620,2)); P[:,1]*=1; Y,X=np.mgrid[0:N,0:N]; d=np.full((N,N,2),1e9); I=np.zeros((N,N),int)
 for i,(px,py) in enumerate(P):

@@ -4,7 +4,7 @@ import sys,os; QUI=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[QUI
 import numpy as np
 import comune,gravina as GR; from comune import quota,LAV
 from luoghi_base import *
-MAT.update({'gradini':('gradini',4,(1,1,1),.82,0),'rupe':('rupe',7,(1,1,1),.95,0),'cava':('cava',7,(1,1,1),.95,0),'conci':('conci',4,(1,1,1),.88,0),'secco':('secco',3,(1,1,1),.95,0),'gariga':('gariga',5,(1,1,1),1,0),'modanatura':(None,1,(.66,.58,.45),.85,0),'legno':(None,1,(.20,.085,.03),.6,0),'palo':(None,1,(.15,.085,.05),.85,0),'bianco':(None,1,(.82,.82,.80),.6,0),'tetto':(None,1,(.40,.36,.29),.95,0),'bronzo':(None,1,(.10,.075,.04),.45,.7),'foglio':(None,1,(.72,.70,.64),.5,0)})
+MAT.update({'gradini':('gradini',4,(1,1,1),.82,0),'rupe':('rupe',7,(1,1,1),.95,0),'cava':('cava',7,(1,1,1),.95,0),'conci':('conci',4,(1,1,1),.88,0),'secco':('secco',3,(1,1,1),.95,0),'gariga':('gariga',5,(1,1,1),1,0),'modanatura':(None,1,(.66,.58,.45),.85,0),'legno':(None,1,(.155,.088,.042),.65,0),'palo':(None,1,(.15,.085,.05),.85,0),'bianco':(None,1,(.82,.82,.80),.6,0),'tetto':(None,1,(.40,.36,.29),.95,0),'bronzo':(None,1,(.10,.075,.04),.45,.7),'foglio':(None,1,(.72,.70,.64),.5,0)})
 Y0=144.; ORI=(-236.,-735.); PARETI=[]
 _o=np.load(LAV+'dtm.npz'); _H,_X,_Z,_S=_o['H'].astype(float),float(_o['X0']),float(_o['Z0']),float(_o['S'])
 def vecchia(x,z): fx,fz=(x-_X)/_S,(z-_Z)/_S; i,j=int(fx),int(fz); u,w=fx-i,fz-j; return (_H[j,i]*(1-u)+_H[j,i+1]*u)*(1-w)+(_H[j+1,i]*(1-u)+_H[j+1,i+1]*u)*w

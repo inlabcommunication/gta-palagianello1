@@ -3,6 +3,7 @@
 import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from luoghi_base import *
 import luoghi_base; luoghi_base.occlusione=occlusione_fine
+TINTI['mattoni']=MAT['mattoni']=('mattonrossi',1.95,(.88,1,1),.95,0) # mattoni bruni della foto 65, piu' chiari dei soliti rossi
 ORI=(-112.35,-224.8); ROT=.022; hx,hz=11.35,5.25; W0,W1=-3.75,3.65; ZR=-hz+3.3; H=8.35; F0=7.75; HB=4.75   # rientro da W0 a W1, cima, fascia bianca, parapetto del terrazzo
 def fin(B,P,u,v,w,h,aperta=0):
     # finestra alta con persiane nere chiuse (o mezze aperte)
