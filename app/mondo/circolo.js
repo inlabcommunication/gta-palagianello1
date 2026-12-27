@@ -5,7 +5,7 @@ const PI = Math.PI, D = PI / 2, CIELO = '#a9c3cf';
 /** carte lasciate sul tavolo a meta' mano */ function mano(S, x, y, z, seme) { const c = S.M(null, { c: '#f4efe2', r: .7 }), d = S.M(null, { c: '#8d2420', r: .7 }); for (let i = 0; i < 3; i++) for (const a of [-1, 1]) S.box(d, x + (i - 1) * .055, y + .001 + i * .0006, z + a * .24, .05, .0015, .08, { r: (i - 1) * .16 * a + A.caso(seme + i) * .1, sm: 0 }); for (let i = 0; i < 2; i++) S.box(c, x - .03 + i * .07, y + .001, z + .01, .05, .0015, .08, { r: A.caso(seme * 3 + i) * .8, sm: 0 }); S.box(d, x + .24, y, z, .05, .018, .08, { r: .2, sm: 0 }); }
 export const CIRCOLO = {
   l: 8.4, p: 8, h: 3.05, porta: .9, luce: [-1, .2], esp: .9, amb: .5, aperture: [{ lato: 'f', x: .9, w: 1.3, y: 0, h: 2.3, passa: 1 }, { lato: 'f', x: -2.2, w: 2.2, y: .9, h: 1.3 }],
-  gente: [['T', 'uomo10', 2.2, -3.45, 0, 'barista'], ['car', 'uomo08', -2.3, -2.33, 0, 'seduto_parla'], ['v1', 'uomo05', -3.08, 1.7, D, 'seduto_parla'], ['v2', 'uomo09', -1.52, 1.7, -D, 'beve_seduto']],
+  gente: [['T', 'peppino', 2.2, -3.45, 0, 'barista'], ['car', 'uomo08', -2.3, -2.33, 0, 'seduto_parla'], ['v1', 'uomo05', -3.08, 1.7, D, 'seduto_parla'], ['v2', 'uomo09', -1.52, 1.7, -D, 'beve_seduto']],
   punti: { titolare: [2.2, -3.45, 0], banco: [2.2, -1.95, PI], carte: [-1.35, -1.6, -D], giocaCarte: [-2.3, -.88, PI], biliardino: [2.75, .98, PI, [1.0, 2.0, 2.1], [2.7, .95, .2], 48] },
   giochi: [['carte', 'carte_circolo', 'Gioca a briscola'], ['biliardino', 'biliardino_circolo', 'Gioca a biliardino']],
   fa(S) {
