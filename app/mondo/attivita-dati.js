@@ -1,7 +1,8 @@
 // Scritto da strumenti/mondo/attivita.py: non si tocca a mano. n insegna, t tipo, s seconda riga, casa/muro della pianta, x centro dal bordo sinistro, l larghezza, p punto a 1 m dal muro, r verso della strada
 export const ATTIVITA = [
   {"n": "24.10 RESTAURANT", "t": "ristorante", "s": "RISTORANTE", "civ": "71", "via": "Via Giuseppe Garibaldi", "casa": 727, "muro": 2, "x": 4.54, "l": 4.4, "p": [-117.8, -417.0], "r": 1.531},
-  {"n": "ABBIGLIAMENTO MARIANI", "t": "negozio", "s": "ABBIGLIAMENTO", "civ": "23/24", "via": "Via Roma", "casa": 1827, "muro": 6, "x": 4.0, "l": 4.4, "p": [2.3, -230.7], "r": -0.02},
+  {"n": "ABBIGLIAMENTO MARIANI", "t": "negozio", "s": "ABBIGLIAMENTO", "civ": "23/24", "via": "Via Roma", "casa": 1827, "muro": 4, "x": 1.85, "l": 3.4, "p": [-6.4, -231.3], "r": 0.015},
+  {"n": "SALUMERIA DI PIERRO", "t": "alimentari", "s": "SALUMERIA", "civ": "", "via": "Via Roma", "casa": 1827, "muro": 6, "x": 4.0, "l": 4.4, "p": [2.3, -230.7], "r": -0.02},
   {"n": "AL BUONGUSTAIO", "t": "macelleria", "s": "MACELLERIA", "civ": "112", "via": "Corso Antonio Gramsci", "casa": 1066, "muro": 1, "x": 8.1, "l": 4.4, "p": [-151.8, 104.9], "r": 1.78},
   {"n": "AL DISCOUNT", "t": "supermercato", "s": "SUPERMERCATO", "civ": "65", "via": "Via Giuseppe Garibaldi", "casa": 730, "muro": 2, "x": 4.66, "l": 5.6, "p": [-118.1, -409.5], "r": 1.532},
   {"n": "AL POSTO GIUSTO", "t": "pizzeria", "s": "PIZZERIA DA ASPORTO", "civ": "36", "via": "Corso Antonio Gramsci", "casa": 981, "muro": 1, "x": 1.85, "l": 3.2, "p": [-198.9, -111.1], "r": 1.792},
@@ -33,7 +34,7 @@ export const ATTIVITA = [
   {"n": "DORÓ LUXURY ROOMS", "t": "alloggio", "s": "CAMERE", "civ": "15", "via": "Via Forno", "casa": 715, "muro": 3, "x": 3.37, "l": 1.8, "p": [-175.0, -456.2], "r": 3.097},
   {"n": "DUEFFE", "t": "fai_da_te", "s": "IMPRESA EDILE O IMPIANTI", "civ": "7", "via": "Via Massimo D'Azeglio", "casa": 834, "muro": 4, "x": 2.91, "l": 4.6, "p": [-136.3, -307.6], "r": -0.062},
   {"n": "EDICOLA", "t": "edicola", "s": "EDICOLA", "civ": "2", "via": "Via Giuseppe Garibaldi", "casa": 1401, "muro": 4, "x": 5.86, "l": 3.2, "p": [-116.0, -253.3], "r": -1.623},
-  {"n": "ENJOY FITNESS", "t": "palestra", "s": "PALESTRA", "civ": "", "via": "Via Martiri di Portella della Ginestra", "casa": 2993, "muro": 2, "x": 8.0, "l": 4.4, "p": [520.7, 89.0], "r": -1.401},
+  {"n": "ENJOY FITNESS", "t": "palestra", "s": "PALESTRA", "civ": "", "via": "Via Martiri di Portella della Ginestra", "casa": 9901, "muro": 3, "x": 4.1, "l": 3.4, "p": [508.4, 16.1], "r": -1.386},
   {"n": "ESEDRA BISTROT", "t": "ristorante", "s": "BISTROT PIZZERIA", "civ": "", "via": "Via Tommaso Fiore", "casa": 2541, "muro": 2, "x": 10.85, "l": 4.4, "p": [222.1, -251.2], "r": -1.592},
   {"n": "F.LLI SCHIAVONE", "t": "officina", "s": "OFFICINA", "civ": "111", "via": "Corso Antonio Gramsci", "casa": 1588, "muro": 6, "x": 3.35, "l": 5, "p": [-109.9, 218.6], "r": -1.345},
   {"n": "FACILE.IT STORE", "t": "agenzia", "s": "ASSICURAZIONI", "civ": "92/A", "via": "Corso Antonio Gramsci", "casa": 1047, "muro": 1, "x": 7.25, "l": 1.8, "p": [-160.8, 57.5], "r": 1.776},
@@ -79,7 +80,6 @@ export const ATTIVITA = [
   {"n": "RED ANGEL", "t": "negozio", "s": "ABBIGLIAMENTO", "civ": "5", "via": "Piazza Lorenzo Greco", "casa": 1033, "muro": 0, "x": 4.41, "l": 4.4, "p": [-143.5, 19.7], "r": 0.231},
   {"n": "RED BARBER", "t": "capelli", "s": "BARBIERE", "civ": "41", "via": "Via Regina Margherita", "casa": 519, "muro": 2, "x": 0.95, "l": 1.9, "p": [-227.8, 2.6], "r": 1.777},
   {"n": "REROC", "t": "negozio", "s": "ABBIGLIAMENTO", "civ": "31", "via": "Via Roma", "casa": 2125, "muro": 0, "x": 4.87, "l": 4.4, "p": [54.0, -230.2], "r": 0.016},
-  {"n": "ROAN ELETTRONICA", "t": "negozio", "s": "ELETTRONICA", "civ": "6", "via": "Piazza Lorenzo Greco", "casa": 1538, "muro": 4, "x": 7.35, "l": 4.4, "p": [-128.6, 49.5], "r": -2.911},
   {"n": "SALA GIOCHI", "t": "giochi", "s": "BILIARDO E FLIPPER", "civ": "", "via": "Corso Repubblica", "casa": 909, "muro": 3, "x": 3.95, "l": 3, "p": [-213.3, -241.2], "r": -1.596},
   {"n": "SAPORI & TRADIZIONI", "t": "alimentari", "s": "GASTRONOMIA ALIMENTARI", "civ": "10", "via": "Via Giulio Cesare", "casa": 1529, "muro": 6, "x": 5.8, "l": 3.2, "p": [-61.8, 34.4], "r": -2.925},
   {"n": "SP PARRUCCHIERI", "t": "capelli", "s": "PARRUCCHIERE", "civ": "22", "via": "Via Giuseppe Garibaldi", "casa": 1395, "muro": 3, "x": 3.8, "l": 3.2, "p": [-114.3, -285.5], "r": -1.622},

@@ -1,6 +1,6 @@
 // Le missioni della gente del paese: extra, per ridere, fuori dalla storia. Chi le chiede sta in strada al suo posto (incarichi.js) e si fanno una volta sola.
 // Stesse regole dei capitoli (S = regia). In piu': da = chi la chiede, dove = dove sta, dopo = missioni della storia finite prima che compaia, invito = che cosa dice per convincerti.
-import { Vector3 } from 'three'; import { posto, puntoLibero } from './luoghi.js'; import { vestiDiram } from './furgone-diram.js'; import { PALO } from '../mondo/cocchiere.js';
+import { Vector3 } from 'three'; import { posto, puntoLibero } from './luoghi.js'; import { GIRO_PIZZE } from './pizze.js'; import { vestiDiram } from './furgone-diram.js'; import { PALO } from '../mondo/cocchiere.js';
 const lontano = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), caso = l => l[Math.random() * l.length | 0];
 /** chi si lamenta a ogni botta mentre si guida */
 const brontola = (S, v, chi, frasi) => { let u = -9, t = 0; return S.tieni(S.G.bus.su('urtoAuto', d => { if (d.v !== v || d.dv < 2 || t - u < 4) return; u = t; S.zitti(); S.strada([[chi, caso(frasi)]], 3).catch(() => { }); }), dt => { t += dt; }); };
@@ -18,6 +18,7 @@ export async function pieno(S, v, dove, o) {
 }
 /** quanto carburante ha un mezzo prestato */ export const lascia = (v, n) => { v.carburante = n; if (v.telaio) v.telaio.carburante = n; };
 export const GENTE = {
+  /** Mlon sta sempre fuori dal Quadrifoglio: si puo' fare il suo giro tutte le volte che si vuole (pizze.js) */ pizze: GIRO_PIZZE,
   bar: {
     titolo: 'Il re del Mixò', sotto: 'Carte, freccette e biliardo: tutto in una sera', premio: 15, dopo: 1, da: 'Mimmo', dove: 'mixo', lato: 3.4, modello: 'uomo01',
     invito: [['Mimmo', 'Ehi, {nome}! Lo sai che al Mixò il re dei giochi sono io?', 'indica'], ['Mimmo', 'Briscola, freccette e biliardo. Se mi batti a tutti e tre, ti cedo la corona.']],

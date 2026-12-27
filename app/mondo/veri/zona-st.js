@@ -14,7 +14,7 @@ const lati = (...L) => Object.fromEntries(L.map((l, j) => [j, lato(l)]));
 const telaio = x => [[x - 1.75, x - 1.4, 'terra', 9.9, { tinta: BUIO, sp: 1.35 }], [x + 1.4, x + 1.75, 'terra', 9.9, { tinta: BUIO, sp: 1.35 }], [x - 1.75, x + 1.75, 9.55, 9.9, { tinta: BUIO, sp: 1.35 }]];
 const TEL = [3.4, 10.6, 17.8, 25];
 export default {
-  via_case: [2975, 2977, 2978, 2979, 2980], // un capannone solo: la mostra delle ceramiche
+  via_case: [2975, 2977, 2978, 2979, 2980], // un capannone solo: la palestra Enjoy Fitness (foto dell'utente)
   nuove: {
     9900: { p: [[422.6, -42.4], [451.6, -34.1], [448.6, -44.4], [419.6, -52.7]].reverse(), k: [3, 3, 3, 3], pt: 3.2 },
     9901: { p: [[508.6, 11.9], [530.8, 7.7], [535, 30.2], [512.8, 34.4]].reverse(), k: [3, 3, 3, 3], pt: 6.6 },
@@ -28,9 +28,9 @@ export default {
     9903: { piani: 1, pt: 1.7, par: .02, tetto: 'piano', muro: 'intonaco', tinta: '#f4f4f2', sporco: 0, cornicione: 0, zoccolo: 0, marca: 0, cornici: 0, tettoCose: 0, auto: false, muri: { 0: { pezzi: [['insegna_piatta', 2.46, .75, { l: 4.4, h: .75, testo: 'GL EDILIZIA', f: '#f7f7f5', k: '#c4262e', c: 'dritto' }]] } } },
     9902: { piani: 1, pt: 2.4, par: .06, tetto: 'piano', muro: 'intonaco', tinta: BUIO, sporco: 0, cornicione: 0, zoccolo: 0, marca: 0, cornici: 0, tettoCose: 0, auto: false, muri: { 2: { fori: [['porta_pannelli', [.95, 2.65], 0, { l: 1.3, h: 2.05, tinta: '#f6f6f4' }]] } } },
     9901: { ...capannone(PREF), piani: 1, pt: 6.4, par: .5, muri: {
-      2: { tratti: [{ y0: 4.7, tinta: PREFS }], fori: [['fin_nastro', [2.4, 5], 0, { l: 2.2, h: 1.1, dy: 2.6 }], ['garage', 9.5, 0, { l: 3.6, h: 3.6 }], ['fin_nastro', [14, 17.4, 20.4], 0, { l: 2, h: 1.1, dy: 2.6 }]], pezzi: [['insegna_piatta', 17, 5.1, { l: 6.4, h: .7, testo: 'SHOWROOM CERAMICHE', f: '#2f7d4a', k: '#ffffff', c: 'dritto' }]] },
+      2: { tratti: [{ y0: 0, y1: 4.3, tinta: '#cbbdaa' }, { y0: 4.3, tinta: PREFS }], fori: [['fin_vetro', 2.6, 0, { l: 1.5, h: 1.1, dy: 2.5 }], ['fin_nastro', [10.3, 12.5, 14.7, 16.9, 19.1], 0, { l: 2.15, h: 1.55, dy: 2.35 }]], pezzi: [['tenda', 2.6, 3.75, { l: 2, tinta: '#c9c4b8' }], ['condizionatore', [.7, 1.3], 2.3], ['insegna_piatta', 18.4, 4.62, { l: 5.6, h: 1.35, testo: 'Enjoy Fitness', f: PREFS, k: '#ffffff', c: 'corsivo' }]], pluviali: [[21.6, '#e9e6de']] },
       1: { tratti: [{ y0: 4.7, tinta: PREFS }], fori: [['fin_nastro', [3, 6.2], 0, { l: 2, h: 1.1, dy: 2.6 }], ['garage', [10.8, 17.5], 0, { l: 3.6, h: 3.6 }]], pezzi: [['condizionatore', [13.6, 14.8], 4.1]] },
-      3: { tratti: [{ y0: 4.7, tinta: PREFS }], fori: [['fin_nastro', [3, 6.4, 9.8], 0, { l: 2.2, h: 1.1, dy: 2.6 }], ['garage', [14.5, 19.5], 0, { l: 3.4, h: 3.6 }]] },
+      3: { tratti: [{ y0: 0, y1: 4.3, tinta: '#cbbdaa' }, { y0: 4.3, tinta: PREFS }, { da: 2.4, a: 5.8, y0: 2.55, y1: 3.9, tinta: '#5f6f6a' }], fori: [['fin_nastro', [9, 11.6], 0, { l: 2, h: 1.1, dy: 2.8 }], ['garage', [15, 19.5], 0, { l: 3.2, h: 3.4 }]] },
       0: { tratti: [{ y0: 4.7, tinta: PREFS }], fori: [['garage', [5, 11.5, 18], 0, { l: 3.4, h: 3.6 }]] } } },
     2988: { ...capannone('#cbb79c'), muri: lati(9.5, 4.3, 5.2, 16.3, 19.9, 16.3, 5.1, 4.4) },
     2993: { ...capannone('#c9bca6'), muri: lati(20, 13.6, 59.8, 17.3, 5.2, 3, 9.4, 3, 10.5, 3.1, 9.7, 4.3, 5.1, 2.3) },
@@ -51,6 +51,7 @@ export default {
     { base: 'cemento', p: [[474, -13.4], [488, -9.6], [490.6, -13], [489.4, -27], [477, -27]] },                                       // spiazzo recintato all'angolo
   ],
   recinti: [
+    { tipo: 'intonaco', h: .9, p: [[530.7, 6.2], [521, 8], [512.6, 9.55], [510.4, 10.15]], tinta: '#dcc089', sporco: .3 }, { tipo: 'griglia', sopra: .88, p: [[530.7, 6.2], [521, 8], [512.6, 9.55], [510.4, 10.15]] }, { tipo: 'griglia', p: [[510.4, 10.15], [510.15, 11.4]] }, // muretto e rete davanti a Enjoy Fitness
     { tipo: 'tubi', p: lungo(7, 74, 4.75) }, { tipo: 'tubi', p: lungo(92, 146, 4.75) }, { tipo: 'tubi', p: lungo(30, 142, -4.75) },   // ringhiere grigie a tre tubi
     { tipo: 'intonaco', h: .95, p: lungo(9, 29.5, -4.9), tinta: CEM, sporco: .4 }, { tipo: 'griglia', sopra: .93, p: lungo(9, 29.5, -4.9) },
     ...[[[668.6, 17.3], [682.2, 24.2]], [[691.4, 28.6], [701.6, 34.2], P(9, -4.9)]].flatMap(p => [{ tipo: 'intonaco', h: .95, p, tinta: CEM, sporco: .4 }, { tipo: 'griglia', sopra: .93, p }]),
@@ -62,8 +63,8 @@ export default {
   ],
   oggetti: [
     ...[14, 40, 66, 96, 122].map(d => ['lampione_alto', ...P(d, 4.35), 270]),
-    ['segnale_curva', 546.4, 3.4, 335], ['segnale_parcheggio', 705.4, 202.6, 60], ['cartellone', 511.6, 8.6, 320], ['cassonetti', 706.4, 223.6, 330],
-    ['segnale_divieto_accesso', 491.8, -9, 200], ['bacheca', 515.4, 6.6, 350],
+    ['segnale_curva', 546.4, 3.4, 335], ['segnale_parcheggio', 705.4, 202.6, 60], /* il cartello verde all'angolo sta in zona-artigianale.js */ ['segnale_stop', 507.2, 7.2, 0], ['cassonetti', 706.4, 223.6, 330],
+    ['segnale_divieto_accesso', 491.8, -9, 200],
     ...[[687, 46], [689.4, 46.4], [691.8, 46.8], [688, 50.4], [690.4, 50.8], [697, 44], [699.2, 44.4]].map(([x, z]) => ['bancale', x, z, 10]),
   ],
   alberi: [
