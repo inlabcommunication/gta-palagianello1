@@ -60,9 +60,10 @@ export function creaCielo(scena, renderer, opz = {}) {
     renderer.readRenderTargetPixelsAsync(n, 0, n.height - 64, w, 64, d).then(() => {
       if (amb !== n) return; let rotti = 0, luce = 0; for (let i = 0; i < d.length; i++) { if ((i & 3) === 3) continue; if ((d[i] & 0x7c00) === 0x7c00) rotti++; else if (d[i] & 0x7fff) luce++; }
       if (!rotti && luce) { if (buona && buona !== n) buona.dispose(); buona = n; return; }
-      cielo.guasti++; Diario.scrivi('luce', rotti ? `luce d'ambiente con ${rotti} numeri impossibili: scartata` : 'luce d\'ambiente vuota: scartata'); amb = buona; scena.environment = buona?.texture || null; n.dispose();
+      cielo.guasti++; Diario.scrivi('luce', rotti ? `luce d'ambiente con ${rotti} numeri impossibili: scartata` : 'luce d\'ambiente vuota: scartata'); amb = buona; scena.environment = buona?.texture || null; n.dispose(); riserva();
     }).catch(() => { });
   }
+  /** la luce semplice che fa da riserva, forte come quella buona (misurato: terra 95 su 95); si accende appena la buona viene scartata, non al cambio d'ora */ let base = .25; const riserva = () => { riemp.intensity = cielo.guasti && !scena.environment ? Math.max(base * (5 - 2.4 * cielo.notte), 1.6) : base; };
   const cielo = { /** quante luci d'ambiente rotte sono state scartate */ guasti: 0,
     sole, riemp, volta, notte: 0, altezza: 0, /** 0..1: cielo coperto, lo muove il meteo */ coperto: 0, direzione: dir, ora: 12, esposizione: 1,
     /** ora 0-24; sfondo (0-1): quanto e' nuvoloso */
@@ -75,7 +76,7 @@ export function creaCielo(scena, renderer, opz = {}) {
       k.d = lunare ? u.uLuna.value : dir; k.alto = Math.max(k.d.y, .09);
       const giorno = sm(a, 3, 26); riemp.intensity = mix(A.amb, B.amb, f) * .28 * (1 + 1.5 * giorno); riemp.color.copy(u.uZenit.value).lerp(C('#fff4e4'), .45); riemp.groundColor.set('#b3ada3').multiplyScalar(mix(A.amb, B.amb, f));
       scena.fog.color.lerpColors(A.neb, B.neb, f); cielo.esposizione = mix(A.esp, B.esp, f); if (cop > 0) { velo(scena.fog.color, cop * .85, .74); sole.intensity *= 1 - .9 * cop; riemp.intensity *= 1 + .8 * cop; } scena.fog.density = DENSA * (1 + 2.2 * cop); renderer.toneMappingExposure = cielo.esposizione; /* di notte cambia il cielo, ma il paese deve restare visibile: luce minima di luna e d'ambiente, nebbia non nera */ if (notte > 0) { riemp.intensity = Math.max(riemp.intensity, .62 * notte); if (lunare) { sole.intensity = Math.max(sole.intensity, 1.1 * notte); sole.color.set('#b8c8ff'); } scena.fog.color.lerp(C('#3a4566'), .7 * notte); }
-      /* se questa scheda non riesce a fare la luce d'ambiente si illumina con quella semplice: meno bella, mai nera */ if (cielo.guasti && !scena.environment) riemp.intensity = Math.max(riemp.intensity * 4, 1.6);
+      /* se questa scheda non riesce a fare la luce d'ambiente si illumina con quella semplice: meno bella, mai nera */ base = riemp.intensity; riserva();
       if (Math.abs(ora - ultima) > .12 || Math.abs(cop - cop0) > .09) { ultima = ora; cop0 = cop; grigio(zAmb.value, u.uZenit.value, .78, 1.5); grigio(oAmb.value, u.uOriz.value, .55, 1.1); zAmb.value.r *= .98; zAmb.value.b *= 1.05; terra.material.color.set('#a19c94').multiplyScalar(Math.max(.02, mix(A.amb, B.amb, f) * 1.05)); cambiaLuce(pm.fromScene(sfera, .03, .1, 100)); scena.environmentIntensity = 1 + .25 * giorno + 1.2 * cielo.notte; }
       cielo.segui(cielo.centro); return cielo;
     },
