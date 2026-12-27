@@ -55,6 +55,6 @@ export default {
     ['fila', 'arancio', -170, -200.6, -44, -203, 17, 1.05], ['fila', 'palla', -156, -196.6, -52, -199, 9, .8],
     // i pini grandi dietro la locomotiva, il cedro e le palme
     ['pino_domestico', -178, -180.4, 1.1], ['pino_domestico', -168.5, -181.2, 1.3], ['pino_domestico', -158, -180.2, 1], ['pino_aleppo', -150, -181.6, 1.1], ['palma_bassa', -165.6, -189.4, .65], ['conifera', -74, -181, 1.25], ['pino_domestico', -118, -181, .9], ['palma', -96, -183, .7],
-    ['palma', -129.5, -219.4, .85], ['palma', -93.5, -220.6, .9], ['palma', -90.5, -224.6, .8],
+    ['palma', -129.5, -219.4, .85], ['washingtonia', -93.5, -220.6, .8], ['washingtonia', -90.5, -224.6, .7],
   ]
 };

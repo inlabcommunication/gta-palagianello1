@@ -207,7 +207,7 @@ posa(pala(256, 17), 1792, 1280, 256, 256)
 A.save(OUT + 'foglie.png')
 
 C = Image.new('RGB', (1024, 1024)); Nn = Image.new('RGB', (1024, 1024))
-for i, (nome, tono, sat) in enumerate([('bark_willow_02', (108, 98, 84), .55), ('pine_bark', (112, 82, 64), .9), ('bark_brown_02', (100, 86, 72), .6), ('palm_bark', (118, 98, 76), .8)]):
+for i, (nome, tono, sat) in enumerate([('bark_willow_02', (108, 98, 84), .55), ('pine_bark', (102, 84, 70), .5), ('bark_brown_02', (100, 86, 72), .6), ('palm_bark', (118, 98, 76), .8)]):
     c = np.asarray(Image.open(SRC + nome + '/c.jpg').convert('RGB').resize((256, 256), Image.LANCZOS), np.float32)
     L = c @ np.array([.3, .6, .1]); c = L[..., None] + (c - L[..., None]) * sat; c = np.clip(c * (np.array(tono) / c.reshape(-1, 3).mean(0)), 0, 255).astype(np.uint8)
     n = Image.open(SRC + nome + '/n.jpg').convert('RGB').resize((256, 256), Image.LANCZOS)

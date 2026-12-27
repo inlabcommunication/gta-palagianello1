@@ -139,7 +139,7 @@ export default {
     ['pino_domestico', 663.2, 220.6, .72], ['cipresso', 675, 217.6, .8], ['cipresso', 677, 219, .6], ['leccio', 692.6, 207, 1.1], ['leccio', 687, 196.4, 1.1], ['leccio', 636.8, 206.6, 1], ['fila', 'oleandro', 668, 218.6, 687, 214.8, 6, .8], ['cespuglio', 664.6, 221.6, 1.3], ['oleandro', 656.6, 219.4, 1], ['cespuglio', 658, 217.6, 1.2], ['leccio', 700.5, 205.5, 1], ['leccio', 705, 201, .9],
     ['yucca', 45.4, 147.3, 1], ['yucca', 44.3, 147.4, .9], ['palma', 41.6, 149.6, .7],
     ['leccio', 392, -279, 1.2], ['leccio', 396, -272, 1.4], ['salice', 390, -290, .8], ['cespuglio', 384, -284, 1.2], ['cespuglio', 386, -276, 1.1],
-    ['palma', 221, -236.2, 1.15], ['cespuglio', 219.8, -235.4, 1], ['cespuglio', 223.6, -232.4, 1.1], ['cespuglio', 225.4, -232.6, .9], ['yucca', 220, -237, .8],
+    ['washingtonia', 221, -236.2, 1.25], ['cespuglio', 219.8, -235.4, 1], ['cespuglio', 223.6, -232.4, 1.1], ['cespuglio', 225.4, -232.6, .9], ['yucca', 220, -237, .8],
     ['pino_domestico', 229.6, -221.6, 1.45], ['pino_domestico', 238.5, -221, 1.4], ['pino_domestico', 247.5, -220.4, 1.35], ['pino_domestico', 256.5, -219.4, 1.4], ['pino_domestico', 266, -218.2, 1.35], ['pino_domestico', 276, -216.8, 1.3], ['pino_domestico', 286, -215.4, 1.35], ['pino_domestico', 296, -214, 1.25],
     // il parco visto da Via Roma: la palma alta, gli alberelli, l'albero grande a destra
     ['palma', 121.2, -213.6, 1.35], ['palla', 125.4, -213, .75], ['palla', 129, -209, .6], ['palla', 110, -207, .7], ['arancio', 116.2, -217, .85], ['leccio', 101, -206, 1.6], ['leccio', 96, -204, 1.4], ['arancio', 150, -205, 1], ['arancio', 160, -201, 1.1],
