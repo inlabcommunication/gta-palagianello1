@@ -58,7 +58,7 @@ export default {
     { tipo: 'intonaco', h: .8, tinta: '#fbfaf6', sporco: .25, p: [[-50.6, -530], [-51, -524], [-49.9, -517], [-46.5, -510.4], [-40.9, -506.8], [-30, -505.7], [-22, -505]] },
     { tipo: 'siepe', h: 1.35, p: [[-49.9, -524], [-48.9, -517.4], [-45.8, -511.3], [-40.5, -507.9], [-30, -506.8], [-22, -506.1]] },
     // paletti di tubo fra la strada e il parcheggio
-    { tipo: 'tubi', p: [[-123.4, -468.6], [-117.8, -473]] }, { tipo: 'tubi', p: [[-114.6, -475.5], [-108.6, -480.2]] },
+    { tipo: 'tubi', p: [[-124.1, -469.7], [-118.9, -473.8]] }, { tipo: 'tubi', p: [[-115.1, -476.9], [-109.7, -481.1]] },
     // il muretto scrostato della rampa davanti alle case di Via Mottola
     { tipo: 'intonaco', h: 1.15, tinta: '#efe9dc', sporco: .95, p: [[-83, -483.6], [-90.2, -476.6], [-91.6, -473.4], [-88.4, -466]] },
   ],

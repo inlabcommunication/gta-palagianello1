@@ -104,7 +104,9 @@ export default {
   // queste vie oggi sono asfaltate: le chianche chiare restano solo in cima a Via Settembrini
   suoli: [[[-197, -356.5], [-187, -356.5], [-187.5, -243.5], [-198, -243.5]], [[-174, -364.5], [-160, -364.5], [-163, -243.5], [-176, -243.5]], [[-200, -304], [-124, -301.5], [-124, -288.5], [-200, -291]], [[-200, -364], [-120, -362], [-120, -353.5], [-200, -355.5]]].map(p => ({ tipo: 'asfalto', base: 'asfalto', p, su: ['basole'] })),
   recinti: [],
-  alberi: [['conifera', 36.5, -282.6, 1.3]],
-  oggetti: [],
-  via: { /** niente strisce: nelle foto non ci sono */ zebre: [[[-134, -467], [-122, -467], [-122, -455], [-134, -455]], [[-171, -466], [-159, -466], [-159, -454], [-171, -454]]], /** Piazza Vittime di Mafia e' un parcheggio aperto */ muri: [[[-2, -300], [75, -300], [75, -258], [-2, -258]]] }
+  alberi: [['conifera', 42.4, -278.4, 1.35], ['pino_aleppo', 42.8, -278.2, 1.1], ['oleandro_alto', 74.2, -274.7, 1.25], ['cespuglio', 74, -274.8, 1.2], ['oleandro_alto', 113.4, -278.6, .8], ['oleandro', 115.2, -278.4, 1]],
+  oggetti: [
+    ['lampione_alto', 55.2, -273.6, 0], ['lampione_alto', 111.4, -275.6, 20],
+    ],
+  via: { oggetti: [[[56, -275], [80, -275], [80, -269], [56, -269]]], /** niente strisce: nelle foto non ci sono */ zebre: [[[-134, -467], [-122, -467], [-122, -455], [-134, -455]], [[-171, -466], [-159, -466], [-159, -454], [-171, -454]]], /** Piazza Vittime di Mafia e' un parcheggio aperto */ muri: [[[-2, -300], [75, -300], [75, -258], [-2, -258]]] }
 };

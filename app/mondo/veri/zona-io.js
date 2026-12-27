@@ -63,6 +63,8 @@ export default {
   },
   nuove: { 9871: { p: [[131.6, -419.6], [141.5, -418.8], [140.75, -411.1], [131, -412.3]], k: [2, 2, 3, 1] } },
   suoli: [
+    // i giardini veri arrivano piu' in la' della carta: marciapiede sotto il muretto del palazzo crema e sotto il muro di tufo
+    { base: 'marciapiede', p: [[106.6, -389.6], [109.2, -389.6], [109.6, -345], [124.6, -345], [124.6, -343.8], [108.4, -344], [106.6, -346]] }, { base: 'marciapiede', p: [[-11, -346.4], [-8.8, -348.2], [10, -346.4], [10, -344.6], [-9.4, -344.6]] },
     // il parcheggio davanti al palazzo crema e quello dietro le Poste
     { base: 'asfalto', p: [[129.6, -386], [142.4, -386], [142.4, -345.4], [129.6, -344.4]] }, { base: 'cemento', tipo: 'cemento', tinta: '#ddd2bd', p: [[124.6, -392], [129.4, -392], [129.4, -344.6], [124.6, -345]] },
   ],

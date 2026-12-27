@@ -19,7 +19,6 @@ export default {
     1258: set({ 2: alte([2.27, 6.82]) }),
     1259: set({ 4: alte([2.28, 6.83]) }),
     1260: set({ 2: alte([2.1, 6.29]), 4: {}, 5: alte([2.19]) }),
-    1840: dan({ 0: aule([1.7, 5.11, 8.52, 11.93]), 1: aule([2.13]), 2: aule([1.72, 5.15, 8.58, 12.01]), 3: aule([2.14]) }),
     1841: dan({ 0: aule([2.96]), 1: aule([1.9]), 2: aule([3.17]), 3: aule([2.89]) }),
     1842: dan({ 4: aule([1.67, 5.0]), 5: {}, 6: aule([3.15]) }),
     1843: dan({ 0: aule([1.88, 5.65]), 1: aule([2.14, 6.43]) }),
@@ -38,6 +37,14 @@ export default {
     1856: dan({ 11: aule([1.68, 5.03, 8.38]), 12: aule([2.06, 6.17]), 13: aule([1.49]), 14: aule([1.39]), 15: aule([2.31, 6.93]), 16: aule([2.06]), 17: {}, 18: aule([1.67, 5.02]), 19: {}, 20: aule([1.68, 5.03]) }),
     1857: dan({ 1: aule([1.73, 5.18, 8.64]), 2: aule([1.29]), 3: {}, 4: aule([1.75]), 5: aule([2.05]), 6: aule([2.73]), 7: aule([1.35]), 8: aule([1.29]), 9: {}, 10: aule([1.33]), 11: {}, 12: aule([1.95, 5.86]), 13: aule([1.7, 5.09]), 14: aule([2.26, 6.79]), 15: {}, 16: aule([1.62, 4.87]), 17: {}, 18: aule([1.62, 4.86]), 19: {}, 20: aule([1.63, 4.88]) }),
   },
-  recinti: [[[6, -161.8], [17.4, -163.2]], [[17.4, -163.2], [34, -164.2]]].flatMap(p => [{ tipo: 'intonaco', h: .8, p, tinta: '#e6dfcf', cappello: 'pietra' }, { tipo: 'ferro', h: 2, p, tinta: '#4d6b57' }]),
-  via: { muri: [[[-33, -168], [36, -174], [36, -158], [-33, -151]], [[101, -171], [116, -171], [116, -160.5], [101, -160.5]]] }, // via i muretti messi a caso davanti alla D'Annunzio e alla focacceria
+  recinti: [
+    // l'ingresso della scuola (foto 100): muretto basso di cemento, ringhiera grigia alta, cancello chiaro aperto con la rampa in mezzo
+    ...[[[34, -164.2], [17.4, -163.2]], [[17.4, -163.2], [8.3, -162.1]], [[4.4, -161.6], [-9.5, -159.9]]].flatMap(p => [{ tipo: 'intonaco', h: .7, p, tinta: '#cfc8b8', sporco: .6 }, ...[.66, 1.5].map(sopra => ({ tipo: 'griglia', p, sopra }))]),
+    ...[[[4.5, -161.5], [5.2, -158.4]], [[8.2, -162], [8.7, -160.4]]].flatMap(p => [0, .9].map(sopra => ({ tipo: 'grigia', p, sopra }))),
+  ],
+  alberi: [['pino_domestico', 40, -146, .6], ['conifera', 36.4, -146, 1.25], ['conifera', 38.2, -148, 1.1], ['leccio', 16.6, -150.6, .85], ['conifera', 12.4, -146, .7], ['cespuglio', 20, -152, .8], ['cespuglio', -3, -159, 1.1]],
+  oggetti: [['lampione_alto', 9.6, -162.9, 345], ['segnale_divieto_sosta', 9.9, -162.9, 350], ['palo_luce_legno', 2.2, -160.6, 0]],
+  suoli: [{ tipo: 'terra', p: [[8.4, -161.9], [17.4, -163], [34, -164], [40, -152], [12, -144.6]] }, { tipo: 'cemento', p: [[4.5, -161.4], [8.3, -161.9], [11.8, -144], [8, -142], [5, -152]] }],
+  via_case: [1840],
+  via: { alberi: [[[-20, -164], [45, -166], [45, -147], [12, -141], [3, -141], [-9, -158]]], oggetti: [[[-2, -164.6], [16, -165], [16, -157], [-2, -157]]], muri: [[[4, -160], [14, -160], [14, -134], [4, -134]], [[-33, -168], [36, -174], [36, -158], [-33, -151]], [[101, -171], [116, -171], [116, -160.5], [101, -160.5]]] }, // via i muretti messi a caso davanti alla D'Annunzio e alla focacceria
 };
