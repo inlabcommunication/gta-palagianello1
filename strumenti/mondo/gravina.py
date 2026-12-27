@@ -3,26 +3,27 @@ La parete di roccia vera e' il modello 'antico_santuario' (strumenti/blender/luo
 import numpy as np
 from shapely.geometry import LineString,Polygon,Point
 # parete alta, da sud a nord (la roccia sta a est): strada, vecchia cava dietro la chiesa, poi il lato nord
-# dopo la chiesa la vecchia cava si apre a est nell'anfiteatro: la parete passa a sud della discesa, la scavalca e gira dietro le gradinate
-A=[(-243.5,-563),(-241,-583),(-235.6,-612),(-229.8,-638),(-224.6,-660),(-222,-676),(-221,-690),(-220,-698),(-214,-703.6),(-204,-702.6),(-194,-699.8),(-180,-697.2),(-165,-694.4),(-153.4,-693.2),(-141,-694),(-138.6,-700),(-142.5,-708.5),(-141.5,-713.2),(-141.9,-718.3),(-143.7,-723.2),(-146.7,-727.4),(-150.8,-730.5),(-155.5,-732.5),(-160.6,-733.0),(-165.7,-732.1),(-172.5,-738),(-177,-745.5),(-190,-747.5),(-222,-749.5),(-231,-753),(-239,-758.5),(-246.5,-767),(-252.5,-777),(-257,-789),(-261,-800),(-265,-810)]
+# dopo la chiesa la vecchia cava si apre a est nell'anfiteatro (forme prese dalle foto dall'alto 2016, 2019 e 2023): la parete passa a sud della discesa, la scavalca, gira attorno al prato dietro il palco e torna lungo il giardino a nord
+A=[(-243.5,-563),(-241,-583),(-235.6,-612),(-229.8,-638),(-224.6,-660),(-222,-676),(-221,-690),(-220,-698),(-214,-703.9),(-204,-703.0),(-198.6,-701.6),(-193.6,-699.7),(-180,-697.2),(-165,-694.4),(-153.4,-693.6),(-141,-694.6),(-134,-695.0),(-131.2,-696.2),(-130,-698),(-129.7,-700.5),(-130.2,-707),(-130.4,-723),(-131.8,-725.2),(-138.6,-725.8),(-139.4,-727.9),(-144.6,-728.1),(-146.4,-726.4),(-152.6,-727.4),(-160,-728.9),(-172,-731),(-184.5,-733.2),(-186.8,-736),(-187.9,-746),(-191,-748.6),(-222,-749.5),(-231,-753),(-239,-758.5),(-246.5,-767),(-252.5,-777),(-257,-789),(-261,-800),(-265,-810)]
 I0,I1=8,A.index((-222,-749.5)) # tratto della parete che gira attorno alla cava
-# gradone basso dietro la chiesa: sopra c'e' il piano della cava
-B=[(-214,-703.6),(-213.5,-712),(-212.5,-722),(-213.5,-732),(-215.5,-742),(-222,-749.5)]
+# sperone di roccia fra la chiesa e la discesa: sopra c'e' il piano della cava, la scala ci sale dentro (SCALA)
+B=[(-214,-703.9),(-217.6,-708),(-220.6,-713),(-221,-718.5),(-220.2,-723.4),(-217.9,-727.6),(-218.3,-730.8),(-220.2,-739),(-222.8,-745.5),(-222,-749.5)]
 # ciglio verso la gravina
 W=[(-256.5,-545),(-255,-560),(-252,-583),(-246.4,-612),(-243,-626),(-236.6,-660),(-234,-676),(-233.4,-690),(-234.5,-699),(-241,-707),(-248,-714),(-249.5,-728),(-250.5,-745),(-253,-755),(-258,-765),(-263,-777),(-267.5,-791),(-273,-812)]
 # casupole della carta che sul posto non ci sono: il terreno sotto va richiuso, o resta il buco della pianta
 VIA=[(-222,-698),(-222,-705),(-242,-717)]
 # discesa da sopra (l'asse e' quello della carta): scende dal pianoro al piano della cava. (x, z, quota)
 DISCESA=[(-121,-701.0),(-127,-699.9),(-140,-698.3),(-153.4,-697.4),(-165,-698.6),(-180,-701.4),(-194,-704.2),(-201,-706.4)]; ALTA=164.7; LARGA=4.2
-ORCH=(-160.,-714.5) # centro dell'orchestra
 CAVA=51.6+100; FONDO=7.6
 _A,_B,_W=map(LineString,(A,B,W)); _D=LineString(DISCESA); ROCCIA=Polygon(A+[(-100,-808),(-100,-563)]); PIT=Polygon(A[I0:I1+1]+B[::-1]); OVEST=Polygon(W+[(-420,-812),(-420,-545)])
 liscio=lambda t:(lambda u:u*u*(3-2*u))(min(1,max(0,t)))
 def strada(z): return 151.6-7.6*min(1,max(0,(-z-562)/158)) if z>-748 else 144+1.2*liscio((-748-z)/14) # scende piano fino al piazzale; oltre la chiesa l'orto e' un po' piu' su
 def quota_discesa(t): return ALTA+(CAVA-ALTA)*min(1,max(0,t/_D.length)) # t = metri dall'alto
-def scasso(x,z): p=Point(x,z); return quota_discesa(_D.project(p))-.35+.9*max(0,p.distance(_D)-5) # attorno alla discesa il pianoro sta sotto la strada
-def pianoro(x,z,h): return min(_pianoro(x,z,h),scasso(x,z)) if x>-215 and z<-680 else _pianoro(x,z,h)
+def fondo(x,z): return 4.5 if x>-142 and z<-688 else FONDO # a est la strada e le case stanno subito dietro il ciglio
+def scasso(x,z): p=Point(x,z); return quota_discesa(_D.project(p))-.6+.9*max(0,p.distance(_D)-6) # attorno alla discesa il pianoro sta sotto la strada
+def pianoro(x,z,h): return min(_pianoro(x,z,h),scasso(x,z)) if x>-132 and z<-680 else _pianoro(x,z,h) # solo dove la discesa attraversa il pianoro: piu' a ovest passa sotto la parete
 def _pianoro(x,z,h): # cima della roccia: la carta sbava, qui il pianoro resta alto attorno alla cava
+    if -212<x<-134 and -703.9<z<-684: h=max(h,162.7) # sopra la discesa la carta sbava: le case stanno sul piano
     k=liscio((-z-700)/8)*liscio((x+232)/8); return max(h,163-1.6*max(0,x+165)-1.0*max(0,-z-754)) if k>.99 else h+(max(h,162.5)-h)*k
 def accorcia(l): # la strada della carta si ferma dove comincia la discesa a piedi
     if l.distance(Point(-140,-698))>4: return l
@@ -35,7 +36,7 @@ def rimodella(H,X0,Z0,S):
             if k<=0: continue
             h=strada(z); da=p.distance(_A); s=_A.project(p); incava=_A.project(Point(A[I0]))+3<s<_A.project(Point(A[I1]))-3
             if ROCCIA.contains(p):
-                if da>FONDO: n=pianoro(x,z,h0)
+                if da>fondo(x,z): n=pianoro(x,z,h0)
                 else: n=CAVA if incava else h
             elif PIT.contains(p) and p.distance(_B)>FONDO: n=CAVA
             elif OVEST.contains(p):

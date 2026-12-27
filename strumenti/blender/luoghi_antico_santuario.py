@@ -4,7 +4,7 @@ import sys,os; QUI=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[QUI
 import numpy as np
 import comune,gravina as GR; from comune import quota,LAV
 from luoghi_base import *
-MAT.update({'rupe':('rupe',7,(1,1,1),.95,0),'cava':('cava',7,(1,1,1),.95,0),'conci':('conci',4,(1,1,1),.88,0),'secco':('secco',3,(1,1,1),.95,0),'gariga':('gariga',5,(1,1,1),1,0),'modanatura':(None,1,(.66,.58,.45),.85,0),'legno':(None,1,(.20,.085,.03),.6,0),'palo':(None,1,(.15,.085,.05),.85,0),'bianco':(None,1,(.82,.82,.80),.6,0),'tetto':(None,1,(.40,.36,.29),.95,0),'bronzo':(None,1,(.10,.075,.04),.45,.7),'foglio':(None,1,(.72,.70,.64),.5,0)})
+MAT.update({'gradini':('gradini',4,(1,1,1),.82,0),'rupe':('rupe',7,(1,1,1),.95,0),'cava':('cava',7,(1,1,1),.95,0),'conci':('conci',4,(1,1,1),.88,0),'secco':('secco',3,(1,1,1),.95,0),'gariga':('gariga',5,(1,1,1),1,0),'modanatura':(None,1,(.66,.58,.45),.85,0),'legno':(None,1,(.20,.085,.03),.6,0),'palo':(None,1,(.15,.085,.05),.85,0),'bianco':(None,1,(.82,.82,.80),.6,0),'tetto':(None,1,(.40,.36,.29),.95,0),'bronzo':(None,1,(.10,.075,.04),.45,.7),'foglio':(None,1,(.72,.70,.64),.5,0)})
 Y0=144.; ORI=(-236.,-735.); PARETI=[]
 _o=np.load(LAV+'dtm.npz'); _H,_X,_Z,_S=_o['H'].astype(float),float(_o['X0']),float(_o['Z0']),float(_o['S'])
 def vecchia(x,z): fx,fz=(x-_X)/_S,(z-_Z)/_S; i,j=int(fx),int(fz); u,w=fx-i,fz-j; return (_H[j,i]*(1-u)+_H[j,i+1]*u)*(1-w)+(_H[j+1,i]*(1-u)+_H[j+1,i+1]*u)*w
@@ -25,7 +25,7 @@ class Linea:
     def vicino(s,x,z): return min((np.hypot(*(s.a(t)-(x,z))),t) for t in np.arange(0,s.L,.25))[1]
 RIGHE=[-1.6,0,.6,1.0,1.06,1.6,2.2,2.26,2.8,2.86,3.4,3.46,4.4,5.4,5.46,6.4,7.4,7.46,8.8,8.86,10,11.2,12.4,13.6,14.8,16,17.2,18.4,19.6,20.8,22,23.2]
 def roccia(B,linea,grotte,alta,liscia,forza,cappello,passo=1.1):
-    """grotte: (t, y0, larghezza, altezza, profondita, arco)"""
+    """grotte: (t, y0, larghezza, altezza, profondita, arco); cappello: metri di pianoro disegnati sopra il ciglio (numero o funzione di t)"""
     L=linea; g=2.6 if B.lod else passo; T=set(np.arange(0,L.L,g).round(2))|{round(L.L,2)}
     if B.lod: grotte=[q for q in grotte if q[2]>1.8]
     for t,y0,w,h,p,ar in grotte: 
@@ -57,10 +57,10 @@ def roccia(B,linea,grotte,alta,liscia,forza,cappello,passo=1.1):
                 # verso giusto: il quadrilatero e' sempre percorso nello stesso senso
                 s=(P[1]-P[0]).cross(V((0,1,0))); B.f(q,m,nn if giro(P,n)>0 else -nn,None,to)
         # il pianoro sopra la roccia
-        an=[0,1.2,3,6,9.5,cappello] if not B.lod else [0,6,cappello]; R0=[a[-1][0]];R1=[b[-1][0]]
+        cap=cappello((t0+t1)/2) if callable(cappello) else cappello; an=[k for k in ((0,1.2,3,6,9.5) if not B.lod else (0,6)) if k<cap]+[cap]; R0=[a[-1][0]];R1=[b[-1][0]]
         for k in an[1:]:
             for R,p,nq in ((R0,p0,n0),(R1,p1,n1)):
-                x,z=p-nq*k; y=(cima(x,z)+.10+.10*rum(x/2,z/2)*(k<9)) if k<cappello else nuova(x,z)-.35; y=min(y,max(cima(x,z),nuova(x,z))+.2) if k<cappello else y; R.append(V((x,y if alta is cima else (GR.CAVA-Y0+.06+(.12*abs(rum(x,z)) if k<cappello else -.3)),z)))
+                x,z=p-nq*k; y=(cima(x,z)+.10+.10*rum(x/2,z/2)*(k<9)) if k<cap else nuova(x,z)-.35; y=min(y,max(cima(x,z),nuova(x,z))+.2) if k<cap else y; R.append(V((x,y if alta is cima else (GR.CAVA-Y0+.06+(.12*abs(rum(x,z)) if k<cap else -.3)),z)))
         for i in range(len(R0)-1): B.f([R0[i],R1[i],R1[i+1],R0[i+1]],'gariga',SU)
 def giro(P,n): return 1 if (P[1]-P[0]).cross(P[3]-P[0] if (P[3]-P[0]).length>1e-6 else SU).dot(n)>0 or True and (P[1]-P[0]).cross(SU).dot(n)>0 else -1
 def muretto(B,P,sotto,alto,larg=.42,m='secco',passo=2.2,urta=True,tappo=True):
@@ -160,6 +160,46 @@ def fronte(B,L,t,y0,w,h,porte=(),arco=0): # muretto di conci che chiude una grot
     if P.n.dot(V((o[0],0,o[1])))<0: P=Facciata(B,tuple(b),tuple(a),y)
     P.muro(h if not arco else [(0,-1),(w,-1)]+[(w/2+w/2*math.cos(pi*i/12),h-arco+arco*math.sin(pi*i/12)) for i in range(13)],'conci',[dict(q,stile=q.get('stile','buio'),prof=.35) for q in porte],sotto=1); a,b=P.p(0,h if not arco else h-arco),P.p(w,h if not arco else h-arco); g=P.n*-1.6
     if not arco: B.quad(a,b,b+g,a+g,'conci',SU)
+def scala(B,C1,C2,pia):
+    """la scala che dal piazzale porta all'anfiteatro (foto dall'alto 2016): prima rampa lungo il fianco della chiesa, pianerottolo sull'angolo, seconda rampa in diagonale dentro la roccia con un riposo a meta'"""
+    a,b=np.array((-229.2,-724.1)),np.array((-219.3,-726.55)); c=np.array((-210.9,-715.6)); LA=1.95; P=.36; Y=lambda p:nuova(*p)
+    y0=max(Y(a),Y(a+(1,0))); n1,n2=14,31; A=(pia+.03-y0)/(n1+n2); d1=(b-a)/np.hypot(*(b-a)); d2=(c-b)/np.hypot(*(c-b)); q=lambda o,d,t,w,y:V((o[0]+d[0]*t+d[1]*w,y,o[1]+d[1]*t-d[0]*w)) # w>0: a sinistra di chi sale (nord-est)
+    L1=np.hypot(*(b-a))-.95; i1=L1-n1*P; T1=lambda k:i1+k*P; L2=np.hypot(*(c-b)); r=1.3; i2=.95; S2=lambda k:i2+k*P+(r if k>=16 else 0); fine=S2(n2)
+    def rampa(o,d,ts,y,w0,w1):
+        for k,t in enumerate(ts):
+            ya,yb=y+k*A,y+(k+1)*A; to=B.rnd.uniform(.93,1.05)
+            if B.lod: continue
+            B.f([q(o,d,t,w0,ya),q(o,d,t,w1,ya),q(o,d,t,w1,yb-.03),q(o,d,t,w0,yb-.03)],'gradini',V((-d[0],0,-d[1])),None,to*.84); B.f([q(o,d,t-.02,w0,yb-.03),q(o,d,t-.02,w1,yb-.03),q(o,d,t-.02,w1,yb),q(o,d,t-.02,w0,yb)],'gradini',V((-d[0],0,-d[1])),None,to*1.04)
+            e=(ts[k+1] if k+1<len(ts) else t+P); B.f([q(o,d,t-.02,w0,yb),q(o,d,t-.02,w1,yb),q(o,d,e,w1,yb),q(o,d,e,w0,yb)],'gradini',SU,None,to)
+        if B.lod: B.f([q(o,d,ts[0],w0,y),q(o,d,ts[0],w1,y),q(o,d,ts[-1]+P,w1,y+len(ts)*A),q(o,d,ts[-1]+P,w0,y+len(ts)*A)],'gradini',SU)
+    h=LA/2; rampa(a,d1,[T1(k) for k in range(n1)],y0,-h,h); ym=y0+n1*A; rampa(b,d2,[S2(k) for k in range(n2)],ym,-h,h)
+    B.f([q(a,d1,L1,h,ym),q(a,d1,L1,-h,ym),V((-219.0,ym,-724.9)),q(b,d2,i2,-h,ym),q(b,d2,i2,h,ym),V((-217.7,ym,-727.9))],'lastre',SU) # pianerottolo
+    B.f([q(b,d2,fine,-h,pia+.03),q(b,d2,fine+2.2,-h,pia+.03),q(b,d2,fine+2.2,h,pia+.03),q(b,d2,fine,h,pia+.03)],'lastre',SU)
+    # pareti dello scavo e muretti di conci: seguono la rampa
+    def lato(o,d,w,t0,t1,alto,verso,sotto=None):
+        n=max(1,round((t1-t0)/1.2)) if not B.lod else 2
+        for k in range(n):
+            u,v=t0+(t1-t0)*k/n,t0+(t1-t0)*(k+1)/n; yy=[alto(t) for t in (u,v)]; g=.16*verso; n0=V((-d[1],0,d[0]))*verso
+            zz=[sotto(t) if sotto else y0-.4 for t in (u,v)]
+            B.f([q(o,d,u,w,zz[0]),q(o,d,v,w,zz[1]),q(o,d,v,w,yy[1]),q(o,d,u,w,yy[0])],'conci',n0); B.f([q(o,d,u,w+2*g,zz[0]),q(o,d,v,w+2*g,zz[1]),q(o,d,v,w+2*g,yy[1]),q(o,d,u,w+2*g,yy[0])],'conci',-n0)
+            B.f([q(o,d,u,w-.03*verso,yy[0]+.06),q(o,d,v,w-.03*verso,yy[1]+.06),q(o,d,v,w+2*g+.03*verso,yy[1]+.06),q(o,d,u,w+2*g+.03*verso,yy[0]+.06)],'modanatura',SU)
+            for ww,s in ((w-.03*verso,1),(w+2*g+.03*verso,-1)): B.f([q(o,d,u,ww,yy[0]-.02),q(o,d,v,ww,yy[1]-.02),q(o,d,v,ww,yy[1]+.06),q(o,d,u,ww,yy[0]+.06)],'modanatura',n0*s)
+            if not B.lod: A_,B_=q(o,d,u,w+g,0),q(o,d,v,w+g,0); PARETI.append([A_.x,A_.z,B_.x,B_.z,.17,min(zz)-.5,max(yy)+.35])
+        for t,s in ((t0,-1),(t1,1)): B.f([q(o,d,t,w,(sotto(t) if sotto else y0-.4)),q(o,d,t,w+2*g,(sotto(t) if sotto else y0-.4)),q(o,d,t,w+2*g,alto(t)+.06),q(o,d,t,w,alto(t)+.06)],'conci',V((d[0]*s,0,d[1]*s)))
+    y1=lambda t:y0+A*min(n1,max(0,(t-i1)/P)); y2=lambda t:ym+A*(max(0,min(16,(t-i2)/P)) if t<S2(16) else min(n2,16+(t-S2(16))/P))
+    lato(a,d1,-h,.2,L1+.55,lambda t:y1(t)+.78,-1)                            # verso il piazzale
+    lato(b,d2,-h,1.35,fine+.2,lambda t:max(pia+.45,y2(t)+.80),-1); lato(b,d2,h,-.35,fine+.2,lambda t:max(pia+.45,y2(t)+.80),1)
+    if not B.lod:
+        for w in (-h+.10,h-.10): # corrimano
+            pt=[q(b,d2,t,w,y2(t)+.92) for t in (i2+.1,S2(15)+P,S2(16),fine)]
+            for p_,q_ in zip(pt,pt[1:]): B.tubo(p_,q_,.022,'ferro',6)
+            for t in (i2+.1,i2+3,S2(15)+P,S2(16),S2(24),fine): B.tubo(q(b,d2,t,w,y2(t)-.05),q(b,d2,t,w,y2(t)+.92),.016,'ferro',5)
+        # si cammina sui gradini: scatole no (la scala e' di sbieco), ci pensa risorse/mondo/suoli.json
+    # sopra lo sperone: terra ed erba, col taglio della scala
+    e=h+.30; bordo=[tuple(C1.a(t)-C1.fuori(t)*.95) for t in np.arange(0,C1.L-.6,1.1)]; fuori_=[(-204.6,-703.4),(-204.6,-714.0),(-209.3,-714.0)]
+    sw=[(lambda p:(p.x,p.z))(q(b,d2,t,-e,0)) for t in (1.35,fine+.1)]; ne=[(lambda p:(p.x,p.z))(q(b,d2,t,e,0)) for t in (fine+.1,-.35)]
+    B.piano(bordo+[sw[0],sw[1],(-209.3,-714.0)]+[(-204.6,-714.0),(-204.6,-703.4)],pia+.04,'gariga',passo=2.4)
+    B.piano([tuple(C2.a(t)-C2.fuori(t)*.95) for t in np.arange(C2.L-.2,.2,-1.3)][::1]+[ne[1],ne[0],(-209.3,ne[0][1]),(-209.3,-749.0)],pia+.04,'gariga',passo=2.4)
 def costruisci(B):
     PARETI.clear() if B.lod==0 else None
     A=smussa([(-229,-557)]+GR.A+[(-258,-822)]); L=Linea(A); Z=lambda x,z:L.vicino(x,z)
@@ -167,19 +207,26 @@ def costruisci(B):
     gr=[(a_[0]-3.9,2.2,3.3,3.2,3.6,.18),(a_[0],2.2,3.3,3.2,4.2,.22),(a_[0]+3.9,2.2,3.3,3.2,3.8,.30),(a_[1],0,5.2,2.8,4.5,.35),(a_[1]+9,0,1.1,2.2,3,.05),(a_[2]-6,0,2.4,2.2,3.5,.4),(a_[2],0,1.2,2.2,2.6,.02),(a_[3],0,1.3,2.2,2.6,.02),(a_[4],0,1.3,2.2,2.6,.02),(a_[5],0,7.4,2.8,5.2,.38),
         (a_[6],1.0,1.0,1.2,1.6,.05),(a_[7],0,2.6,3.4,2.2,.5),(a_[8],1.0,.9,1.2,1.4,.05),(a_[9],0,1.6,2.2,3,.4),(a_[7]-3.2,7.4,1.3,1.4,1.8,.05),(a_[7]-1.2,7.4,1.3,1.4,1.8,.05),(a_[3]+3,5.4,1.2,1.94,1.4,.1)]
     li=lambda t:GR.liscio((t-qa-2)/6)*GR.liscio((qb+9-t)/5)
-    roccia(B,L,gr,cima,li,1.0,15.6)
-    C=Linea(smussa(GR.B)); roccia(B,C,[(9.5,0,6.0,2.8,4.6,.35),(3.2,0,1.2,2.2,2.4,.05)],lambda x,z:GR.CAVA-Y0-.05,lambda t:.55,.5,8.6,1.2)
+    est=lambda t:(lambda p:15.6 if p[0]<-142 or p[1]>-688 else 5.2 if p[1]<-698.4 else 7.6)(L.a(t)) # a est subito dietro il ciglio ci sono strada e case
+    roccia(B,L,gr,cima,li,1.0,est)
+    # sperone fra la chiesa e la discesa: due pareti, in mezzo sale la scala dell'anfiteatro
+    C1,C2=(Linea(P) for P in (smussa(GR.B[:5]),GR.B[5:])); pia=GR.CAVA-Y0; piatto=lambda x,z:pia-.05
+    roccia(B,C1,[(11.5,0,6.0,2.8,4.6,.35),(4.2,0,1.2,2.2,2.4,.05)],piatto,lambda t:.55,.5,1.0,1.2); roccia(B,C2,[],piatto,lambda t:.55,.2,1.0,1.2)
+    scala(B,C1,C2,pia)
     # il gradone ha davanti un muro basso di conci
     if not B.lod:
-        for Li,e,r in ((L,3,.65),(C,2.5,.6)):
+        for Li,e,r in ((L,3,.65),(C1,2.,.5),(C2,2.,.4)):
             n=int(Li.L/e)
-            for i in range(n): p,q=Li.a(Li.L*i/n),Li.a(Li.L*(i+1)/n); o=Li.fuori(Li.L*(i+.5)/n); p,q=p-o*.45,q-o*.45; y=nuova(*(p+o*2)); PARETI.append([p[0],p[1],q[0],q[1],r,y-3,(cima(*(p-o*2)) if Li is L else GR.CAVA-Y0)+1.1])
+            for i in range(n):
+                p,q=Li.a(Li.L*i/n),Li.a(Li.L*(i+1)/n)
+                if Li is L and GR._D.distance(GR.LineString((p,q)))<2.6 and p[0]>-136: continue # qui passa la discesa
+                o=Li.fuori(Li.L*(i+.5)/n); p,q=p-o*.45,q-o*.45; y=nuova(*(p+o*2)); PARETI.append([p[0],p[1],q[0],q[1],r,y-3,(cima(*(p-o*2)) if Li is L else GR.CAVA-Y0)+1.1])
     # chiesa rupestre senza nome: pilastri di conci fra le tre campate, davanti un muro di roccia
     for k in (-1,1):
         t=a_[0]+k*1.95; p,o=L.a(t),L.fuori(t); y=nuova(*(p+o*1.6)); d=np.array([o[1],-o[0]]); T=lambda x,yy,z,p=p,o=o,d=d,y=y:V((p[0]+d[0]*x+o[0]*z,y+yy,p[1]+d[1]*x+o[1]*z)); B.scatola(-.34,.34,2.1,5.5,-.9,.42,'conci',.02,T=T)
     fronte(B,L,a_[7],0,2.7,3.5,[dict(u=1.0,v=0,w=.85,h=1.9),dict(u=2.05,v=1.0,w=.5,h=.55),dict(u=1.35,v=2.35,w=.6,h=.5)],1.3)
     for t in (a_[2],a_[3],a_[4]): fronte(B,L,t,0,2.6,2.75,[dict(u=1.3,v=0,w=1.0,h=2.05,stile='porta',m1='legno')])
-    p=[C.a(t)+C.fuori(t)*1.5 for t in (14.5,18,22,25.5)]; muretto(B,[tuple(q) for q in p],.6,2.3,.4,'conci',tappo=True)
+    p=[C1.a(t)+C1.fuori(t)*1.6 for t in (6.5,9.5,13.5,17.5)]; muretto(B,[tuple(q) for q in p],.6,2.3,.4,'conci',tappo=True)
     W=GR.W; muretto(B,W[1:8]+[(-233.6,-694)],3.2,.78,.45)
     muretto(B,[(-234.3,-698.5)]+W[9:16],4.2,.16,.6,urta=False); staccionata(B,[(-233.9,-694.5),(-234.6,-698.5)]+W[9:13]+[(-250.6,-746)])
     p,q=L.a(a_[5]-4.4)+L.fuori(a_[5]-4.4)*1.3,L.a(a_[5]+4.4)+L.fuori(a_[5]+4.4)*1.3; muretto(B,[tuple(p),tuple(q)],.4,.5,.35,'conci',urta=False); staccionata(B,[tuple(p),tuple(q)])
@@ -212,6 +259,7 @@ def main():
     ex=dict(quota=Y0-100,fronte=-1.9,nota='mondo, y=0 al piazzale'); IMP=[[-236.8,-748],[-249.6,-750],[-248.6,-728],[-247.4,-713.5],[-240,-708.5],[-226.4,-709.6],[-225.4,-693.6],[-219.6,-693.6],[-217.6,-709.8],[-217.6,-740],[-224,-747],[-229,-748]]
     import luoghi_base as LB; dump=LB.json.dump
     def scrivi(luogo,meta,vero=LB.scrivi): meta['pareti']=[[round(float(v),2) for v in p] for p in PARETI]; vero(luogo,meta)
+    LB.occlusione=LB.occlusione_fine # la roccia a facce non si macchia di triangoli scuri
     LB.scrivi=scrivi; produci('antico_santuario',costruisci,ORI,0,IMP,None,lung=6.,extra=ex)
     PARTE='via'; ORI=(-238.,-628.); produci('via_antico_santuario',costruisci,ORI,0,[],None,lung=6.,extra=dict(ex,nota='parete e muretti della strada, y=0 al piazzale'))
 main()
