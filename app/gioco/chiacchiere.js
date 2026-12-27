@@ -39,5 +39,5 @@ export async function creaChiacchiere(G) {
       } catch (e) { console.warn('chiacchiera', e.message); return null; } finally { I.silenzio--; occupato = false; ora = null; if (sc && !p.morto) sc.t = .2; } },
     aggiorna(dt) { if ((t -= dt) > 0) return; t = .2; ora = null; if (!libero()) return; const P = G.giocatore; if (Math.hypot(P.vel?.x || 0, P.vel?.z || 0) > 3.4) return; let m = 2.1; for (const p of G.gente?.M?.tutti || []) { const d = Math.hypot(p.pos.x - P.pos.x, p.pos.z - P.pos.z); if (d < m && Math.abs(p.pos.y - P.pos.y) < 1.5 && adatto(p)) { m = d; ora = p; } } },
     via() { togli(); } };
-  const togli = I.metti({ get x() { return ora?.pos.x ?? 1e9; }, get z() { return ora?.pos.z ?? 1e9; }, r: 2.3, dopo: 3, testo: 'Fai due chiacchiere', quando: () => !!ora && libero(), fa: () => { C.con(ora); } }); return C;
+  const togli = I.metti({ get x() { return ora?.pos.x ?? 1e9; }, get z() { return ora?.pos.z ?? 1e9; }, r: 2.3, /* di solito viene dopo porte e favori; se la missione chiede proprio di parlare con la gente, viene prima di tutto */ get dopo() { return G.missioni?.regia?.vuoleGente ? -2 : 3; }, testo: 'Fai due chiacchiere', quando: () => !!ora && libero(), fa: () => { C.con(ora); } }); return C;
 }
