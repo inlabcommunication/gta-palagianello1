@@ -67,7 +67,7 @@ SCH=json.loads(subprocess.run(['node',os.path.join(os.path.dirname(os.path.abspa
 for s in SUO:
     b=s.get('base'); 
     if not b: continue
-    if b not in EX: raise SystemExit('base sconosciuta: '+b)
+    if b not in EX and b not in('natura','terra','campo','orto','sterrato','ghiaia','erba_secca'): raise SystemExit('base sconosciuta: '+b) # quelle di campagna non hanno cordoli ne' corsie: tolgono solo quel che c'era, il colore lo mette la voce stessa
     for k in EX: EX[k]=uni(EX[k],s['g']) if k==b else dif(EX[k],s['g'])
 RIF=unary_union(list(EX.values())) # dove comandano le foto
 guidT=uni(dif(guidT,RIF),dif(uni(EX['asfalto'],EX['basole']),BU)); asf=uni(dif(asf,RIF),dif(EX['asfalto'],BU)); bas=uni(dif(bas,RIF),dif(EX['basole'],BU)); piazze=uni(dif(piazze,RIF),EX['piazza']); posti=dif(posti,RIF)

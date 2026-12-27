@@ -20,13 +20,13 @@ export default {
     // il muretto rosa della rampa con la ringhiera sopra e il pilastrino
     { tipo: 'intonaco', h: 1.05, p: [[-368.2, -4.8], [-368.1, -7.2]], tinta: ROSA, sporco: .2 }, { tipo: 'ruggine', sopra: 1.05, p: [[-368.2, -4.8], [-368.1, -7.2]] },
     // la villetta col tetto rosso: muretto bianco a conci, pilastri con la palla, cancelletto e ringhiera di ferro scuro
-    ...[[[-370.4, -7.2], [-367, -7.6], [-365, -10.4], [-365.2, -12.1]], [[-366.3, -14.2], [-366.7, -17], [-367.6, -20], [-368.4, -22.2]]].flatMap((p, i) => [{ tipo: 'intonaco', h: i ? .7 : .8, p, tinta: '#f6f2ea', cappello: 'pietra', tcappello: '#f3efe6', sporco: .1 }, { tipo: 'fumo', sopra: i ? .7 : .8, p }]),
+    ...[[[-370.4, -7.2], [-367, -7.6], [-366, -10.2], [-366.3, -12.1]], [[-366.3, -14.2], [-366.7, -17], [-367.6, -20], [-368.4, -22.2]]].flatMap((p, i) => [{ tipo: 'intonaco', h: i ? .7 : .8, p, tinta: '#f6f2ea', cappello: 'pietra', tcappello: '#f3efe6', sporco: .1 }, { tipo: 'fumo', sopra: i ? .7 : .8, p }]),
     ...[[-365.3, -12.3], [-366.2, -14]].map(([x, z]) => ({ tipo: 'intonaco', h: 1.95, p: [[x, z], [x - .1, z - .2]], tinta: '#f6f2ea', cappello: 'pietra', tcappello: '#d8d0c2', sporco: .1 })),
     { tipo: 'scura', p: [[-365.5, -12.6], [-366.1, -13.8]] }, { tipo: 'ruggine', p: [[-368.3, -3.4], [-368.2, -4.7]] },
     // foto 95: il muretto di pietra chiara lungo lo steccato del piazzale
     { tipo: 'secco', h: .6, p: [[-249, -721.5], [-249.6, -731], [-250.2, -744.6]], tinta: '#ffffff', sporco: .1, cappello: 'pietra', tcappello: '#e3dac8' },
     // foto 17: a destra il muretto di pietra incerta che scende col vialetto, dietro la siepe del palazzo bianco
-    { tipo: 'secco', h: 1, p: [[-328.6, -59.8], [-325.2, -63.4], [-321.6, -66.4]], tinta: '#ffffff', sporco: .1, cappello: 'pietra', tcappello: '#cfc9bd' },
+    { tipo: 'secco', h: 1, p: [[-328, -60.6], [-325, -63.8], [-321.6, -66.4]], tinta: '#ffffff', sporco: .1, cappello: 'pietra', tcappello: '#cfc9bd' },
     { tipo: 'siepe', h: 2.7, p: [[-324, -66.8], [-318.6, -70.6], [-314.6, -71.6]] },
   ],
     alberi: [

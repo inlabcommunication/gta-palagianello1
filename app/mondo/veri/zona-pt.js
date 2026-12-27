@@ -63,6 +63,7 @@ export default {
     { base: 'marciapiede', tipo: 'cemento', p: [[-340.3, 88.6], [-329.2, 88], [-329.4, 96], [-330.4, 107], [-331.2, 114.6], [-334.6, 115.2], [-338.4, 106], [-340.8, 94]], su: ['natura', 'marciapiede', 'prato', 'terra', 'campo', 'orto', 'sterrato', 'cemento'] },
     { base: 'prato', tipo: 'terra', tinta: '#b9977a', p: [[-338.9, 89.8], [-330.4, 89.2], [-330.8, 97], [-331.8, 107], [-332.4, 113], [-334, 113.4], [-337.2, 105.6], [-339.5, 94]], su: ['natura', 'marciapiede', 'prato', 'terra', 'campo', 'orto', 'sterrato', 'cemento'] },
     { base: 'marciapiede', tipo: 'marciapiede', tinta: '#dcd6c8', p: [[-318.4, 106.4], [-307.3, 107], [-307, 104.4], [-287.4, 105.6], [-287.2, 109.2], [-307.4, 110.6], [-318.6, 112]], su: ['natura', 'marciapiede', 'prato', 'terra', 'campo', 'orto', 'sterrato', 'cemento'] },
+    { base: 'marciapiede', tipo: 'cemento', p: [[-300.4, 82], [-286, 82.6], [-286, 88], [-298.8, 87.3]] },
     { base: 'prato', tipo: 'erba_secca', p: [[-318, 107.6], [-309.8, 108], [-309.6, 110], [-318.2, 111]] }
   ],
   recinti: [
