@@ -1,5 +1,5 @@
 // Attrezzi comuni ai capitoli (capitoli.js e capitoli-vita.js): le auto della storia, la persona speciale, gesti e giri a piedi.
-import { posto, puntoLibero } from './luoghi.js';
+import { percorsoPiedi, posto, puntoLibero } from './luoghi.js';
 const BLU = '#0d3f8f';
 /** l'auto di Nico e' il Maggiolino cabrio, sempre quello: si usa quello che c'e' gia' in paese (garage.js), portato qui se e' lontano */
 export async function autoNico(S, dove) { const p = posto(S.G, dove), L = S.G.veicoli.tutti.filter(v => v.nome === 'maggiolina' && !v.morta), v = L.find(v => v === S.P.auto || v.danni < .7 && Math.hypot(v.pos.x - p.x, v.pos.z - p.z) < 60); if (v) { await v.pronta; return v; } for (const w of L) if (!w.occupante) w.via(); const n = await S.auto('nico', 'maggiolina', dove, { mia: true, tinta: '#a80c12' }); n.simbolo = true; return n; }
@@ -9,6 +9,8 @@ export async function autoBlu(S, dove) { const tue = S.G.veicoli.tutti.find(v =>
 export const speciale = S => S.G.stato.amica || S.mem.festeggiata || 'Giulia', lei = n => n !== 'Luca', /** desinenza per la persona speciale */ oa = n => (lei(n) ? 'a' : 'o');
 /** un punto libero a meta' strada fra due luoghi (k = quanto vicino al secondo) */
 export const presso = (G, l, m, k) => { const a = posto(G, l), b = posto(G, m), x = a.x + (b.x - a.x) * k, z = a.z + (b.z - a.z) * k; return puntoLibero(G, x, z) || { x, z }; };
+/** n punti lungo il marciapiede che va da un luogo a un altro: una traccia da seguire a piedi */
+export const sentiero = (S, l, m, n) => { const a = posto(S.G, l), b = posto(S.G, m), P = percorsoPiedi(S.G, a, b), T = [0]; for (let i = 1; i < P.length; i++) T.push(T[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); return Array.from({ length: n }, (_, k) => { const d = T[T.length - 1] * (k + .35) / (n + .2); let i = 1; while (i < T.length - 1 && T[i] < d) i++; const t = (d - T[i - 1]) / Math.max(.01, T[i] - T[i - 1]), x = P[i - 1][0] + (P[i][0] - P[i - 1][0]) * t, z = P[i - 1][1] + (P[i][1] - P[i - 1][1]) * t; return puntoLibero(S.G, x, z) || { x, z }; }); };
 /** un punto davanti alla porta di un luogo: u = di lato, w = verso la strada */
 export const davanti = (G, l, u, w) => { const p = posto(G, l), q = p.porta || { x: p.x, z: p.z, r: p.r + Math.PI }, x = q.x + Math.cos(q.r) * u + Math.sin(q.r) * w, z = q.z - Math.sin(q.r) * u + Math.cos(q.r) * w; return puntoLibero(G, x, z) || { x, z }; };
 /** un gesto del giocatore, che dura qualche secondo */

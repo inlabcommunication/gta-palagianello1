@@ -50,7 +50,7 @@ export function ultimaVolta(v = leggi()) { if (!v?.ultimo) return null; const d 
 export const cancella = () => { try { localStorage.removeItem(CHIAVE); } catch { } };
 export const opzioni = () => ogg(legge(OPZIONI)); export const scriviOpzioni = o => scrive(OPZIONI, { ...opzioni(), ...o });
 /** da dove si riparte: chi ha salvato si sveglia davanti a casa, chi comincia arriva in piazza della locomotiva */
-export function partenza(G, s) { if (s?.ultimo || s?.missione > 0) { const m = posto(G, 'casa'); return { x: m.x, z: m.z, r: m.r + Math.PI }; } const p = posto(G, 'arrivo'); return { x: p.x, z: p.z, r: p.r }; }
+export function partenza(G, s) { if (s?.ultimo || s?.missione > 0) { const m = posto(G, s.memoria?.letto === 'stanza' && s.affitto ? 'stanza' : 'casa'); return { x: m.x, z: m.z, r: m.r + Math.PI }; } const p = posto(G, 'arrivo'); return { x: p.x, z: p.z, r: p.r }; }
 /** rimette al loro posto le auto salvate, una volta sola. I punti dei salvataggi vecchi si controllano: se dentro un muro, si va nel parcheggio della Masseria */
 export function rimettiAuto(G) {
   const s = G.stato; if (!s || (s.ospite && !G.riprende) || G.autoRimesse === s) return []; G.autoRimesse = s; const fatte = [], M = G.citta.posti.masseria, liberi = (M?.m.parcheggi || []).map(([x, z, r]) => { const [a, b] = M.W(x, z); return { x: a, z: b, r }; });
