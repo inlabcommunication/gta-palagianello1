@@ -28,18 +28,18 @@ def ramo_conifera(W, H, seme, tinte, passo, ang, ago, spesso, arcua, fitto=1.0):
     return T
 
 def aghi_aleppo(S, seme):
-    """rametti che finiscono in ciuffi di aghi sottili, con l'aria in mezzo: l'orlo della chioma resta sfrangiato, non a foglie larghe"""
-    r = random.Random(seme); T = Image.new('RGBA', (S, S)); d = ImageDraw.Draw(T); c = S / 2; base = (c, S * .72); punte = []
-    for i in range(130): # ciuffi piccoli: prima quelli dietro, scuri
-        a = r.uniform(-1.9, 1.9); q = (.12 + .88 * r.random() ** .55) * S * .43 * (.78 + .22 * math.sin(a * 5 + 1)); punte.append((c + math.sin(a) * q, S * .53 - math.cos(a) * q, a, i / 129))
-    for i_, (x, y, a, k) in enumerate(punte):
-        kk = .42 + .58 * k; mx, my = (x + base[0]) / 2 + r.uniform(-.05, .05) * S, (y + base[1]) / 2 + .05 * S; p0 = base
-        if i_ % 9 == 0:
-            for t in (.25, .5, .75, 1): nx = (1 - t) ** 2 * base[0] + 2 * t * (1 - t) * mx + t * t * x; ny = (1 - t) ** 2 * base[1] + 2 * t * (1 - t) * my + t * t * y; d.line([p0, (nx, ny)], fill=sc((92, 80, 50), kk) + (255,), width=5); p0 = (nx, ny)
-        col = var(r.choice([(104, 126, 48), (122, 140, 56), (142, 156, 70), (88, 112, 42)]), r, .12); R = S * r.uniform(.05, .08)
-        for j in range(34):
-            b = a + r.gauss(0, 1.0); l = R * r.uniform(.6, 1.1); e = r.uniform(0, .3) * R; X, Y = x - math.sin(a) * e, y + math.cos(a) * e; h = math.cos(b - a) * .5 + .5
-            d.line([(X, Y), (X + math.sin(b) * l, Y - math.cos(b) * l)], fill=sc(col, kk * (.66 + .5 * h) * r.uniform(.82, 1.18)) + (255,), width=4)
+    """nuvoletta di ciuffi di aghi sottili: fitta nel mezzo, rada e sfrangiata sull'orlo, mai foglie larghe"""
+    r = random.Random(seme); T = Image.new('RGBA', (S, S)); d = ImageDraw.Draw(T); c = S / 2; base = (c, S * .62); N = 210; punte = []
+    for i in range(N): # nel mezzo fitti, sull'orlo pochi e staccati
+        orlo = i % 5 == 0; a = (i * 2.39996) % (2 * math.pi) - math.pi; q = (r.uniform(.29, .43) if orlo else r.random() ** .5 * .33) * S; punte.append((c + math.sin(a) * q, S * .5 - math.cos(a) * q * .95, orlo))
+    r.shuffle(punte)
+    for i, (x, y, orlo) in enumerate(punte):
+        k = i / (N - 1); a = math.atan2(x - base[0], base[1] - y); kk = .72 + .28 * k
+        if orlo or i % 22 == 0: d.line([base, ((x + base[0]) / 2 + r.uniform(-.03, .03) * S, (y + base[1]) / 2 + .02 * S), (x, y)], fill=sc((98, 84, 58), .6 + .4 * k) + (255,), width=5)
+        col = var(r.choice([(98, 114, 66), (110, 126, 74), (124, 138, 86), (88, 104, 60)]), r, .09); R = S * (r.uniform(.055, .078) if orlo else r.uniform(.04, .06))
+        for n in range(15 if orlo else 20):
+            b = a + r.gauss(0, .8); l = R * r.uniform(.65, 1.15); h = math.cos(b - a) * .5 + .5
+            d.line([(x, y), (x + math.sin(b) * l, y - math.cos(b) * l)], fill=sc(col, kk * (.8 + .32 * h) * r.uniform(.86, 1.14)) + (255,), width=5 if orlo else 4)
     return T
 
 def salice(S, seme):

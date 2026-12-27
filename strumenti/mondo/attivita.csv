@@ -4,22 +4,22 @@ PAPAYA;RISTORANTE PIZZERIA;ristorante;Via Gaetano Salvemini;36;50.4 146;1
 DIPAR;MARKET;supermercato;Via Fratelli Bandiera;;-32 114;1
 LA STREGA;RISTORANTE PIZZERIA;ristorante;Via Fratelli Bandiera;61;-38 134;1
 ESEDRA BISTROT;BISTROT PIZZERIA;ristorante;Via Tommaso Fiore;;231 -249;1
-IL GRIGLIATOR;BRACERIA;ristorante;Via Galileo Galilei;2;-350 105;1
+IL GRIGLIATOR;BRACERIA;ristorante;Via Galileo Galilei;2;-349 94;1
 BRACERIA U MASSAFRES;BRACERIA;ristorante;Piazza Lorenzo Greco;;-130 5;1
 PIZZERIA IL QUADRIFOGLIO;PIZZERIA TRATTORIA;pizzeria;Via dello Sport;12;51 -51;1
 GIGANTE D'ITALIA;FOCACCERIA PIZZERIA;pizzeria;Via Fratelli Cairoli;70;-85 -65;1
-LA BOTTEGA DELLA PIZZA;PIZZERIA;pizzeria;Piazza Vittorio Emanuele II;9;-229 -252;1
+LA BOTTEGA DELLA PIZZA;PIZZERIA;pizzeria;Piazza Vittorio Emanuele II;9;-226.6 -251;1
 L'ISOLA VERDE;PIZZERIA;pizzeria;Via Giovanni Paisiello;28;-36 -263;1
 AL POSTO GIUSTO;PIZZERIA DA ASPORTO;pizzeria;Corso Antonio Gramsci;36;-199 -108;1
-HAPPY BURGER;HAMBURGERIA;pizzeria;Corso Repubblica;10;-214 -249;1
-ALEPH CAFFÈ;BAR;bar;Piazza Vittorio Emanuele II;6;-226 -246;1
+HAPPY BURGER;HAMBURGERIA;pizzeria;Corso Repubblica;10;-213 -254.7;1
+ALEPH CAFFÈ;BAR;bar;Piazza Vittorio Emanuele II;6;-225.9 -245.6;1
 AMARCORD CAFFÈ;BAR;bar;Piazza Lorenzo Greco;5;-144 60;1
 BAR GELATERIA FORTUNATO;BAR GELATERIA;bar;Via Giuseppe Garibaldi;33;-121 -343;1
 BAR NAMÌ;BAR;bar;Via Roma;28;19 -234;1
 CHIOCCIOLA CAFFÈ;BAR;bar;Corso Antonio Gramsci;131;-93 291;1
 CIN CIN;BAR;bar;Corso Antonio Gramsci;8;-217 -188;1
 FASHION CAFÈ;CAFFETTERIA;bar;Via Roma;16;;
-LA VENEZIANA;PASTICCERIA;bar;Piazza Vittorio Emanuele II;2;-222 -231;1
+LA VENEZIANA;PASTICCERIA;bar;Piazza Vittorio Emanuele II;2;-223.6 -230.3;1
 AL DISCOUNT;SUPERMERCATO;supermercato;Via Giuseppe Garibaldi;65;-119 -414;1
 BRIÓ DISCOUNT;SUPERMERCATO;supermercato;Corso Antonio Gramsci;160;-133 213;1
 DOK;SUPERMERCATO;supermercato;Via Giacomo Matteotti;;-136 -132;
@@ -48,20 +48,20 @@ FUORI DI FESTA;CARTOLERIA;negozio;Piazza Vittorio Emanuele II;18;-224 -282;1
 CARTOLERIA EFATA;CARTOLERIA;negozio;Corso Antonio Gramsci;72;-158 22;
 COPIA & INCOLLA;CARTOLERIA;negozio;Via Giacomo Matteotti;29;-128 -153;1
 EDICOLA;EDICOLA;edicola;Via Giuseppe Garibaldi;2;-116.4 -252;
-ANTICA TABACCHERIA;TABACCHI;tabacchi;Via Mottola;28/30;;
+ANTICA TABACCHERIA;TABACCHI;tabacchi;Via Mottola;28/30;-139.3 -325.9;1
 TABACCHI N. 1;TABACCHI;tabacchi;Corso Antonio Gramsci;122;-147 121;1
 DI PIERRO;TABACCHI BAR;tabacchi;Corso Antonio Gramsci;21;;
 MURGIANO;FIORAIO;fiori;Corso Antonio Gramsci;16;;
 MONDO CASA;DETERSIVI;negozio;Corso Antonio Gramsci;67;-156 5;1
 ROAN ELETTRONICA;ELETTRONICA;negozio;Piazza Lorenzo Greco;6;-130 50;
-TECNO POINT;ELETTRONICA;negozio;Via Roma;13;-111 -244;1
-SPEED BIKE;BICICLETTE;negozio;Corso Repubblica;21;-217 -326;1
+TECNO POINT;ELETTRONICA;negozio;Via Roma;13;-115.4 -245.3;1
+SPEED BIKE;BICICLETTE;negozio;Corso Repubblica;21;-216.4 -327.7;1
 STILCASA ARREDAMENTI;ARREDAMENTO;arredo;Via Roma;;208 -232;
 TAPPEZZERIA DA ANTONIO;TAPPEZZERIA;negozio;Via Fratelli Cairoli;80;-40 -73;1
 CARAGNANO;PARRUCCHIERE;capelli;Via Burrone;5;;
 SP PARRUCCHIERI;PARRUCCHIERE;capelli;Via Giuseppe Garibaldi;22;;
 STILE R;PARRUCCHIERE;capelli;Via Alessandro Manzoni;10;-131 -106;1
-RED BARBER;BARBIERE;capelli;Via Regina Margherita;41;;
+RED BARBER;BARBIERE;capelli;Via Regina Margherita;41;-227.9 2.5;1
 SUI GENERIS;BARBIERE;capelli;Via Mottola;23;;
 NEW LINE;ESTETICA CORPO;capelli;Via Vito Sansonetti;18;151 -362;1
 ENJOY FITNESS;PALESTRA;palestra;Via dello Sport;;150 -45;
@@ -92,5 +92,5 @@ GROTTA IMPERIALE;HOTEL;alloggio;Via Antico Santuario;5;;
 AUTOSCUOLA DIVISIONE M;AUTOSCUOLA;studio;Via Fratelli Bandiera;43;-24 96;1
 OTTICA DETTOLI;OTTICA;negozio;Corso Antonio Gramsci;141;-92 309;1
 MARINUZZI;CASEIFICIO;caseificio;Via Alessandro Manzoni;;-94.5 27.3;1
-SALA GIOCHI;BILIARDO E FLIPPER;giochi;Corso Repubblica;;-212.3 -242.9;1
+SALA GIOCHI;BILIARDO E FLIPPER;giochi;Corso Repubblica;;-213.3 -241.2;1
 INVICTUS;PALESTRA;palestra;Via Luigi Settembrini;9;-172.5 -260;1

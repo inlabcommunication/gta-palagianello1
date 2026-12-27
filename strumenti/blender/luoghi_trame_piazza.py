@@ -45,6 +45,16 @@ for i,(a,b,e) in enumerate(C):
     for j in range(24):
         w=j*math.pi/12; d.line((x+math.cos(w)*g*.24,y+math.sin(w)*g*.24,x+math.cos(w)*g*.97,y+math.sin(w)*g*.97),fill=b,width=int(1.6*k)); q=g*.93; d.ellipse((x+math.cos(w+.13)*q-4*k,y+math.sin(w+.13)*q-4*k,x+math.cos(w+.13)*q+4*k,y+math.sin(w+.13)*q+4*k),fill=b)
 for i,t in enumerate(('#e2a92b','#2c4f9e','#c22a30','#2f8f86','#e8e0cc','#d0406a')): d.rectangle((i*40*k,400*k,(i*40+40)*k,440*k),fill=t)   # tinte dei fiocchi
+# il barbiere di Via Sansonetti (foto 5): nome a pennarello sul vetro sopra la porta, striscia di vetro colorato di lato
+d.rectangle((256*k,256*k,512*k,320*k),fill=(104,124,128))
+f=ImageFont.truetype('/usr/share/fonts/truetype/freefont/FreeSansBold.ttf',50*k); X=268*k; L=232*k/9
+for i,t in enumerate('BARBERUDE'):
+    b=Image.new('L',(60*k,70*k),0); ImageDraw.Draw(b).text((30*k,35*k),t,font=f,fill=255,anchor='mm',stroke_width=int(1.2*k)); b=b.resize((int(48*k),int(76*k))).rotate((-5,4,-3,6,-4,3,-6,4,-3)[i],resample=Image.BICUBIC); im.paste((14,16,20),(int(X+(i+.5)*L-b.width/2),int((288+(-2,2,0,3,-2,1,-3,2,0)[i])*k-b.height/2)),b)
+V=((0,(92,196,96)),(.40,(150,205,80)),(.52,(214,214,92)),(.60,(40,110,120)),(.80,(34,96,160)),(.90,(40,150,90)),(1,(70,190,70)))
+for y in range(330*k,512*k):
+    q=(y/k-330)/182
+    for (q0,c0),(q1,c1) in zip(V,V[1:]):
+        if q0<=q<=q1: g=(q-q0)/(q1-q0); d.line((256*k,y,288*k,y),fill=tuple(int(m+(n-m)*g) for m,n in zip(c0,c1))); break
 im.resize((512,512),Image.LANCZOS).save(O+'scritta_porta_orologio_c.png')
 L=['roccia'] if 0 else ['concio','castel','muraglia','calce','scritta_chiesa_madre','scritta_porta_orologio']; s=Image.new('RGB',(6*300,600))
 for i,n in enumerate(L):

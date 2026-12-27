@@ -6,21 +6,23 @@ export default {
     // il gradino chiaro su cui poggia la veranda del Fashion Cafe'
     { base: 'marciapiede', tipo: 'lastre', tinta: '#e9dcc6', p: [[-91.8, -240.4], [-89.4, -240.4], [-89.4, -234.7], [-85, -234.4], [-85, -233], [-91.8, -233.3]] },
   ],
-  via: { oggetti: [[[-227.4, -263], [-214.6, -263], [-214.6, -243.4], [-227.4, -243.4]], [[-105, -246], [-98.5, -246], [-98.5, -239.5], [-105, -239.5]], [[-193, -227], [-174, -227], [-174, -221], [-193, -221]]] },
+  via: { oggetti: [[[-227.4, -270], [-214.6, -270], [-214.6, -243.4], [-227.4, -243.4]], [[-105, -246], [-98.5, -246], [-98.5, -239.5], [-105, -239.5]], [[-193, -227], [-174, -227], [-174, -221], [-193, -221]]] },
   oggetti: [
-    // inizio di Corso Repubblica: i tavolini dell'Aleph, tutti davanti alla sua vetrina: la pergola bianca contro la casa, tavoli neri e sedie ocra verso il corso, vasi coi banani, barile; la Sala Slot e la pizzeria restano libere
-    ['pergola_bianca', -223.9, -248.3, 98],
-    ...[-247.2, -249.4].flatMap((z, i) => [...lungo(-224.6 + i * .3, z, 'tavolo_nero', 'sedia_bianca'), ...lungo(-222.9 + i * .3, z, 'tavolo_nero', 'sedia_ocra')]),
-    ...[-246.2, -249.6].flatMap(z => lungo(-220.6, z, 'tavolo_nero', 'sedia_ocra')),
-    ['tavolo_alto_nero', -220.6, -252, 0], ['sgabello_nero', -220.6, -251.4, 0], ['sgabello_nero', -220.6, -252.6, 0],
-    ['vaso_bianco_grande', -220.8, -244.6, 0], ['vaso_nero_alto', -220.6, -247.9, 0], ['vaso_bianco_grande', -220.9, -253.6, 0], ['barile_nero', -221, -250.8, 0],
-    ['lampione_tre_lanterne', -221.5, -247.6, 0], ['lampione_tre_lanterne', -221.5, -261.6, 0],
+    // inizio di Corso Repubblica (foto 8, 9, 6706): due pergole bianche contro le case dell'Aleph coi tavolini chiari sotto, tavoli neri e sedie ocra verso il corso, vasi antracite, vaso bianco col banano, bidone nero
+    ['pergola_bianca', -225.2, -246.4, 98], ['pergola_bianca', -225.8, -250.7, 98],
+    ...[[-225.2, -243.3], [-224.7, -248.2], [-226, -251.4]].flatMap(([x, z]) => lungo(x, z, 'tavolino_bar', 'sedia_bianca')),
+    ...[[-222.1, -247.2], [-221, -249.7], [-221.4, -252.3], [-219.6, -251.4], [-219.4, -254], [-221.3, -255], [-219.3, -256.6]].flatMap(([x, z]) => lungo(x, z, 'tavolo_nero', 'sedia_ocra')),
+    ['tavolo_alto_nero', -222.5, -244.7, 0], ['sgabello_nero', -223.1, -244.5, 0], ['sgabello_nero', -221.9, -244.5, 0],
+    ['vaso_nero_alto', -219.4, -245, 0], ['vaso_bianco_grande', -218.2, -245.8, 0], ['barile_nero', -217.8, -246.8, 0], ['vaso_nero_alto', -217.7, -247.7, 0], ['vaso_nero_alto', -218.1, -258.6, 0], ['vaso_cactus', -223.2, -249.1, 0],
+    ['lampione_tre_lanterne', -220.6, -246.2, 0], ['lampione_tre_lanterne', -221.7, -233, 0],
+    // palline a gettoni accanto alla sala slot
+    ['distributore_palline', -225.4, -239.7, 98], ['distributore_palline', -225.5, -240.2, 98],
     // davanti al Mixo': pedana col telaio bruno, lampione a tre lanterne; all'angolo le palline e la macchinina a gettoni
-    ['gazebo_bruno', -181, -223.9, 0], ['vaso_nero_alto', -185.3, -224.8, 0], ['vaso_nero_alto', -176.7, -224.8, 0], ['lampione_tre_lanterne', -190.6, -225.4, 0],
+    ['gazebo_bruno', -182.4, -224.4, 0], ['gazebo_bruno', -174.9, -224.3, 0], ['vaso_nero_alto', -187, -225.4, 0], ['vaso_nero_alto', -183.9, -226.2, 0], ['vaso_nero_alto', -178.6, -226, 0], ['vaso_nero_alto', -170.4, -225.4, 0], ['sedia_bianca', -185, -222.6, 0], ['sedia_bianca', -184.2, -222.5, 20], ['lampione_tre_lanterne', -188.2, -225.2, 0], ['lampione_tre_lanterne', -185.8, -235.2, 0], ['lampione_tre_lanterne', -173.4, -235.2, 0],
     ['distributore_palline', -190.9, -236.9, 180], ['distributore_palline', -190.3, -236.9, 180], ['macchinina_gettoni', -188.2, -236.6, 95],
     // Fashion Cafe': la veranda sull'angolo (origine nello spigolo della casa); di la' da Via Tateo il prato finto coi tavoli bianchi
     ['veranda_fashion', -89.74, -234.55, 182.6], ['tappeto_verde', -101.6, -241.4, 0], ['ombrellone_grande', -101.6, -241.4, 0], ...lungo(-102.9, -241.4, 'tavolo_tondo', 'sedia_bianca'), ...lungo(-100.3, -241.4, 'tavolo_tondo', 'sedia_bianca'),
     ['veranda_nami', 20, -232.02, 183.3],
   ],
-  alberi: [['banano', -220.8, -244.6, .62], ['banano', -220.9, -253.6, .55]],
+  alberi: [['banano', -218.2, -245.8, 1], ['banano', -218.1, -258.6, .7], ['cespuglio2', -219.4, -245, .55], ['leccio', -222.6, -260.6, 1.3], ['leccio2', -223.4, -267.5, 1.35]],
 };
