@@ -21,7 +21,7 @@ export default {
     ['gazebo_bruno', -182.4, -224.4, 0], ['gazebo_bruno', -174.9, -224.3, 0], ['vaso_nero_alto', -187, -225.4, 0], ['vaso_nero_alto', -183.9, -226.2, 0], ['vaso_nero_alto', -178.6, -226, 0], ['vaso_nero_alto', -170.4, -225.4, 0], ['sedia_bianca', -185, -222.6, 0], ['sedia_bianca', -184.2, -222.5, 20], ['lampione_tre_lanterne', -188.2, -225.2, 0], ['lampione_tre_lanterne', -185.8, -235.2, 0], ['lampione_tre_lanterne', -173.4, -235.2, 0],
     ['distributore_palline', -190.9, -236.9, 180], ['distributore_palline', -190.3, -236.9, 180], ['macchinina_gettoni', -188.2, -236.6, 95],
     // Fashion Cafe': la veranda sull'angolo (origine nello spigolo della casa); subito accanto, su Via Tateo e dallo stesso lato del bar, il prato finto coi tavoli bianchi e l'ombrellone (foto di Via Roma)
-    ['veranda_fashion', -89.74, -234.55, 182.6], ...[['tappeto_verde', -91.3, -243.5, 90], ['ombrellone_grande', -91.3, -243.5, 0], ...largo(-91.3, -242.3, 'tavolo_tondo', 'sedia_bianca'), ...largo(-91.3, -244.7, 'tavolo_tondo', 'sedia_bianca')].map(o => [...o, { pari: [-90.6, -243.5] }]), // pedana alta come il marciapiede
+    ['veranda_fashion', -89.74, -234.55, 182.6], ...[['tappeto_verde', -91.3, -243.5, 90], ['ombrellone_grande', -91.3, -243.5, 0], ...lungo(-90.95, -242.3, 'tavolo_tondo', 'sedia_bianca'), ...lungo(-90.95, -244.7, 'tavolo_tondo', 'sedia_bianca')].map(o => [...o, { pari: [-90.6, -243.5] }]), // pedana alta come il marciapiede
     ['veranda_nami', 20, -232.02, 183.3],
   ],
   alberi: [['banano', -218.2, -245.8, 1], ['banano', -218.1, -258.6, .7], ['cespuglio2', -219.4, -245, .55], ['leccio', -222.6, -260.6, 1.3], ['leccio2', -223.4, -267.5, 1.35]],
