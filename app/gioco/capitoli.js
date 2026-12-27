@@ -292,7 +292,7 @@ export const CAPITOLI = [
 /** chi rimette a posto la vecchia Stoccarda insieme a Gianmarco: due amici di Palagiano. Nomi, mestieri e battute si cambiano solo qui */
 export const SQUADRA = [
   { nome: 'Nunzio Putignano', modello: 'nunzio', via: 'Nunzio Putignano, il meccanico', ciao: 'Piacere, Nunzio Putignano, meccanico. Il motore lo smonto e lo rimonto io: vedrai che torna a spingere come da nuovo.', fatto: 'Motore rifatto da cima a fondo. Tira che è una meraviglia.' },
-  { nome: 'Angelo', ditta: 'Inox Racing Puglia', modello: 'uomo04', via: 'Angelo di Inox Racing Puglia, il mago degli scarichi sportivi', ciao: 'E io sono Angelo, di Inox Racing Puglia. Le monto uno scarico sportivo tutto in inox: quando passi in piazza, Rocco ti deve sentire prima di vederti!', senti: 'E adesso zitti tutti. Senti questo rombo!', fatto: 'Hai sentito? Questo è uno scarico Inox Racing Puglia. Adesso ha la voce che si merita.' }
+  { nome: 'Angelo', ditta: 'Inox Racing Puglia', modello: 'angelo-inox', via: 'Angelo di Inox Racing Puglia, il mago degli scarichi sportivi', ciao: 'E io sono Angelo, di Inox Racing Puglia. Le monto uno scarico sportivo tutto in inox: quando passi in piazza, Rocco ti deve sentire prima di vederti!', senti: 'E adesso zitti tutti. Senti questo rombo!', fatto: 'Hai sentito? Questo è uno scarico Inox Racing Puglia. Adesso ha la voce che si merita.' }
 ];
 const VECCHIA = '#8d8672', COLORI_SFIDA = [['Blu', '#1d4f9e'], ['Rosso', '#b3261e'], ['Verde inglese', '#1f4d36'], ['Giallo', '#e2b21c']];
 /** la Stoccarda di Gianmarco: prima spenta e ammaccata, poi del colore scelto */

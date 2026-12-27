@@ -1,3 +1,3 @@
-// Una persona grande in piu' pose e da piu' lati: node strumenti/prove/foto-persona.mjs foto.png nome ["gesto secondi gradi [viso];…"]
-import { pagina } from './pagina.mjs'; const [out, nome, pose = 'fermo 1 0;fermo 1 35;fermo 1 180;fermo 1 0 viso;fermo 1 40 viso;fermo 1 90 viso'] = process.argv.slice(2), C = pose.split(';').map(q => { const [c, s, g, v] = q.trim().split(/\s+/); return [c, +s, +g, v || '']; });
+// Una persona grande in piu' pose e da piu' lati: node strumenti/prove/foto-persona.mjs foto.png nome ["gesto secondi gradi [viso o -] [muscoli da 0 a 1];…"]
+import { pagina } from './pagina.mjs'; const [out, nome, pose = 'fermo 1 0;fermo 1 35;fermo 1 180;fermo 1 0 viso;fermo 1 40 viso;fermo 1 90 viso'] = process.argv.slice(2), C = pose.split(';').map(q => { const [c, s, g, v, m] = q.trim().split(/\s+/); return [c, +s, +g, v === '-' ? '' : v || '', +m || 0]; });
 const p = await pagina('app/prova-figure.js', { w: C.length * 480, h: 800 }); console.log(await p.P.evaluate(([n, c]) => fotoPersona(n, c), [nome, C]), p.errori.slice(0, 4).join('\n')); await p.P.locator('canvas').screenshot({ path: out }); await p.chiudi(); process.exit(0);

@@ -32,6 +32,7 @@ function vela(m, velo) {
   m.customProgramCacheKey = () => k; return m;
 }
 const scegli = (l, f) => l?.length ? l[Math.floor(f() * l.length) % l.length] : undefined;
+/** quanto cresce ogni parte, in metri, al massimo dell'allenamento: [all'attacco dell'osso, a meta', in fondo] */ const MUSCOLI = { upperarm: [.041, .050, .020], lowerarm: [.020, .028, .004], clavicle: [.010, .024, .044], spine_03: [.036, .042, .016], spine_02: [.005, .014, .031], neck_01: [.016, .014, .005], thigh: [.016, .024, .013], calf: [.013, .016, .003] };
 export class Persona {
   static async crea(nome, o = {}) { const [m] = await Promise.all([modello('persone/' + nome), preparaMovimenti()]); return new Persona(nome, m, o); }
   constructor(nome, m, o = {}) {
@@ -42,6 +43,18 @@ export class Persona {
     this.bacino = ossa.get('pelvis'); this.gamba = GAMBE.get(nome) ?? this.#misuraGamba(nome); this.yBacino = null;
   }
   livello(l) { if (this.vedi === l && this.pronto) return; this.pronto = true; this.vedi = l; if (this.lod[0]) this.lod[0].visible = l === 0 || (l === 1 && !this.lod[1]); if (this.lod[1]) this.lod[1].visible = l === 1; this.g.visible = l < 2; }
+  /** i muscoli di chi si allena: k da 0 (com'era) a 1 (allenatissimo). La pelle si allarga attorno all'asse di ogni osso (braccia, spalle, petto, dorso, un po' le gambe): cosi' i vestiti a due strati, tipo il colletto, restano insieme. La sagoma e' una copia solo di questa persona */
+  muscoli(k) {
+    k = Math.round(cl(k, 0, 1) * 40) / 40; if (k === (this.forte || 0)) return; this.forte = k;
+    for (const n of this.lod) {
+      if (!n?.skeleton) continue; let M = n.userData.muscoli;
+      if (!M) { const g = n.geometry = n.geometry.clone(), p = g.attributes.position, J = g.attributes.skinIndex, W = g.attributes.skinWeight, base = new Float32Array(p.count * 3), sp = new Float32Array(p.count * 3), v = new THREE.Vector3(), q = new THREE.Vector3(), u = this.donna ? .5 : 1;
+        const B = n.skeleton.bones.map((b, i) => { const m = MUSCOLI[b.name.replace(/_[lr]$/, '')]; if (!m) return null; const f = (b.name === 'spine_03' && b.children.find(c => c.name === 'neck_01')) || b.children.find(c => c.isBone); if (!f) return null; const verso = n.skeleton.boneInverses[i]; return { m, verso, torna: new THREE.Matrix3().setFromMatrix4(verso).invert(), asse: f.position.clone().normalize(), l: f.position.length() }; });
+        for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).toArray(base, i * 3); for (let j = 0; j < 4; j++) { const w = W.getComponent(i, j), b = w > .01 && B[J.getComponent(i, j)]; if (!b) continue; q.copy(v).applyMatrix4(b.verso); const a = q.dot(b.asse), t = cl(a / b.l, 0, 1) * 2; q.addScaledVector(b.asse, -a); const r = q.length(); if (r < 1e-4) continue; const quanto = t < 1 ? b.m[0] + (b.m[1] - b.m[0]) * t : b.m[1] + (b.m[2] - b.m[1]) * (t - 1); q.multiplyScalar(quanto * u * w * Math.min(1, r / .035) / r).applyMatrix3(b.torna); sp[i * 3] += q.x; sp[i * 3 + 1] += q.y; sp[i * 3 + 2] += q.z; } }
+        g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(base), 3)); M = n.userData.muscoli = { base, sp }; }
+      const p = n.geometry.attributes.position, a = p.array; for (let i = 0; i < a.length; i++) a[i] = M.base[i] + M.sp[i] * k; p.needsUpdate = true;
+    }
+  }
   /** i movimenti hanno il bacino all'altezza di un modello solo: chi ha le gambe piu' corte resterebbe sospeso (fino a 28 cm). Una volta per modello si misura quanto manca fra le suole e terra, e il bacino scende in proporzione */
   #misuraGamba(nome) {
     let k = 1; const c = clipPer(this.donna ? 'fermo_donna' : 'fermo', this.ossa, this.tipo), n = this.lod[1] || this.lod[0], b = this.bacino; if (c && n?.skeleton && b) { const mx = new THREE.AnimationMixer(this.g); mx.clipAction(c).play(); mx.update(.001); this.g.updateMatrixWorld(true); const y = b.position.y, p = n.geometry.attributes.position, v = new THREE.Vector3(); let m = 9; for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); n.applyBoneTransform(i, v); m = Math.min(m, v.applyMatrix4(n.matrixWorld).y); } if (y > .5 && m < .5) k = cl((y - m + .01) / y, .6, 1.1); mx.stopAllAction(); mx.uncacheRoot(this.g); } GAMBE.set(nome, k); return k;

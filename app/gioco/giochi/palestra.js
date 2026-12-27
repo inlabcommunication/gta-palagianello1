@@ -1,7 +1,7 @@
 // Gli esercizi della palestra Invictus: bilanciere, sacco e tapis roulant. Non si punta e non si vince denaro: cresce la Forma fisica, e ci si stanca un po'.
 import * as THREE from 'three'; import { T, bottone, cerchio, cl, lin, mix, rad, rr } from './disegno.js';
-const LIME = '#d7f03a', SCURO = '#17181a', es = (id, x) => ({ id, luogo: 'invictus', punto: id, orario: [6, 23], allena: true, voce: 'Francesco', abilita: 'forma', effetti: { energia: -6, fame: -4, igiene: -10, salute: 4 }, ...x });
-const sfondo = p => p.fondo('palestra', k => { k.fillStyle = lin(k, 0, 0, 0, p.H, '#2c2f34', '#191b1e'); k.fillRect(0, 0, p.W, p.H); k.fillStyle = rad(k, p.W / 2, p.H * .4, Math.max(p.W, p.H) * .55, 'rgba(215,240,58,.10)', 'rgba(215,240,58,0)'); k.fillRect(0, 0, p.W, p.H); k.fillStyle = '#121315'; k.fillRect(0, p.H - 34, p.W, 34); k.fillStyle = LIME; k.fillRect(0, p.H - 37, p.W, 3); });
+const LIME = '#2fb3dc', SCURO = '#17181a', es = (id, x) => ({ id, luogo: 'invictus', punto: id, orario: [6, 23], allena: true, voce: 'Francesco', abilita: 'forma', effetti: { energia: -6, fame: -4, igiene: -10, salute: 4 }, ...x });
+const sfondo = p => p.fondo('palestra', k => { k.fillStyle = lin(k, 0, 0, 0, p.H, '#2c2f34', '#191b1e'); k.fillRect(0, 0, p.W, p.H); k.fillStyle = rad(k, p.W / 2, p.H * .4, Math.max(p.W, p.H) * .55, 'rgba(47,179,220,.12)', 'rgba(47,179,220,0)'); k.fillRect(0, 0, p.W, p.H); k.fillStyle = '#121315'; k.fillRect(0, p.H - 34, p.W, 34); k.fillStyle = LIME; k.fillRect(0, p.H - 37, p.W, 3); });
 const pezzo = (G, n) => { const o = G.interni?.oggetto?.(n); return o ? { o, p: o.position.clone(), r: o.rotation.clone(), rimetti() { this.o.position.copy(this.p); this.o.rotation.copy(this.r); } } : null; };
 const persona = G => G.giocatore?.persona, gesto = (G, n, o = {}) => { try { persona(G)?.fai?.(n, o); } catch { } };
 

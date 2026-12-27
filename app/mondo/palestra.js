@@ -1,7 +1,8 @@
 // La palestra di Via Settembrini: specchi, manubri, bilanciere, sacco e tapis roulant. Attrezzi e scritte sono disegnati da noi, senza marche.
-import * as THREE from 'three'; import * as A from './arredi.js';
-const PI = Math.PI, D = PI / 2, LIME = '#d7f03a', SANS = '"Insegna M",Inter,system-ui,sans-serif';
+import * as THREE from 'three'; import * as A from './arredi.js'; import { logoInvictus } from './logo-invictus.js';
+const PI = Math.PI, D = PI / 2, LIME = '#2fb3dc' /* i colori del marchio: azzurro, giallo e nero */, GIALLO = '#fdc50b', SANS = '"Insegna M",Inter,system-ui,sans-serif';
 const scritta = (S, t, x, y, z, r, w, h, c = LIME, f = '#17181a') => S.piano(S.M(null, { c: '#ffffff', r: .8, t: S.scritta(1024, Math.round(1024 * h / w), (g, W, H) => { g.fillStyle = f; g.fillRect(0, 0, W, H); g.fillStyle = c; g.font = `800 ${H * .62}px ${SANS}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, W / 2, H * .53, W * .94); }) }), x, y, z, w, h, { r });
+/** il marchio della palestra su un pannello nero */ const marchio = (S, x, y, z, w, r, o = {}) => S.piano(S.M(null, { c: '#ffffff', r: .7, t: S.scritta(1024, 1024, (g, W) => { g.fillStyle = '#17181a'; g.fillRect(0, 0, W, W); logoInvictus(g, W / 2, W / 2, W * .9); }) }), x, y, z, w, w, { r, ...o });
 const mate = S => ({ nero: S.M(null, { c: '#1b1c1f', r: .55 }), gomma: S.M(null, { c: '#232426', r: .85 }), tela: S.M(null, { c: '#26272b', r: .5 }), ferro: S.M(null, { c: '#c9ccd0', r: .28, m: 1 }), lime: S.M(null, { c: LIME, r: .5 }), telaio: S.M(null, { c: '#3a3d42', r: .4, m: .6 }) });
 const disco = (S, m, x, y, z, R, s = .05) => { S.add(new THREE.CylinderGeometry(R, R, s, 28), m.gomma, x, y, z, { rz: D }); S.add(new THREE.CylinderGeometry(R * .32, R * .32, s + .012, 18), m.ferro, x, y, z, { rz: D }); };
 /** il bilanciere e' un oggetto a parte: durante l'esercizio va nelle mani di chi si allena (giochi/palestra.js) */
@@ -41,7 +42,7 @@ export const PALESTRA = {
     const m = mate(S), am = A.MATERIALI(S); S.guscio({ pav: ['cemento', { c: '#4a4d52', r: .9 }], muri: ['intonaco', { c: '#e9e9e4' }], soff: [null, { c: '#33363b', r: .95 }], zoccolo: [null, { c: '#17181a', r: .6 }] }).infissi('#17181a');
     for (const [x, z, r, w] of [[-4.985, 0, D, 9], [4.985, 0, -D, 9], [0, -4.485, 0, 10]]) { S.box(m.nero, x, .1, z, w, .85, .012, { r, sm: 0 }); S.box(m.lime, x, .95, z, w, .06, .016, { r, sm: 0 }); }
     S.box(m.gomma, -1.7, .001, -1.7, 2.9, .02, 2.6, { sm: .008 }); S.box(m.lime, -1.7, .0015, -.38, 2.9, .021, .04, { sm: 0 }); S.box(m.gomma, 3.0, .001, -2.1, 2.2, .02, 2.2, { sm: .008 });
-    for (const x of [-3.4, -1.7, 0]) A.specchio(S, x, 1.95, -4.47, 0, 1.6, 1.75, { cornice: m.nero }); scritta(S, 'NIENTE SCUSE', 3.0, 2.35, -4.47, 0, 2.6, .5); scritta(S, 'INVICTUS', 4.97, 2.55, 1.5, -D, 2.3, .52); scritta(S, 'UN PASSO ALLA VOLTA', -4.97, 2.5, 1.9, D, 2.9, .42);
+    for (const x of [-3.4, -1.7, 0]) A.specchio(S, x, 1.95, -4.47, 0, 1.6, 1.75, { cornice: m.nero }); scritta(S, 'NIENTE SCUSE', 3.0, 2.35, -4.47, 0, 2.6, .5, GIALLO); marchio(S, 4.97, 2.63, 1.5, 1.16, -D); marchio(S, 4.97, 2.05, -1.9, 1.9, -D); scritta(S, 'UN PASSO ALLA VOLTA', -4.97, 2.5, 1.9, D, 2.9, .42, GIALLO);
     manubri(S, m, -2.9, -4.12, 2.8); panca(S, m, -.4, -3.75, D); panca(S, m, -3.9, -2.4, .25); lat(S, m, 1.25, -3.85, 0);
     // lo stacco del bilanciere, dietro a chi si allena
     for (const a of [-1, 1]) { S.box(m.telaio, -1.7 + a * .55, 0, -2.45, .07, 1.42, .07); S.box(m.telaio, -1.7 + a * .55, 0, -2.35, .08, .06, .75); S.box(m.lime, -1.7 + a * .55, 1.3, -2.39, .06, .035, .1); S.solido(-1.7 + a * .55, -2.4, .06, .3, 1.4); } S.box(m.telaio, -1.7, .06, -2.62, 1.1, .06, .06); bilanciere(S, m, -1.7, 1.36, -2.37);
