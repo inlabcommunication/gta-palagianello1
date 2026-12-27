@@ -1,0 +1,17 @@
+// Dietro i vetri dei parrucchieri si vede il salone (poltrone, specchi, flaconi); dai barbieri c'e' anche il palo a strisce accanto alla porta.
+import * as THREE from 'three'; import { immagine } from '../motore/caricatore.js'; import { tela } from './porte-masseria.js'; import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+/** metri di stanza dipinti nel quadro (strumenti/blender/facciate_quadri.py, barbiere) */ const LARGO = 2.8, ALTO = 2.5;
+export async function creaParrucchieri(G) {
+  const L = G.citta.saloni || []; if (!L.length) return null; const via = [], t = o => (via.push(o), o), g = new THREE.Group(); g.name = 'parrucchieri';
+  const posa = (geo, q) => geo.applyMatrix4(new THREE.Matrix4().makeRotationY(q.r).setPosition(q.x, q.y, q.z)), unite = l => { const u = t(mergeGeometries(l)); l.forEach(q => q.dispose()); return u; };
+  // i vetri: ognuno prende il pezzo di stanza che gli sta davanti, senza stirarla. La porta guarda la poltrona di destra
+  const vetri = L.filter(q => !q.palo), quadro = t(immagine('kit/barbiere.webp', { colore: true, ripeti: false, aniso: 8 })), mv = t(new THREE.MeshStandardMaterial({ map: quadro, emissiveMap: quadro, emissive: '#ffffff', emissiveIntensity: .1, roughness: .1, envMapIntensity: 1.3 }));
+  const gv = vetri.map(q => { const p = new THREE.PlaneGeometry(q.l, q.h), u = p.attributes.uv, du = Math.min(1, q.l / LARGO), dv = Math.min(1, q.h / ALTO), u0 = q.l > 1.3 ? .5 - du / 2 : Math.min(1 - du, .79 - du / 2); for (let i = 0; i < 4; i++) { const v = u.getY(i) * dv; u.setXY(i, u0 + u.getX(i) * du, quadro.flipY ? v : 1 - v); } return posa(p, q); });
+  const vetro = new THREE.Mesh(unite(gv), mv); vetro.receiveShadow = true; g.add(vetro);
+  // il palo: cilindro a strisce che gira piano, due calotte e la staffa
+  const pali = L.filter(q => q.palo), strisce = t(tela(64, 256, (k, w, h) => { k.fillStyle = '#f4f2ec'; k.fillRect(0, 0, w, h); for (let i = -2; i < 6; i++) for (const [c, d] of [['#b3202a', 0], ['#1d3f7a', 32]]) { k.fillStyle = c; k.beginPath(); const y = i * 64 + d; k.moveTo(0, y); k.lineTo(w, y - 64); k.lineTo(w, y - 48); k.lineTo(0, y + 16); k.fill(); } })); strisce.wrapS = strisce.wrapT = THREE.RepeatWrapping;
+  if (pali.length) { const ms = t(new THREE.MeshStandardMaterial({ map: strisce, emissiveMap: strisce, emissive: '#ffffff', emissiveIntensity: .12, roughness: .25 })), mc = t(new THREE.MeshStandardMaterial({ color: '#c9ccd0', metalness: .85, roughness: .25 })), a = [], b = [];
+    for (const q of pali) { a.push(posa(new THREE.CylinderGeometry(.062, .062, .56, 20, 1, true), q)); for (const s of [1, -1]) { b.push(posa(new THREE.CylinderGeometry(.075, .075, .05, 20).translate(0, s * .3, 0), q), posa(new THREE.SphereGeometry(.07, 16, 8, 0, 6.2832, 0, 1.5708).scale(1, s * .8, 1).translate(0, s * .325, 0), q), posa(new THREE.BoxGeometry(.035, .03, .13).translate(0, s * .3, -.065), q)); } }
+    mc.side = THREE.DoubleSide; const c = new THREE.Mesh(unite(a), ms), f = new THREE.Mesh(unite(b), mc); c.castShadow = f.castShadow = true; g.add(c, f); g.userData.ms = ms; }
+  G.scena.add(g); let tt = 0; return { g, aggiorna(dt) { const vicino = L.some(q => Math.hypot(q.x - G.fuoco.x, q.z - G.fuoco.z) < 160); g.visible = vicino; if (!vicino) return; strisce.offset.y = (strisce.offset.y + dt * .12) % 1; if ((tt -= dt) > 0) return; tt = .5; const n = G.cielo?.notte || 0; mv.emissiveIntensity = .1 + n * .75; if (g.userData.ms) g.userData.ms.emissiveIntensity = .12 + n * .7; }, via() { g.removeFromParent(); via.forEach(o => o.dispose()); } };
+}
