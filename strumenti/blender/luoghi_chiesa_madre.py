@@ -105,25 +105,25 @@ def costruisci(B):
     B.scatola(xe-.18,xe-.02,pl,pl+.55,Z0,zl,k,.01); B.scatola(X1,xe-.02,pl,8.3,Z0,Z0+.16,k)
     B.coppi_fini=False; B.falda((xe+.35,8.3,zl+.25),(xe+.35,8.3,Z0-.1),(X1,8.95,Z0-.1),(X1,8.95,zl+.25),.12)
     # --- scalinata fra due ali di muro che scendono allargandosi
-    zp,zf=1.5,5.6; la=lambda z:2.0+.62*max(0,z-zp)/(zf-zp); N=12; pr=(zf-zp)/N; y0=q(0,zf)-.14
-    B.scatola(-2.0,2.0,0,S,0,zp,'lastre',.02,senza='bz'); B.piani.append([-2.1,-.35,2.1,zp,S])
+    zp,zf=1.5,5.6; la=lambda z:2.5+.24*max(0,z-zp)/(zf-zp); N=12; pr=(zf-zp)/N; y0=q(0,zf)-.14
+    B.scatola(-2.5,2.5,0,S,0,zp,'lastre',.02,senza='bz',tono=.86); B.piani.append([-2.6,-.35,2.6,zp,S])
     for i in range(N):
         z=zp+pr*i; h=S-(S-y0)*(i+1)/(N+0); l=la(z+pr)
-        if not B.lod: B.scatola(-l,l,max(-.4,h-.5),h,z,z+pr+.02,'lastre',.018,senza='bz',tono=B.rnd.uniform(.84,1.02)); 
+        if not B.lod: B.scatola(-l,l,max(-.4,h-.5),h,z,z+pr+.02,'lastre',.018,senza='bz',tono=B.rnd.uniform(.66,.9)); 
         if i<N-1: B.piani.append([-l,z,l,z+pr,round(h,2)])
-    if B.lod: B.f([(-2,S,zp),(2,S,zp),(la(zf),0,zf),(-la(zf),0,zf)],'lastre',(0,1,1))
-    B.piani.reverse(); sp=.46
+    if B.lod: B.f([(-2.5,S,zp),(2.5,S,zp),(la(zf),0,zf),(-la(zf),0,zf)],'lastre',(0,1,1))
+    B.piani.reverse(); sp=.42
     for s in (-1,1):
         Z=[0,zp,zp+1.1,zf-.75,zf]; HH=[S+1.08,S+1.0,S+.62,1.12,1.12]; X=[la(z) for z in Z]
         for i in range(len(Z)-1):
             a,b_=Z[i],Z[i+1]; xa,xb=X[i],X[i+1]; ha,hb=HH[i],HH[i+1]; P=lambda x,h,z:(s*x,h,z)
-            B.f([P(xa,-.5,a),P(xb,-.5,b_),P(xb,hb,b_),P(xa,ha,a)],C,(-s,0,0)); B.f([P(xa+sp,-.5,a),P(xb+sp,-.5,b_),P(xb+sp,hb,b_),P(xa+sp,ha,a)],C,(s,0,0)); o=.05
-            B.f([P(xa-o,ha,a),P(xb-o,hb,b_),P(xb+sp+o,hb,b_),P(xa+sp+o,ha,a)],'profilo',(0,1,.3)); 
-            for x_,g in ((-o,-s),(sp+o,s)): B.f([P(xa+x_,ha-.12,a),P(xb+x_,hb-.12,b_),P(xb+x_,hb,b_),P(xa+x_,ha,a)],'profilo',(g,0,0))
-        x=X[-1]; B.scatola(min(s*(x-.07),s*(x+sp+.07)),max(s*(x-.07),s*(x+sp+.07)),-.5,1.05,zf-.6,zf+.06,C,.03,senza='b'); B.scatola(min(s*(x-.13),s*(x+sp+.13)),max(s*(x-.13),s*(x+sp+.13)),1.05,1.22,zf-.66,zf+.12,'profilo',.03)
+            B.f([P(xa,-.5,a),P(xb,-.5,b_),P(xb,hb,b_),P(xa,ha,a)],C,(-s,0,0)); B.f([P(xa+sp,-.5,a),P(xb+sp,-.5,b_),P(xb+sp,hb,b_),P(xa+sp,ha,a)],C,(s,0,0)); o=.03
+            B.f([P(xa-o,ha,a),P(xb-o,hb,b_),P(xb+sp+o,hb,b_),P(xa+sp+o,ha,a)],C,(0,1,.3)); 
+            for x_,g in ((-o,-s),(sp+o,s)): B.f([P(xa+x_,ha-.12,a),P(xb+x_,hb-.12,b_),P(xb+x_,hb,b_),P(xa+x_,ha,a)],C,(g,0,0))
+        x=X[-1]; B.scatola(min(s*(x-.07),s*(x+sp+.07)),max(s*(x-.07),s*(x+sp+.07)),-.5,1.05,zf-.6,zf+.06,C,.03,senza='b'); B.scatola(min(s*(x-.13),s*(x+sp+.13)),max(s*(x-.13),s*(x+sp+.13)),1.05,1.2,zf-.66,zf+.1,C,.03)
         # sotto le ali il muro piega verso i fianchi della facciata
-        B.scatola(min(s*(2.0+sp),s*FX),max(s*(2.0+sp),s*FX),-.5,.55,0,.35,C,.03,senza='bz')
-        B.urto(min(s*2.02,s*2.5),max(s*2.02,s*2.5),0,2.9,-1,S+1); B.urto(min(s*2.25,s*2.75),max(s*2.25,s*2.75),2.9,4.3,-1,1.9); B.urto(min(s*2.5,s*3.15),max(s*2.5,s*3.15),4.3,zf+.1,-1,1.2)
+        B.scatola(min(s*(2.5+sp),s*FX),max(s*(2.5+sp),s*FX),-.5,.55,0,.35,C,.03,senza='bz')
+        B.urto(min(s*2.54,s*2.95),max(s*2.54,s*2.95),0,2.9,-1,S+1); B.urto(min(s*2.6,s*3.08),max(s*2.6,s*3.08),2.9,4.3,-1,1.9); B.urto(min(s*2.7,s*3.2),max(s*2.7,s*3.2),4.3,zf+.1,-1,1.2)
     # --- prati ai due lati con cordolo basso di pietra
     for pol in ([(-10.0,-8.9),(-4.7,-8.9),(-4.7,-.2),(-4.35,.6),(-4.35,5.4),(-10.0,5.4)],[(4.5,-7.0),(9.6,-7.0),(9.6,.35),(4.5,.35)],[(3.75,.85),(9.6,.85),(9.6,5.7),(3.75,5.7)]):
         B.piano(pol,lambda x,z:q(x,z)+.10,'prato',passo=2)

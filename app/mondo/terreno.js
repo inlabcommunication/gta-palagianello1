@@ -13,6 +13,7 @@ const nudo = c => c.split('@')[0], veste = c => { const [b, v] = c.split('@'); i
 // avanzi di asfalto dentro il lastricato della piazza: si vestono come il resto [x0,z0,x1,z1]
 const TOPPE = [[-217.6, -226.3, -212.9, -215.7], [-212.1, -231, -210.1, -229.5], [-187, -232.1, -172.9, -230.4]], inToppa = (x, z) => TOPPE.some(t => x > t[0] && x < t[2] && z > t[1] && z < t[3]);
 export async function creaTerreno() {
+  const scale = new Map(); // scalini delle porte, per caselle
   const [pt, ps] = await Promise.all([pacco('mondo/terreno'), pacco('mondo/suolo')]), [vt, vs] = await Promise.all([vettori(pt), vettori(ps)]);
   const { x0: X0, z0: Z0, passo: S, nx: NX, nz: NZ } = pt.meta, H = new Float32Array(NX * NZ);
   for (let j = 0, c0 = 0; j < NZ; j++) { c0 += vt.H[j * NX]; let h = c0; H[j * NX] = h / 100; for (let i = 1; i < NX; i++) { h += vt.H[j * NX + i]; H[j * NX + i] = h / 100; } }
@@ -31,7 +32,10 @@ export async function creaTerreno() {
     /** quota calpestabile: terreno + marciapiede */
     suolo(x, z) { const c = indice(x, z); return T.quota(x, z) + (c && RIAL.has(c - 1) ? RI : 0); },
     /** come suolo, ma conta anche ponti e solai: il piano piu alto sotto y+gradino */
-    altezza(x, z, y = 1e9, gradino = .55) { let h = T.suolo(x, z); for (const p of T.ponti) { if (x < p.x0 || x > p.x1 || z < p.z0 || z > p.z1) continue; const q = p.alto(x, z); if (q !== null && q > h && q <= y + (p.scalino > gradino && gradino >= .5 ? p.scalino : gradino)) h = q; } return h; },
+    altezza(x, z, y = 1e9, gradino = .55) { let h = T.suolo(x, z); for (const p of T.ponti) { if (x < p.x0 || x > p.x1 || z < p.z0 || z > p.z1) continue; const q = p.alto(x, z); if (q !== null && q > h && q <= y + (p.scalino > gradino && gradino >= .5 ? p.scalino : gradino)) h = q; } const l = scale.get(Math.floor(x / 4) * 4096 + Math.floor(z / 4)); if (l) for (const { q, w } of l) { const X = x - q.x, Z = z - q.z, d = X * w.nx + Z * w.nz, s = X * w.dx + Z * w.dz; if (d < -.2 || d >= .3 * q.k || Math.abs(s) > q.a) continue; const a = q.g + q.h * (q.k - Math.floor(Math.max(0, d) / .3)) / q.k; if (a > h && a <= y + gradino) h = a; } return h; },
+    scalini: () => [...scale.values()].flat(),
+    /** scalini davanti a una porta (case.js), messi per caselle di 4 metri */
+    gradino(q, w) { const o = { q, w }, r = Math.max(q.a, .3 * q.k), V = new Set(); for (const a of [-r, 0, r]) for (const b of [-r, 0, r]) V.add(Math.floor((q.x + a) / 4) * 4096 + Math.floor((q.z + b) / 4)); for (const k of V) { let l = scale.get(k); if (!l) scale.set(k, l = []); l.push(o); } },
     natura(x, z) { const i = Math.round((x - X0) / S), j = Math.round((z - Z0) / S); return i < 0 || j < 0 || i >= NX || j >= NZ ? 0 : natura[j * NX + i]; }, classiNatura: pt.meta.classi,
     pezzoDi: (x, z) => Math.floor((z - Z0) / LATO) * NC + Math.floor((x - X0) / LATO), righe: M.nr,
     origine: id => [X0 + (id % NC) * LATO, Z0 + Math.floor(id / NC) * LATO], geometria, triangoli, RIAL

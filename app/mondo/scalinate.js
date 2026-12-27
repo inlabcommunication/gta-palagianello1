@@ -17,5 +17,7 @@ export function creaScalinate(T, mesh) {
         quad(V(0, s1, ST.lastre, col), V(0, s0, ST.lastre, col), V(kb, s0, ST.lastre, col), V(kb, s1, ST.lastre, col)); quad(V(kb, s1, ST.pietra_liscia, bor), V(kb, s0, ST.pietra_liscia, bor), V(1, s0, ST.pietra_liscia, bor), V(1, s1, ST.pietra_liscia, bor));
         // alzata: fino al gradone sotto, l'ultima fino al terreno
         const F = (s, su) => { const [X, Z] = q((i + 1) / n, s), y = mis(Y[0], Y[1], s), b = G ? mis(G[0], G[1], s) - .02 : T.suolo(X + dx * .1, Z + dz * .1) - .1; return t.punto(X - x0, su ? y : b, Z - z0, dx, 0, dz, s * 10, su ? 0 : y - b, ST.pietra_liscia, bor.map(v => v * .86), su ? 235 : 170); };
-        quad(F(s1, true), F(s0, true), F(s0, false), F(s1, false)); } } } } };
+        quad(F(s1, true), F(s0, true), F(s0, false), F(s1, false)); }
+      // i fianchi, fino al terreno: si vedono dove la scala non sta fra due muri
+      for (const s of [0, 1]) { const e = s ? 1 : -1, g = giu ? 1 : -1, nx = -dz * e * g, nz = dx * e * g, W = (f, su) => { const [X, Z] = q((i + f) / n, s), y = Y[s], b = Math.min(y, T.suolo(X + nx * .1, Z + nz * .1) - .08); return t.punto(X - x0, su ? y : b, Z - z0, nx, 0, nz, f * l / n, su ? 0 : y - b, ST.pietra_liscia, bor.map(v => v * .86), su ? 235 : 170); }; const v = [W(0, true), W(1, true), W(1, false), W(0, false)]; t.quad(...v); t.quad(...v.reverse()); } } } } };
 }

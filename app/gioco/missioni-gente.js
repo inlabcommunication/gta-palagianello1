@@ -153,7 +153,7 @@ export const GENTE = {
     invito: [['Loredana', 'Aiuto! Ho il salone pieno, tre signore in poltrona e l’armadietto vuoto!', 'indica'], ['Loredana', 'Da Paresteta hanno tutto quello che ci serve, ma oggi in negozio c’è la fila. Dai una mano tu, così il mio ordine parte prima?']],
     tappe: [
       async S => { await S.parla([['io', 'Che cosa ti serve?'], ['Loredana', 'Tutto quello che c’è sulla lista! L’ultima volta mancava il balsamo, e il matrimonio era il suo.']]); await S.attivita('salone', { testo: 'Dai una mano da Paresteta' }); },
-      async S => { const giu = await S.inMano('scatola'), l = await S.persona('Loredana', 'paresteta', { lato: 2.4, modello: 'donna03' }); await S.incontra(l, { testo: 'Dai il pacco a Loredana', invito: 'Dai il pacco' }); giu(); await S.parla([['Loredana', 'C’è tutto, pure il balsamo! Mi hai salvato tre pieghe e un matrimonio.', 'abbraccia'], ['Loredana', 'E se un giorno vuoi cambiare taglio tu, vai da Barberude: digli che ti mando io.']]); S.relazione('Loredana', 15, { numero: true }); }
+      async S => { const giu = await S.inMano('scatola'), l = await S.persona('Loredana', 'paresteta', { lato: 2.4, modello: 'donna03' }); await S.incontra(l, { testo: 'Dai il pacco a Loredana', invito: 'Dai il pacco' }); giu(); await S.parla([['Loredana', 'C’è tutto, pure il balsamo! Mi hai salvato tre pieghe e un matrimonio.', 'abbraccia'], ['Loredana', 'In paese gira voce che sei svelt{o|a}: la prossima volta chiamo direttamente te.']]); S.relazione('Loredana', 15, { numero: true }); }
     ]
   },
   mister: {
