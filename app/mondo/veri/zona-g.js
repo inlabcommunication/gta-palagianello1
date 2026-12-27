@@ -7,8 +7,6 @@ export default {
     1688: facciata(3, '#c4aa9c', { 2: [8.6, 3, { mod: 'finestra_tapparella', giu: [['finestra_tapparella', [2, 6.4], 0, {}]] }], 3: [10.4, 3, { mod: 'finestra_tapparella', giu: [['finestra_tapparella', [2, 5.2, 8.6], 0, {}]] }], 4: [9.7, 2, { b: { d: 1.1 }, mod: 'pf_avvolgibile' }] }, POPOLARI),
     1689: facciata(3, '#c4aa9c', { 1: [8.5, 2, { mod: 'finestra_tapparella' }], 3: [13.8, 4, { b: { d: 1.1 }, a: 7, z: 13.4, mod: 'pf_avvolgibile' }], 4: [12.3, 4, { mod: 'finestra_tapparella' }], 5: [7.5, 2, { mod: 'finestra_tapparella' }] }, POPOLARI),
     1238: facciata(3, '#cdbfa4', { 1: [9.1, 3, { mod: 'finestra_tapparella' }], 2: [8.5, 2, { b: { d: 1.1 }, mod: 'pf_avvolgibile' }], 5: [9.2, 3, { mod: 'finestra_tapparella', giu: [['finestra_tapparella', [2, 7], 0, {}]] }], 6: [7.3, 2, { b: { d: 1.1 }, mod: 'pf_avvolgibile' }] }, POPOLARI),
-    // Via Lungogravina: il palazzo rosa e la villetta con le finestre ad arco (foto 20)
-    166: facciata(4, '#ecc4ac', { 2: [6.4, 2, { b: { d: 1.2, tondo: .5, ...pieno('#f2dcd2', .8) }, mod: 'pf_avvolgibile' }], 6: [10, 3, { b: { d: 1.2, tondo: .5, ...pieno('#f2dcd2', .8) }, mod: 'pf_avvolgibile' }], 9: [5.4, 1, { b: { d: 1.2 }, mod: 'pf_avvolgibile' }], 10: [6.9, 2, {}], 12: [9, 3, { mod: 'finestra_tapparella' }] }, { par: 1, soletta: '#f2dcd2', tapp: '#7a4a3c', persiana: '#5a3f36', zoccolo: T(.9, '#d9c3b4') }),
   },
   // Pala Padel: parcheggio d'asfalto davanti al muro, pineta di terra rossa verso Via Colombo (foto 21, 22, 94)
   suoli: [

@@ -34,7 +34,7 @@ export default {
   alberi: [['agrume', -129, -240.3, .82], ['agrume', -125.5, -240.2, .8], ['cespuglio2', -125.1, -239.9, .5], ['rampicante', -98.75, -263.9, 1.05], ['agrume', -115.6, -241.4, .72], ['agrume', -112, -241.2, .72]],
   recinti: [[-129, -240.3], [-125.5, -240.2]].flatMap(([x, z]) => [[[x - .75, z - .55], [x + .75, z - .55]], [[x - .75, z + .55], [x + .75, z + .55]], [[x - .75, z - .55], [x - .75, z + .55]], [[x + .75, z - .55], [x + .75, z + .55]]].map(p => ({ tipo: 'intonaco', h: .2, p, tinta: '#cfcac0' }))),
   via: { oggetti: [[[-100.5, -270], [-94.5, -270], [-94.5, -261], [-100.5, -261]], [[-86, -298], [-82.4, -298], [-82.4, -294], [-86, -294]], [[-121, -247], [-116.4, -247], [-116.4, -241.6], [-121, -241.6]]] },
-  oggetti: [['lampione_tre_lanterne', -114.6, -241, 0], ['tombino', -123.5, -234.1, 0], ['tombino', -130.2, -239.8, 0], ['fioriera', -98.35, -263.7, 90], ['tombino', -97.7, -267.3, 0], ['tombino', -98, -269.1, 0],
+  oggetti: [['lampione_tre_lanterne', -114.6, -241, 0], ['tombino', -123.5, -234.1, 0], ['tombino', -130.2, -239.8, 0], ['fioriera', -98.35, -263.7, 90], 
     // i cartelli all'incrocio con Via D'Azeglio (foto 85)
     ['segnale_divieto_sosta', -88.8, -289.7, 270], ['segnale_divieto_accesso', -89.2, -287.8, 270], ['segnale_precedenza', -87.7, -295.8, 90], ['segnale_divieto_accesso', -87.9, -298.6, 270], ['tombino', -91, -291.9, 0]],
 };
