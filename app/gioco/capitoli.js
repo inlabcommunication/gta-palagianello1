@@ -5,7 +5,7 @@
 import { Vector3 } from 'three'; import { posto, puntoLibero, strada } from './luoghi.js'; import * as Spiega from './spiega.js'; import { autoNico, autoBlu, speciale, lei, presso, cerchio, davanti } from './compagnia.js'; import { ASPETTO } from './attore.js'; import { coppia } from './padel-persone.js'; import { VITA } from './capitoli-vita.js'; import { lascia, pieno } from './missioni-gente.js';
 /** chi c'e' dietro al banco: i nomi si cambiano solo qui */ export const PIZZE_A_CASA = 'Mlon', CIRCOLO = 'Peppino', COMMESSA = 'Mariagrazia';
 /** i quattro della foto del 1962: il nonno (detto il Lampo), zio Cataldo, Mest’Antonio e nonna Rachele. Erano una squadra di ciclisti: ogni tanto se ne trova uno */
-const VECCHI = { cataldo: ['Zio Cataldo', 'uomo04'], mastro: ['Mest’Antonio', 'uomo01'], nunzia: ['Nonna Rachele', 'ruolo-nonna'] }, vecchio = (S, k, l, o = {}) => S.persona(VECCHI[k][0], l, { modello: VECCHI[k][1], ...o });
+const VECCHI = { cataldo: ['Zio Cataldo', 'uomo04'], mastro: ['Mest’Antonio', 'uomo01'], nunzia: ['Nonna Rachele', 'rachele'] }, vecchio = (S, k, l, o = {}) => S.persona(VECCHI[k][0], l, { modello: VECCHI[k][1], ...o });
 /** le pizze di Molon: [chi, dove, aspetto, pizza, se e' giusta, se e' sbagliata] */
 const PIZZE = [
   ['La maestra Pina', 'casa_b', 'donna09', 'Margherita senza basilico', 'Senza basilico! Dopo trent’anni di scuola, finalmente qualcuno che sta attento.', 'Questa non è la mia. Vabbè, la mangio lo stesso. Ma ti metto un cinque.'],
@@ -291,7 +291,7 @@ export const CAPITOLI = [
 
 /** chi rimette a posto la vecchia Stoccarda insieme a Gianmarco: due amici di Palagiano. Nomi, mestieri e battute si cambiano solo qui */
 export const SQUADRA = [
-  { nome: 'Nunzio Putignano', modello: 'uomo02', via: 'Nunzio Putignano, il meccanico', ciao: 'Piacere, Nunzio Putignano, meccanico. Il motore lo smonto e lo rimonto io: vedrai che torna a spingere come da nuovo.', fatto: 'Motore rifatto da cima a fondo. Tira che è una meraviglia.' },
+  { nome: 'Nunzio Putignano', modello: 'nunzio', via: 'Nunzio Putignano, il meccanico', ciao: 'Piacere, Nunzio Putignano, meccanico. Il motore lo smonto e lo rimonto io: vedrai che torna a spingere come da nuovo.', fatto: 'Motore rifatto da cima a fondo. Tira che è una meraviglia.' },
   { nome: 'Angelo', ditta: 'Inox Racing Puglia', modello: 'uomo04', via: 'Angelo di Inox Racing Puglia, il mago degli scarichi sportivi', ciao: 'E io sono Angelo, di Inox Racing Puglia. Le monto uno scarico sportivo tutto in inox: quando passi in piazza, Rocco ti deve sentire prima di vederti!', senti: 'E adesso zitti tutti. Senti questo rombo!', fatto: 'Hai sentito? Questo è uno scarico Inox Racing Puglia. Adesso ha la voce che si merita.' }
 ];
 const VECCHIA = '#8d8672', COLORI_SFIDA = [['Blu', '#1d4f9e'], ['Rosso', '#b3261e'], ['Verde inglese', '#1f4d36'], ['Giallo', '#e2b21c']];
