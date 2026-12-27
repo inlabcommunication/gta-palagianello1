@@ -106,7 +106,7 @@ export default {
   recinti: [],
   alberi: [['conifera', 42.4, -278.4, 1.35], ['pino_aleppo', 42.8, -278.2, 1.1], ['oleandro_alto', 74.2, -274.7, 1.25], ['cespuglio', 74, -274.8, 1.2], ['oleandro_alto', 113.4, -278.6, .8], ['oleandro', 115.2, -278.4, 1], ['yucca', -117.3, -425.8, 1.25]],
   oggetti: [
-    ['lampione_alto', 55.2, -273.6, 0], ['lampione_alto', 111.4, -275.6, 20],
+    ['lampione_alto', 54.9, -274.1, 0], ['lampione_alto', 111.4, -275.6, 20],
     ['vaso_bianco_grande', -117.3, -425.8, 0], ['bidone_giallo', -116.8, -424.4, 110] // davanti al Punto 3 (foto 86)
   ],
   via: { alberi: [[[-118.5, -434], [-114.5, -434], [-114.5, -427.5], [-118.5, -427.5]]], oggetti: [[[56, -275], [80, -275], [80, -269], [56, -269]]], /** niente strisce: nelle foto non ci sono */ zebre: [[[-134, -467], [-122, -467], [-122, -455], [-134, -455]], [[-171, -466], [-159, -466], [-159, -454], [-171, -454]]], /** Piazza Vittime di Mafia e' un parcheggio aperto */ muri: [[[-2, -300], [75, -300], [75, -258], [-2, -258]]] }

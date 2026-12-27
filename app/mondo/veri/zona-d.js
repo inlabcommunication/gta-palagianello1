@@ -38,7 +38,7 @@ export default {
     // gli alberi scuri oltre lo steccato del piazzale del santuario (foto 95)
     ['leccio', -252.8, -731, 1.35], ['leccio2', -253.4, -735.4, 1.3], ['leccio', -252.4, -727, 1.2],
     // il giardino della villetta
-    ['cespuglio2', -367.6, -8.8, 1], ['cespuglio', -366.6, -11, 1], ['cespuglio2', -366.6, -11.8, .8], ['cespuglio', -367.4, -15.2, .8], ['cespuglio', -367.6, -16.4, .8], ['cipresso', -368.6, -18, .32], ['palma_bassa', -369.6, -20.6, .5], ['agrume', -371.4, -3.2, .75], ['cespuglio', -381.4, 13, .7], ['pino_domestico', -393, 36, 1],
+    ['cespuglio2', -367.6, -8.8, 1], ['cespuglio', -366.6, -11, 1], ['cespuglio2', -366.6, -11.8, .8], ['cespuglio', -367.4, -15.2, .8], ['cespuglio', -367.6, -16.4, .8], ['cipresso', -368.6, -18, .32], ['palma_bassa', -369.6, -20.6, .5], ['agrume', -371.4, -3.2, .75], ['cespuglio', -381.4, 13, .7], ['pino_aleppo', -393, 36, 1.1],
   ],
   suoli: [ // niente marciapiede ne' cordolo: l'asfalto arriva fino al ciglio e ai muretti
     { base: 'asfalto', p: [[-338, -46], [-337.7, -50.8], [-336.4, -53.6], [-334.6, -55.9], [-332.4, -57.9], [-329.6, -60.4], [-324, -62], [-322, -56], [-332, -46]] },
