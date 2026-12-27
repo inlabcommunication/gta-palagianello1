@@ -53,7 +53,7 @@ export const ATTIVITA = [
   {"n": "GROTTA IMPERIALE", "t": "alloggio", "s": "HOTEL", "civ": "5", "via": "Via Antico Santuario", "casa": 324, "muro": 2, "x": 2.7, "l": 1.8, "p": [-252.7, -518.7], "r": 1.501},
   {"n": "HAPPY BURGER", "t": "pizzeria", "s": "HAMBURGERIA", "civ": "10", "via": "Corso Repubblica", "casa": 888, "muro": 3, "x": 2.45, "l": 3.2, "p": [-213.1, -249.0], "r": -1.596},
   {"n": "IL COCCHIERE", "t": "alloggio", "s": "B&B", "civ": "23", "via": "Via Forno", "casa": 769, "muro": 2, "x": 1.15, "l": 1.8, "p": [-231.8, -469.6], "r": 3.069},
-  {"n": "IL GRIGLIATOR", "t": "ristorante", "s": "BRACERIA", "civ": "2", "via": "Via Galileo Galilei", "casa": 193, "muro": 1, "x": 3.85, "l": 4.4, "p": [-345.8, 104.1], "r": 1.784},
+  {"n": "IL GRIGLIATOR", "t": "ristorante", "s": "BRACERIA", "civ": "2", "via": "Via Galileo Galilei", "casa": 197, "muro": 1, "x": 6.1, "l": 4.8, "p": [-348.5, 93.9], "r": 1.784},
   {"n": "IL GUSTO", "t": "macelleria", "s": "MACELLERIA", "civ": "46", "via": "Corso Antonio Gramsci", "casa": 9403, "muro": 0, "x": 3.6, "l": 1.7, "p": [-193.1, -85.1], "r": 1.795},
   {"n": "IMMOBILIARE ACTIVA", "t": "agenzia", "s": "AGENZIA IMMOBILIARE", "civ": "20", "via": "Via Roma", "casa": 1420, "muro": 1, "x": 4.74, "l": 3.2, "p": [-51.1, -232.4], "r": -0.052},
   {"n": "INPOST POINT", "t": "agenzia", "s": "RITIRO PACCHI", "civ": "", "via": "Piazza Vittorio Emanuele II", "casa": 895, "muro": 3, "x": 3.4, "l": 3.2, "p": [-212.2, -285.1], "r": -1.596},
