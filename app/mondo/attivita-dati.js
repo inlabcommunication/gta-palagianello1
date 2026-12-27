@@ -33,7 +33,7 @@ export const ATTIVITA = [
   {"n": "DORÓ LUXURY ROOMS", "t": "alloggio", "s": "CAMERE", "civ": "15", "via": "Via Forno", "casa": 715, "muro": 3, "x": 3.37, "l": 1.8, "p": [-175.0, -456.2], "r": 3.097},
   {"n": "DUEFFE", "t": "fai_da_te", "s": "IMPRESA EDILE O IMPIANTI", "civ": "7", "via": "Via Massimo D'Azeglio", "casa": 834, "muro": 4, "x": 2.91, "l": 4.6, "p": [-136.3, -307.6], "r": -0.062},
   {"n": "EDICOLA", "t": "edicola", "s": "EDICOLA", "civ": "2", "via": "Via Giuseppe Garibaldi", "casa": 1401, "muro": 4, "x": 5.86, "l": 3.2, "p": [-116.0, -253.3], "r": -1.623},
-  {"n": "ENJOY FITNESS", "t": "palestra", "s": "PALESTRA", "civ": "", "via": "Via dello Sport", "casa": 2328, "muro": 1, "x": 6.3, "l": 3.4, "p": [156.4, -72.4], "r": 3.05},
+  {"n": "ENJOY FITNESS", "t": "palestra", "s": "PALESTRA", "civ": "", "via": "Via Martiri di Portella della Ginestra", "casa": 2993, "muro": 2, "x": 8.0, "l": 4.4, "p": [520.7, 89.0], "r": -1.401},
   {"n": "ESEDRA BISTROT", "t": "ristorante", "s": "BISTROT PIZZERIA", "civ": "", "via": "Via Tommaso Fiore", "casa": 2541, "muro": 2, "x": 10.85, "l": 4.4, "p": [222.1, -251.2], "r": -1.592},
   {"n": "F.LLI SCHIAVONE", "t": "officina", "s": "OFFICINA", "civ": "111", "via": "Corso Antonio Gramsci", "casa": 1588, "muro": 6, "x": 3.35, "l": 5, "p": [-109.9, 218.6], "r": -1.345},
   {"n": "FACILE.IT STORE", "t": "agenzia", "s": "ASSICURAZIONI", "civ": "92/A", "via": "Corso Antonio Gramsci", "casa": 1047, "muro": 1, "x": 7.25, "l": 1.8, "p": [-160.8, 57.5], "r": 1.776},
