@@ -185,6 +185,24 @@ def bar(n, w, h):  # dehors del bar: tavolini, sedie bianche, bancone in fondo
         for q in ((-.21, .21, -.21, .21, .44, .47), (-.21, .21, .18, .21, .47, .84), (-.21, -.18, -.21, -.18, 0, .44), (.18, .21, -.21, -.18, 0, .44), (-.21, -.18, .18, .21, 0, .44), (.18, .21, .18, .21, 0, .44)): scatola(*q, b).matrix_world = T
     for x, y in ((-.42, .75), (.5, 1.55), (-.5, 2.2)): giro([(0, .72), (.33, .72), (.34, .74), (0, .745)], 26, L, (x, y, 0)); giro([(.03, 0), (.03, .72)], 10, f, (x, y, 0)); giro([(0, 0), (.2, .0), (.19, .02), (0, .03)], 16, f, (x, y, 0)); sedia(x - .52, y, 1.3); sedia(x + .5, y + .05, -1.7)
     faretti(s, 1.1, 1.6, 2.7, 2, 20); luce(s, (0, 3.2, 2.5), .5, 16, (1, .8, .55), a=(0, 3.3, 0)); scatta(s, n, w, h, (0, -4, 1.5), (0, 0, H / 2), W)
-tutto = {'moda': lambda n: moda(n, 640, 512), 'moderna': lambda n: moderna(n, 640, 512), 'atrio': lambda n: atrio(n, 384, 512), 'bar': lambda n: bar(n, 384, 512), 'tende_chiuse': lambda n: finestra(n, .9, 1.3, 384, 512, 'chiusa'), 'tende_aperte': lambda n: finestra(n, .9, 1.3, 384, 512, 'aperta'), 'tende_mezze': lambda n: finestra(n, .6, 1.2, 256, 512, 'mezza'), 'bottega': lambda n: bottega(n, 2.6, 2.05, 640, 512, 4), 'bottega_porta': lambda n: bottega(n, 1.05, 2.1, 256, 512, 9),
+def barbiere(n, w, h):  # salone da parrucchiere: poltrone, specchi illuminati, mensola coi flaconi, pavimento a scacchi (risorse/kit/barbiere.webp, lo monta app/mondo/parrucchieri.js)
+    s = pulisci(); r = random.Random(8); fondo(s, (.8, .9, 1), .35); W, H = 2.8, 2.5; X = 2.0; P = 3.3; guscio(X, P, 2.8, (.50, .47, .42), (.62, .61, .58), (.72, .71, .68)); N = mat('nero', (.012, .012, .014), .25); C = mat('cromo', (.75, .76, .78), .12); C.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = 1; L = mat('legno', (.10, .045, .02), .4); pelle = mat('pelle', (.016, .015, .016), .32); rosso = mat('rosso', (.42, .02, .02), .35)
+    for i in range(14):
+        for j in range(12):
+            if (i + j) % 2: scatola(-X + i * .29, -X + (i + 1) * .29, j * .29, min(P, (j + 1) * .29), 0, .004, N)
+    scatola(-X, X, P - .03, P, 0, 1.0, L); scatola(-X, X, P - .42, P - .03, .80, .86, L); scatola(-X, X, P - .43, P - .03, .86, .885, mat('marmo', (.62, .61, .58), .15)); Sp = mat('specchio', (.86, .88, .90), .03); Sp.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = 1; neon = mat('neon', (1, .93, .80), .5, 5.5)
+    for x in (-1.12, 0, 1.12):
+        scatola(x - .40, x + .40, P - .05, P - .03, 1.08, 2.18, neon); scatola(x - .365, x + .365, P - .07, P - .05, 1.115, 2.145, Sp); luce(s, (x, P - .5, 2.2), .5, 9, (1, .93, .82), a=(x, 1.6, .6))
+        for i in range(6): k = x - .42 + .165 * i + r.uniform(-.02, .02); q = r.uniform(.10, .21); giro([(0, 0), (.028, 0), (.028, q * .72), (.010, q * .82), (.010, q), (0, q)], 14, mat(f'fl{i % 4}', [(.05, .16, .30), (.62, .60, .56), (.30, .13, .03), (.04, .04, .05)][i % 4], .2), (k, P - .2 + r.uniform(-.08, .06), .885))
+    def poltrona(x, y, a):
+        T = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(a, 4, 'Z')
+        def g(o): o.matrix_world = T; return o
+        g(giro([(0, 0), (.29, 0), (.29, .03), (.10, .06), (.055, .09), (.055, .40), (0, .40)], 32, C)); 
+        for q, m in (((-.27, .27, -.26, .27, .42, .56), pelle), ((-.25, .25, -.33, -.22, .56, 1.10), pelle), ((-.13, .13, -.35, -.25, 1.14, 1.32), pelle), ((-.02, .02, -.31, -.28, 1.05, 1.18), C), ((-.33, -.27, -.24, .20, .66, .72), rosso), ((.27, .33, -.24, .20, .66, .72), rosso), ((-.32, -.28, .10, .14, .44, .66), C), ((.28, .32, .10, .14, .44, .66), C), ((-.28, .28, .42, .60, .17, .20), C), ((-.03, .03, .20, .50, .18, .44), C)):
+            o = g(scatola(*q, m)); b = o.modifiers.new('b', 'BEVEL'); b.width = .025 if m in (pelle, rosso) else .006; b.segments = 3
+    for x, a in ((-1.12, .35), (0, -.12), (1.12, -.4)): poltrona(x, 1.75, a)
+    for k in range(3): z = 1.0 + k * .42; scatola(-X, -X + .26, .5, 1.7, z - .03, z, L); [scatola(-X + .04, -X + .22, .56 + i * .19, .56 + i * .19 + .15, z, z + r.uniform(.10, .2), mat(f'as{i % 3}', [(.70, .69, .66), (.42, .02, .02), (.06, .12, .22)][i % 3], .9)) for i in range(6)]
+    faretti(s, 1.6, 1.2, 2.8, 4, 14); faretti(s, 1.6, 2.5, 2.8, 3, 9); scatta(s, n, w, h, (0, -5, 1.45), (0, 0, H / 2), W)
+tutto = {'barbiere': lambda n: barbiere(n, 720, 640), 'moda': lambda n: moda(n, 640, 512), 'moderna': lambda n: moderna(n, 640, 512), 'atrio': lambda n: atrio(n, 384, 512), 'bar': lambda n: bar(n, 384, 512), 'tende_chiuse': lambda n: finestra(n, .9, 1.3, 384, 512, 'chiusa'), 'tende_aperte': lambda n: finestra(n, .9, 1.3, 384, 512, 'aperta'), 'tende_mezze': lambda n: finestra(n, .6, 1.2, 256, 512, 'mezza'), 'bottega': lambda n: bottega(n, 2.6, 2.05, 640, 512, 4), 'bottega_porta': lambda n: bottega(n, 1.05, 2.1, 256, 512, 9),
   'geranio': lambda n: pianta(n, 256, 256, 'geranio', 2), 'cascata': lambda n: pianta(n, 256, 288, 'cascata', 3), 'palma': lambda n: pianta(n, 256, 320, 'palma', 5), 'cespo': lambda n: pianta(n, 256, 320, 'cespo', 6)}
 for n in QUALI or tutto: tutto[n](n)
