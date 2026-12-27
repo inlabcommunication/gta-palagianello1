@@ -37,7 +37,7 @@ def calcetto(B):
     cinta(B,[(0,3.6),(0,0),(W,0),(W,D),(41.2,D)],y,5,4.35,trav=(1.1,)); cinta(B,[(39.6,D),(0,D),(0,5.2)],y,5,4.35,trav=(1.1,))
     for a,b in (((0,3.6),(0,5.2)),((41.2,D),(39.6,D))): rete(B,a,b,y+2.2,y+5,'retealta'); B.tubo((a[0],y+2.2,a[1]),(b[0],y+2.2,b[1]),.03,'telaio',5)
     for x in (13.3,21.2,30.3): faro(B,x,-.6,y,1)
-    for x in (12,31): faro(B,x,D+.55,y,-1)
+    for x in (12,31): faro(B,x,D+.1,y,-1)
     if not B.lod:
         for x in (15.5,26): B.scatola(x,x+2.4,y+.4,y+.46,.35,.7,'legno',.01); [B.scatola(x+q,x+q+.06,y,y+.4,.38,.68,'telaio') for q in (.2,2.1)]
 def tribuna(B): # quattro gradoni che guardano il calcetto, il piano in cima, la scala a levante
@@ -45,9 +45,11 @@ def tribuna(B): # quattro gradoni che guardano il calcetto, il piano in cima, la
     B.piano(ret(-.2,23.65,36.6,z0),y,'cem',passo=5); B.quad((-.2,-.1,23.65),(-.2,-.1,z0),(-.2,y,z0),(-.2,y,23.65),'cem',(-1,0,0))
     for i in range(5):
         a=z0+i*p; b=a+p if i<4 else D; Y=y+(i+1)*h; B.quad((u0,Y-h,a),(u1,Y-h,a),(u1,Y,a),(u0,Y,a),'cem',(0,0,-1)); B.piano(ret(u0,a,u1,b),Y,'cem',passo=4)
+        if not B.lod: B.piani.append((u0,a,u1,b,Y)) # ci si cammina sopra
         for x,n in ((u0,-1),(u1,1)): B.quad((x,-.1,a),(x,-.1,b),(x,Y,b),(x,Y,a),'cem',(n,0,0))
         if i<4 and not B.lod:
             for x in (u0+7,17.45,u1-7): B.scatola(x-.6,x+.6,Y,Y+h/2,a+p/2,a+p,'cem',.01) # mezzi scalini
+    if not B.lod: [B.scatola(x-.6,x+.6,y,y+h/2,z0-.32,z0,'cem',.01) for x in (u0+7,17.45,u1-7)]
     T=y+5*h; B.quad((u0,-.1,D),(u1,-.1,D),(u1,T,D),(u0,T,D),'intonaco',(0,0,1)); B.scatola(u0-.05,u1+.05,T-.22,T+.02,D,D+.12,'cem',.02)
     P=[(u0+.1,z0+4*p),(u0+.1,D-.1),(u1-.1,D-.1),(u1-.1,z0+4*p)]
     for a,b in zip(P,P[1:]):
@@ -89,7 +91,7 @@ def sabbia(B): # il campo di sabbia dopo il padel: bordo di tavole, rete, righe 
     for a,b in (((x0,z0),(x1,z0)),((x1,z0),(x1,z1)),((x1,z1),(x0,z1)),((x0,z1),(x0,z0))): striscia(B,[a,b],.045,.06,'corda')
     for x in (x0-1,x1+1): B.tubo((x,-.3,m),(x,2.5,m),.05,'telaio',8); B.urto(x-.07,x+.07,m-.07,m+.07,0,2.5)
     rete(B,(x0-.6,m),(x1+.6,m),1.45,2.4,'rete'); [B.scatola(x0-.6,x1+.6,y,y+.06,m-.01,m+.01,'bianco') for y in (1.42,2.38)]; B.tubo((x0-1,2.43,m),(x1+1,2.43,m),.008,'telaio',4)
-    cinta(B,[(78.9,29.2),(92.4,29.2),(92.4,51.6),(78.9,51.6)],0,3,4.5,'telaio',.03); cinta(B,[(78.9,29.2),(78.9,38.5)],0,3,4.6,'telaio',.03); cinta(B,[(78.9,41),(78.9,51.6)],0,3,5.3,'telaio',.03)
+    cinta(B,[(87.4,29.2),(92.4,29.2),(92.4,51.6),(78.9,51.6),(78.9,29.2),(85.2,29.2)],0,3,4.5,'telaio',.03) # si entra dal parcheggio, di fronte ai tavolini
 def costruisci(B): calcetto(B); tribuna(B); tennis(B); bocce(B); sabbia(B)
 def mondo(L): r=ROT; return [[round(ORI[0]+x*math.cos(r)+z*math.sin(r),2),round(ORI[1]-x*math.sin(r)+z*math.cos(r),2)] for x,z in L]
 if __name__=='__main__':
