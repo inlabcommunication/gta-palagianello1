@@ -11,7 +11,7 @@ const fin = (L, su) => ({ fori: [['fin_vetro', [L * .28, L * .72], su, {}]] }), 
 const scuola = Object.fromEntries([1452, 1453, 1455, 1456, 1458].map(k => [k, { piani: 2, pt: 3.9, pi: 3.6, par: .5, muro: 'intonaco', tinta: '#eeebe6', sporco: .25, cornici: 0, marca: 0, cornicione: .35, zoccolo: T(.6, '#bdb8ae'), infissi: '#8a8f92', torrino: false, tettoCose: 1 }]));
 const rossi = muri => casa('#f4f3f0', 4, muri, { zoccolo: 0, marca: '#a56a63', soletta: '#a56a63', serranda: '#8f9296', porta: '#a56a63' }), tubi = { d: 1.4, ...pieno('#a56a63', .85), ring: 'tubi' };
 const chiaro = muri => casa('#e9d9bd', 4, muri, { ringhiera: NERO, soletta: '#d9cdb8', tapp: '#8a6a4a' });
-const pesca = (piani, muri) => casa('#e9c79c', piani, muri, { pt: 3.9, ringhiera: NERO, soletta: '#e2cdb0', tapp: '#8a6048', zoccolo: T(1.5, '#efe9de'), serranda: '#8b8780' });
+const pesca = (piani, muri) => casa('#e6bfa0', piani, muri, { pt: 3.9, ringhiera: NERO, soletta: '#e2cdb0', tapp: '#8a6048', zoccolo: T(1.5, '#efe9de'), serranda: '#8b8780' });
 const ocra = muri => casa('#dcb671', 3, muri, { soletta: '#d8bd84', persiana: '#4a3a30', tapp: '#5a4a3c', zoccolo: T(1.35, '#cdbfae', { mat: 'conci' }) });
 const crema = muri => casa('#f3ecda', 3, muri, { pt: 4.1, ringhiera: '#f1ede4', soletta: '#dd9f7e', marca: '#dd9f7e', persiana: '#7a3f34', tapp: '#8a4a3c', zoccolo: T(.7, '#e8c4a8') });
 export default {
@@ -77,5 +77,5 @@ export default {
   ],
   alberi: [['leccio', -73, -134, 1.1], ['leccio', -71.5, -128, 1], ['palma', -68, -106, .6], ['ulivo', -64, -92, .8], ['bouganvillea', -61.8, -20.6, 1], ['palma', -15, 56, .8]],
   via: { muri: [[[-82, -150], [-60, -152], [-40, -84], [-62, -74]]] },
-  oggetti: [['bidone_blu', -87.6, -147.6, 90], ['bidone_giallo', -87.9, -148.6, 90]],
+  oggetti: [['bidone_blu', -90.4, -144.3, 190], ['bidone_giallo', -91.5, -144.1, 190]],
 };

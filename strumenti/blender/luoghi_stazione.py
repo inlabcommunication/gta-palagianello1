@@ -52,14 +52,22 @@ def costruisci(B):
     if not B.lod: [B.vaso(x,z,4.75,.16,.24,q,.34,.45) for x,z,q in ((2.2,-hz+.12,0),(-1.5,-hz+.12,2))]
     # lati corti: mattoni verso via Roma, poi crema con due finestre alte, insegna azzurra, porte
     for i,(p0,p1) in enumerate((((-hx,-hz),(-hx,hz)),((hx,hz),(hx,-hz)))):
-        P=Parete(B,p0,p1); q=(lambda u:u) if i==0 else (lambda u:P.L-u); sg=lambda t0,t1:sorted((q(t0),q(t1)))
-        tratto(B,P,*sg(0,2.7),'mattoni',spo=.05); tratto(B,P,*sg(P.L-1.2,P.L),'mattoni',spo=.05)
-        fo=[dict(u=q(u),v=5.2,w=1.15,h=1.95,prof=.14,stile='buio') for u in (4.6,7.6)]+[dict(u=q(4.3),v=.12,w=1.3,h=2.45,prof=.16,stile='buio'),dict(u=q(7.7),v=1.15,w=1.7,h=1.35,prof=.16,stile='buio')]; tratto(B,P,*sg(2.7,P.L-1.2),'crema',fori=fo)
-        [persiane(P,f['u'],f['v'],f['w'],f['h']) for f in fo[:2]]; portina(P,q(4.3),.12,1.3,2.45); f=fo[3]
-        if not B.lod: P.box(f['u']-.85,f['u']+.85,1.15,2.5,-.12,-.09,'vetrosp'); [P.box(f['u']+x-.03,f['u']+x+.03,1.15,2.5,-.1,-.05,'portagr') for x in (-.82,0,.82)]; P.box(f['u']-.95,f['u']+.95,1.07,1.15,-.05,.07,'muro')
-        P.box(q(6.2)-1.6,q(6.2)+1.6,3.75,4.4,0,.14,'bianco',.01); B.f([P.p(q(6.2)-1.56,3.79,.145),P.p(q(6.2)+1.56,3.79,.145),P.p(q(6.2)+1.56,4.36,.145),P.p(q(6.2)-1.56,4.36,.145)],'scritta',P.n,[(0,0),(1,0),(1,1),(0,1)])
-        P.box(*sg(2.7,P.L-1.2),4.62,4.72,0,.04,'muro',tono=.85)
-        if not B.lod:
+        P=Parete(B,p0,p1); ovest=i==0; q=(lambda u:u) if ovest else (lambda u:P.L-u); sg=lambda t0,t1:sorted((q(t0),q(t1)))
+        # lato della piazzetta (foto 6703): mattoni per 4,1 m, poi intonaco crema sopra e lamiera grecata sotto, senza mattoni in fondo; il quadro col cuore e' un arredo (murale_cuore)
+        mu,fin_,uf,up,uc=(4.1,P.L,(6.05,8.9),6.0,7.55) if ovest else (2.7,P.L-1.2,(4.6,7.6),4.3,6.2)
+        tratto(B,P,*sg(0,mu),'mattoni',spo=.05)
+        if not ovest: tratto(B,P,*sg(P.L-1.2,P.L),'mattoni',spo=.05)
+        fs=[dict(u=q(u),v=5.2,w=1.1 if ovest else 1.15,h=1.95,prof=.14,stile='buio') for u in uf]; po=dict(u=q(up),v=.12,w=1.15 if ovest else 1.3,h=2.45,prof=.16,stile='buio')
+        if ovest: tratto(B,P,*sg(mu,fin_),'crema',4.72,F0,fs); tratto(B,P,*sg(mu,fin_),'doghe',-1.6,4.72,[po])
+        else: f=dict(u=q(7.7),v=1.15,w=1.7,h=1.35,prof=.16,stile='buio'); tratto(B,P,*sg(mu,fin_),'crema',fori=fs+[po,f])
+        [persiane(P,f_['u'],f_['v'],f_['w'],f_['h']) for f_ in fs]; portina(P,q(up),.12,po['w'],2.45)
+        if not B.lod and not ovest: P.box(f['u']-.85,f['u']+.85,1.15,2.5,-.12,-.09,'vetrosp'); [P.box(f['u']+x-.03,f['u']+x+.03,1.15,2.5,-.1,-.05,'portagr') for x in (-.82,0,.82)]; P.box(f['u']-.95,f['u']+.95,1.07,1.15,-.05,.07,'muro')
+        P.box(q(uc)-1.1,q(uc)+1.1,3.72,4.4,0,.14,'bianco',.01); B.f([P.p(q(uc)-1.07,3.75,.145),P.p(q(uc)+1.07,3.75,.145),P.p(q(uc)+1.07,4.37,.145),P.p(q(uc)-1.07,4.37,.145)],'scritta',P.n,[(0,0),(1,0),(1,1),(0,1)])
+        P.box(*sg(mu,fin_),4.62,4.74,0,.04,'muro',tono=.85)
+        if not B.lod and ovest: # bacheche bianche sui mattoni, una scura fra i mattoni e la porta
+            for u,v0,v1 in ((2.05,1.15,2.25),(2.05,2.35,2.95),(3.15,1.15,2.2),(3.15,2.3,2.95)): P.box(u-.45,u+.45,v0,v1,.05,.12,'bianco',.01)
+            P.box(4.55,5.15,1.2,2.7,0,.1,'lamella',.01)
+        elif not B.lod:
             for u in (3.2,5.5): P.box(q(u)-.2,q(u)+.2,1.3,1.85,0,.14,'lamella',.01)
             condizionatore(P,q(6.1),2.75)
     # fronte sud: campate di mattoni e di intonaco, porta al centro

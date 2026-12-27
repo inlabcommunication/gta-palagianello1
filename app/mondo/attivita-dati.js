@@ -78,7 +78,7 @@ export const ATTIVITA = [
   {"n": "PRINCIPE CARNI", "t": "macelleria", "s": "MACELLERIA", "civ": "6", "via": "Via Giosuè Carducci", "casa": 993, "muro": 4, "x": 9.45, "l": 4.4, "p": [-160.9, -89.4], "r": -2.925},
   {"n": "PROPOSTE", "t": "negozio", "s": "ABBIGLIAMENTO DONNA", "civ": "35", "via": "Via Mottola", "casa": 947, "muro": 1, "x": 5.51, "l": 4.4, "p": [-148.9, -288.8], "r": 1.541},
   {"n": "RED ANGEL", "t": "negozio", "s": "ABBIGLIAMENTO", "civ": "5", "via": "Piazza Lorenzo Greco", "casa": 1033, "muro": 0, "x": 4.41, "l": 4.4, "p": [-143.5, 19.7], "r": 0.231},
-  {"n": "RED BARBER", "t": "capelli", "s": "BARBIERE", "civ": "41", "via": "Via Regina Margherita", "casa": 519, "muro": 1, "x": 1.85, "l": 3.2, "p": [-235.3, 6.2], "r": 0.209},
+  {"n": "RED BARBER", "t": "capelli", "s": "BARBIERE", "civ": "41", "via": "Via Regina Margherita", "casa": 519, "muro": 2, "x": 0.95, "l": 1.9, "p": [-227.8, 2.6], "r": 1.777},
   {"n": "REROC", "t": "negozio", "s": "ABBIGLIAMENTO", "civ": "31", "via": "Via Roma", "casa": 2125, "muro": 0, "x": 4.87, "l": 4.4, "p": [54.0, -230.2], "r": 0.016},
   {"n": "ROAN ELETTRONICA", "t": "negozio", "s": "ELETTRONICA", "civ": "6", "via": "Piazza Lorenzo Greco", "casa": 1538, "muro": 4, "x": 7.35, "l": 4.4, "p": [-128.6, 49.5], "r": -2.911},
   {"n": "SALA GIOCHI", "t": "giochi", "s": "BILIARDO E FLIPPER", "civ": "", "via": "Corso Repubblica", "casa": 909, "muro": 3, "x": 3.95, "l": 3, "p": [-213.3, -241.2], "r": -1.596},
