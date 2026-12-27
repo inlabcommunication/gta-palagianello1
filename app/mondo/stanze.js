@@ -16,7 +16,7 @@ export class Stanza {
   W(x, z) { return [this.g.position.x + x, this.g.position.z + z]; }
   /** materiale con texture vera: M('legno',{c:'#5a3a22',r:.5}) o tinta unita: M(null,{c,r,m,e}) */
   M(nome, o = {}) {
-    const k = nome + JSON.stringify(o); let m = this.mat.get(k); if (m) return m; const C = { color: o.c || '#ffffff', roughness: o.r ?? (nome ? 1 : .6), metalness: o.m ?? (nome ? 1 : 0), envMapIntensity: o.env ?? 1 };
+    const k = nome + JSON.stringify(o.t ? { ...o, t: o.t.uuid } : o); let m = this.mat.get(k); if (m) return m; const C = { color: o.c || '#ffffff', roughness: o.r ?? (nome ? 1 : .6), metalness: o.m ?? (nome ? 1 : 0), envMapIntensity: o.env ?? 1 };
     if (nome) { const i = s => { const t = immagine(`materiali/${nome}_${s}.webp`, { colore: s === 'c', aniso: 8 }); return t; }; C.map = i('c'); C.normalMap = i('n'); C.normalScale = new THREE.Vector2(o.ns ?? 1, -(o.ns ?? 1)); const a = i('a'); C.roughnessMap = a; C.metalnessMap = a; C.metalness = o.m ?? (nome === 'ferro' || nome === 'lamiera' ? 1 : 0); }
     if (o.e) { C.emissive = o.e; C.emissiveIntensity = o.ei ?? 1; } if (o.t) { C.map = o.t; } if (o.op !== undefined) { C.transparent = true; C.opacity = o.op; C.depthWrite = false; } if (o.due) C.side = THREE.DoubleSide; if (o.v) C.vertexColors = true; if (o.taglio) C.alphaTest = o.taglio;
     m = new (o.luce ? THREE.MeshBasicMaterial : THREE.MeshStandardMaterial)(o.luce ? { color: o.c, map: o.t || null, toneMapped: o.tono ?? true, transparent: !!o.op, alphaTest: o.op ? .02 : 0, depthWrite: !o.op } : C); m.userData.lato = nome ? LATI[nome] || 2 : 1; m.userData.tex = nome; if (o.rip) m.userData.lato *= o.rip; this.mat.set(k, m); return m;

@@ -30,7 +30,7 @@ export async function creaTerreno() {
     /** quota calpestabile: terreno + marciapiede */
     suolo(x, z) { const c = indice(x, z); return T.quota(x, z) + (c && RIAL.has(c - 1) ? RI : 0); },
     /** come suolo, ma conta anche ponti e solai: il piano piu alto sotto y+gradino */
-    altezza(x, z, y = 1e9, gradino = .55) { let h = T.suolo(x, z); for (const p of T.ponti) { if (x < p.x0 || x > p.x1 || z < p.z0 || z > p.z1) continue; const q = p.alto(x, z); if (q !== null && q > h && q <= y + gradino) h = q; } return h; },
+    altezza(x, z, y = 1e9, gradino = .55) { let h = T.suolo(x, z); for (const p of T.ponti) { if (x < p.x0 || x > p.x1 || z < p.z0 || z > p.z1) continue; const q = p.alto(x, z); if (q !== null && q > h && q <= y + (p.scalino > gradino && gradino >= .5 ? p.scalino : gradino)) h = q; } return h; },
     natura(x, z) { const i = Math.round((x - X0) / S), j = Math.round((z - Z0) / S); return i < 0 || j < 0 || i >= NX || j >= NZ ? 0 : natura[j * NX + i]; }, classiNatura: pt.meta.classi,
     pezzoDi: (x, z) => Math.floor((z - Z0) / LATO) * NC + Math.floor((x - X0) / LATO), righe: M.nr,
     origine: id => [X0 + (id % NC) * LATO, Z0 + Math.floor(id / NC) * LATO], geometria, triangoli, RIAL

@@ -1,5 +1,6 @@
 // Il Pala Padel ha chi lo manda avanti: fuori dal recinto, all'angolo sulla strada, c'e' sempre Matteo, per tutti il Direttore Menzcuggi, e qualche volta anche Ciro. Il Direttore non gioca: organizza. Trova lui le tre persone che mancano e la partita parte due contro due.
 import { alBuio, parla, scegli } from './aiuti.js';
+/** due contro due con un amico: lui gioca con te, gli altri due sono Michele e Anna */ export const coppia = (nome, persona) => [{ nome, persona }, { nome: 'Michele', persona: 'uomo06' }, { nome: 'Anna', persona: 'donna02' }];
 const DIR = 'Direttore Menzcuggi', AMICI = [['Vito', 'uomo05'], ['Lucia', 'ruolo-padellista_donna'], ['Michele', 'uomo06'], ['Anna', 'donna02'], ['Franco', 'uomo01'], ['Rosa', 'donna05']], CIRO = { nome: 'Ciro', persona: 'uomo04' };
 export function creaPadel(G) {
   if (!G.citta.posti?.padel) return null; const X = 114.3, Z = -498.9; let dir = null, ciro = null, t = 0, visto = false, occupato = false;
