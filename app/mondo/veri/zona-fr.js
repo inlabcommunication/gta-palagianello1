@@ -1,10 +1,12 @@
 // Le case rosse della mappa, rifatte sulle foto di Street View dell'utente (strumenti/mondo/foto_rosse.py: numero della foto, taratura, facciata raddrizzata). Una via per volta.
-import { palazzo, pf, bal, fascia, T } from './mani.js';
+import { palazzo, pf, bal, fascia, T, NERO } from './mani.js';
 import { muro, porta, vetri, box, saraci, vetro, fin, grata, buco, nastro, balcone, pieno, pluv, conta, posta, clima, panni, fiori, riga, pezzo, quadro, nuova, vecchia } from './frasi.js';
 const BRU = '#5b4032', TRAV = '#dcdbe0', MARR = '#4b3630', ROS = '#9c4a38', BIA = '#efece6', vuoto = (x, l, h, prof, tinta, p = 0, o) => ({ fori: [['vano', x, p, { l, h, prof, tinta, fondo: .95, ...o }]] });
+/** porte e finestre sulla parete in fondo a un portico profondo z: [modello, x, altezza da terra, tinta] */
+const dentro = (z, ...l) => ({ pezzi: l.map(([m, x, y, tinta]) => [m, x, y || 'terra', { z: -z, tinta }]) });
 export default {
   // sulle foto i confini fra una casa e l'altra stanno 4-7 metri piu' in la' che sulla carta: i corpi si rifanno
-  via_case: [1547, 1552, 1572, 1577, 1579, 1575],
+  via_case: [1899, 1900, 1547, 1552, 1572, 1577, 1579, 1575],
   case: {
     // --- VIA RODOLFO MORANDI (foto 73-76), lato sud andando verso Via Boccaccio
     // il palazzo d'angolo col Corso: travertino a terra, meta' grigia coi finestroni bassi e meta' arancio coi balconi lunghi
@@ -17,15 +19,18 @@ export default {
     { piani: 4, pt: 3.7, pi: 3.05, stile: 'anni70', tinta: '#dc9367', ringhiera: '#2f3a38', soletta: '#d9cdbc', serranda: '#7a7068', zoccolo: 0, torrino: false, fili: 0 }),
     // la casa gialla con la loggia: portico dietro al graticcio rosa, balcone bianco a stecche per tutta la larghezza, tetto che sporge
     9987: palazzo({
-      1: muro({ tratti: [{ da: 0, a: 13.9, y0: -1, y1: 3.75, muro: 'piastre', tinta: '#e3dedd', zoccolo: 0 }] }, fin(3.4, 0, '#8c6a58', { l: 1.9, h: 1.5, dy: 1 }), pluv([5.4, '#6a4032']), vuoto(8.1, 2.8, 3.25, 2, '#cdb997', 0, { fondo: .4 }), vuoto(11.75, 3.3, 3.25, 2, '#cdb997', 0, { fondo: .4 }), { fori: [pf(3.6, 1, 'pf_vetro', { l: 1.5, tinta: '#eceef0' }), ['fin_vetro', 1.5, 1, { l: .9, h: 1.2, dy: 1, tinta: '#eceef0' }]] }, vuoto(7.6, 3.7, 2.85, 1.7, '#e0cb95', 1, { dy: .02 }), vuoto(11.75, 3.5, 2.85, 1.7, '#e0cb95', 1, { dy: .02 }), { balconi: [bal(.05, 13.85, 1, { d: 1.05, tinta: '#eeeeea', soletta: '#e2d3a6', sp: .3 })] }, riga(0, 13.9, 7.1, 7.3, '#d9cba2', 1.2), conta(.8, 1)),
+      1: muro({ tratti: [{ da: 0, a: 13.9, y0: -1, y1: 3.75, muro: 'piastre', tinta: '#e3dedd', zoccolo: 0 }] }, fin(3.4, 0, '#8c6a58', { l: 1.9, h: 1.5, dy: 1 }), pluv([5.4, '#6a4032']), vuoto(8.1, 2.8, 3.25, 2, '#cdb997', 0, { fondo: .4 }), vuoto(11.75, 3.3, 3.25, 2, '#cdb997', 0, { fondo: .4 }), { fori: [pf(3.6, 1, 'pf_vetro', { l: 1.5, tinta: '#eceef0' }), ['fin_vetro', 1.5, 1, { l: .9, h: 1.2, dy: 1, tinta: '#eceef0' }]] }, vuoto(7.6, 3.7, 2.85, 1.7, '#e0cb95', 1, { dy: .02 }), vuoto(11.75, 3.5, 2.85, 1.7, '#e0cb95', 1, { dy: .02 }), { balconi: [bal(.05, 13.85, 1, { d: 1.05, tinta: '#eeeeea', soletta: '#e2d3a6', sp: .3 })] }, riga(0, 13.9, 7.1, 7.3, '#d9cba2', 1.2), dentro(1.9, ['porta_vetri', 11.9, 0, '#5b4032'], ['fin_vetro', 8.1, 1, '#7a4a34']), dentro(1.6, ['porta_vetri', 7.6, 4, '#eceef0'], ['porta_vetri', 11.75, 4, '#eceef0']), conta(.8, 1)),
       0: {}, 2: {}, 3: {} }, { piani: 2, pt: 4, pi: 3.2, par: .1, tinta: '#ead9a8', zoccolo: 0, fili: 0, cornicione: 0, sporco: .4, torrino: false, tettoCose: 1 }),
     // la casa bassa rifatta da poco: fascione marrone che sporge, box scuro, ingressi rientrati
     9988: palazzo({
-      8: muro(porta(4.3, '#9a5636', { l: .85 }), vuoto(5.55, 1.3, 2.75, 1.3, '#dccdbd'), porta(6.85, '#7a4026', { l: 1.05 }), fin(8.5, 0, '#6b4638', { l: 1.3, h: 1.4, dy: 1.05 }), pluv([7.75, '#6a4032']), box(13, '#4a342c', 2.4, 2.65), pezzo(11.7, 14.4, -1, 3, '#d9ccc2'), { fasce: [[6.4, 14.4, 3.45, 4.55, { tinta: MARR, sp: 1.1 }], [6.4, 14.4, 4.55, 4.6, { tinta: '#cfc8c0', sp: 1.14 }], [.05, 6.4, 2.95, 3.5, { tinta: MARR, sp: 1 }]] }, posta(11.4)),
+      8: muro(porta(4.3, '#9a5636', { l: .85 }), vuoto(5.55, 1.3, 2.75, 1.3, '#dccdbd'), porta(6.85, '#7a4026', { l: 1.05 }), dentro(1.2, ['porta_pannelli', 5.55, 0, '#7a4026']), fin(8.5, 0, '#6b4638', { l: 1.3, h: 1.4, dy: 1.05 }), pluv([7.75, '#6a4032']), box(13, '#4a342c', 2.4, 2.65), pezzo(11.7, 14.4, -1, 3, '#d9ccc2'), { fasce: [[6.4, 14.4, 3.45, 4.55, { tinta: MARR, sp: 1.1 }], [6.4, 14.4, 4.55, 4.6, { tinta: '#cfc8c0', sp: 1.14 }], [.05, 6.4, 2.95, 3.5, { tinta: MARR, sp: 1 }]] }, posta(11.4)),
       0: {}, 1: {}, 2: {}, 3: {}, 4: {}, 5: {}, 6: {} }, { piani: 1, pt: 3.6, par: .85, tinta: '#e6d8ca', zoccolo: 0, fili: 0, cornicione: 0, sporco: .06, torrino: false, tettoCose: 1 }),
     // la casetta gialla d'angolo: portico a pilastri col ferro verde
     1574: palazzo({
-      3: muro(vuoto(1.95, 3, 3.25, 2.6, '#e8c768'), vuoto(5.5, 3.1, 3.25, 2.6, '#e8c768'), vuoto(9.05, 3, 3.25, 2.6, '#e8c768'), riga(0, 11, 3.45, 3.72, '#dccb9c', .55)) }, { piani: 1, pt: 3.7, par: .3, tinta: '#e6d6a6', persiana: '#7a4a34', porta: '#7a4a34', zoccolo: 0, fili: 0, cornicione: 0, sporco: .25, torrino: false }),
+      3: muro(vuoto(1.95, 3, 3.25, 2.6, '#e8c768'), vuoto(5.5, 3.1, 3.25, 2.6, '#e8c768'), vuoto(9.05, 3, 3.25, 2.6, '#e8c768'), dentro(2.5, ['fin_vetro', 1.95, 1, '#7a4a34'], ['porta_pannelli', 5.5, 0, '#7a4a34'], ['fin_vetro', 9.05, 1, '#7a4a34']), riga(0, 11, 3.45, 3.72, '#dccb9c', .55)) }, { piani: 1, pt: 3.7, par: .3, tinta: '#e6d6a6', persiana: '#7a4a34', porta: '#7a4a34', zoccolo: 0, fili: 0, cornicione: 0, sporco: .25, torrino: false }),
+    // --- PIAZZA DEL ROSARIO (foto 25): la villa col tetto di coppi a quattro acque
+    9994: palazzo({ 2: { fori: [['finestra_inferriata', 1.6, 0, { l: 1.2, h: 1.4 }], ['porta_pannelli', 4.4, 0, { tinta: '#6b3b2a' }], ['porta_arco_vetri', 1.7, 1, { l: 1.5, h: 2.5, tinta: '#5f3226' }], ['fin_persiane', 4.6, 1, {}], ['fin_persiane', 8.3, 0, {}], pf(9.9, [0, 1])], balconi: [bal(.1, 3.4, 1, { d: 1.3, ring: 'ricci' }), bal(7.9, 12.1, 1, { d: 1.2, ring: 'ricci' })] },
+      1: { fori: [['fin_persiane', [2, 6], [0, 1], {}]] }, 3: { fori: [['fin_persiane', 8, 1, { l: 1.4, h: 1.6, tinta: '#8a4a30' }], ['fin_vetro', 2, 0, {}]] }, 0: fin(6, [0, 1]) }, { piani: 2, tinta: '#e8c6a4', tetto: 'coppi', quattro: true, cornicione: [1, '#e9e0cf'], ringhiera: NERO, persiana: '#6b3b2a', zoccolo: T(1, '#e4cfae', { mat: 'piastre' }), torrino: false }),
     // --- lato nord
     // il palazzo d'angolo col Corso: travertino a lastroni con due box, sopra piastrelle color mattone con le finestre strette, balcone bianco lungo
     1542: palazzo({ 3: { tratti: [{ da: 0, a: 5.8, y0: -1, y1: 3.55, muro: 'piastre', tinta: TRAV, zoccolo: 0 }], fori: [['fin_nastro', 2.8, 0, { l: 1.4, h: .6, dy: 2 }], pf(2.8, [1, 2], 'pf_avvolgibile')], balconi: [bal(.3, 5.5, [1, 2], { ring: 'rombi', d: 1.2 })] },
@@ -87,6 +92,7 @@ export default {
     739: vecchia(2, '#f8f6f1', { 3: muro(porta(3.2, '#7a4a3a'), fin([1.4, 4.9], 1, '#cf6a4a')) }, { sporco: .15, cornicione: [1, '#eeeae0'] }),
   },
   nuove: {
+    9994: { p: [[-29.8, 54.9], [-17.6, 52.2], [-19.7, 42.9], [-31.8, 45.7]], k: [1, 2, 3, 3] },
     9986: { p: [[-114.5, 160.2], [-117, 148.5], [-129.9, 151.4], [-127.4, 163.1]], k: [1, 3, 3, 1] },
     9987: { p: [[-100.5, 159.5], [-103.4, 145.45], [-117, 148.5], [-114.2, 161.3]], k: [1, 3, 1, 1] },
     9988: { p: [[-100.5, 159.5], [-95, 158.6], [-93.9, 158.3], [-94, 157.8], [-89.2, 156.7], [-88.6, 155.8], [-89.2, 153.5], [-86.9, 153], [-89.3, 142.3], [-103.4, 145.45]], k: [1, 1, 3, 3, 3, 3, 3, 0, 3, 0] },
@@ -109,5 +115,6 @@ export default {
     { tipo: 'intonaco', h: .85, p: [[-95.45, 136.53], [-94.3, 136.27]], tinta: BIA, cappello: 'pietra', tcappello: ROS }, { tipo: 'scura', h: .45, sopra: .9, p: [[-95.45, 136.53], [-94.3, 136.27]] }, { tipo: 'intonaco', h: 1.5, p: [[-92.1, 135.78], [-91.1, 135.56]], tinta: BIA, cappello: 'pietra', tcappello: ROS },
   ],
   oggetti: [['segnale_divieto_sosta', -120.9, 142.9, 260], ['graticcio_rosa', -111.37, 147.13, 347.4], ['graticcio_arco', -114.9, 147.92, 347.4], ['cancelletto_tettino', -96.25, 136.72, 167.4], ['cancello_onda', -93.2, 136.03, 167.4], ['lampione_alto', -88.4, 135.7, 167]],
-  via: { alberi: [[[-129.5, 151.5], [-79, 140], [-77.5, 131], [-81, 124], [-122, 134]]], oggetti: [[[-121.5, 142.4], [-80, 133.2], [-79.4, 136], [-120.8, 145.2]], [[-129.5, 151.2], [-78.8, 139.8], [-79.5, 137], [-130, 148.6]]] },
+  via: { /* strisce gialle: Via Morandi (foto 74-76), Via Tateo davanti alla caserma (foto 83), Via Matteotti lato sud (foto 101) */ gialle: [[[-131, 151.5], [-80, 141], [-81, 136], [-132, 146.5]], [[-94, -281], [-88, -281], [-88.5, -248], [-95, -248]], [[-62, -155.5], [-30, -161.2], [-10, -164], [-10, -160], [-30, -156.5], [-62, -150]]], posti: [[[-62, -156.2], [-30, -162], [-30, -168], [-62, -162]]],
+    alberi: [[[-129.5, 151.5], [-79, 140], [-77.5, 131], [-81, 124], [-122, 134]]], oggetti: [[[-134, 141], [-134, 151], [-126, 149.5], [-127, 141]], [[-121.5, 142.4], [-80, 133.2], [-79.4, 136], [-120.8, 145.2]], [[-129.5, 151.2], [-78.8, 139.8], [-79.5, 137], [-130, 148.6]]] },
 };
