@@ -46,7 +46,6 @@ export const ATTIVITA = [
   {"n": "FOCACCERIA CHIELLI", "t": "panificio", "s": "PANIFICIO", "civ": "56", "via": "Via Giacomo Matteotti", "casa": 2324, "muro": 0, "x": 5.59, "l": 3.2, "p": [108.0, -161.4], "r": -3.137},
   {"n": "CENTRO SCOMMESSE", "t": "giochi", "s": "SCOMMESSE", "civ": "148", "via": "Corso Antonio Gramsci", "casa": 1069, "muro": 2, "x": 3.45, "l": 2.9, "p": [-135.9, 177.5], "r": 1.794},
   {"n": "FUORI DI FESTA", "t": "negozio", "s": "CARTOLERIA", "civ": "18", "via": "Piazza Vittorio Emanuele II", "casa": 384, "muro": 0, "x": 2.45, "l": 4.4, "p": [-223.8, -282.3], "r": -0.077},
-  {"n": "GIACAR", "t": "supermercato", "s": "SUPERMERCATO", "civ": "", "via": "Via Giacomo Matteotti", "casa": 976, "muro": 2, "x": 3.05, "l": 5.6, "p": [-144.1, -133.7], "r": -2.919},
   {"n": "GIGANTE D'ITALIA", "t": "pizzeria", "s": "FOCACCERIA PIZZERIA", "civ": "70", "via": "Via Fratelli Cairoli", "casa": 1486, "muro": 3, "x": 5.91, "l": 3.2, "p": [-85.2, -66.0], "r": -2.903},
   {"n": "GIOIELLERIA NUOVA IDEA", "t": "gioielli", "s": "GIOIELLERIA", "civ": "31", "via": "Via Mottola", "casa": 949, "muro": 1, "x": 5.83, "l": 3.2, "p": [-149.1, -281.5], "r": 1.542},
   {"n": "GL EDILIZIA", "t": "fai_da_te", "s": "MATERIALI EDILI", "civ": "", "via": "Via dello Sport", "casa": 2829, "muro": 6, "x": 2.11, "l": 3.72, "p": [390.0, -38.2], "r": 0.095},
