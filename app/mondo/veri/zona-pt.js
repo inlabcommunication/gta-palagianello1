@@ -80,8 +80,8 @@ export default {
   ],
   oggetti: [
     ['castello_giochi', -397.4, 53, 100], ['altalena', -397.6, 61.6, 80], ['panchina', -391.4, 64, 250], ['insegna_parco', -381.8, 79.4, 118], ['dissuasore', -379, 85.4, 0], ['cestino', -388.9, 67.3, 110], ['lampione_alto', -399.4, 58, 90], ['segnale_divieto_sosta', -380.8, 81.2, 300],
-    ['segnale_divieto_accesso', -307.6, 85, 90], ['lampione_alto', -340, 96.4, 270], ['lampione_alto', -334.6, 115, 200], ['lampione_alto', -345.2, 131.6, 60], ['lampione_alto', -288.6, 120.4, 270], ['segnale_strisce', -339.8, 91, 90], ['vaso_bianco_grande', -298.8, 106.2, 180], ['vaso_bianco_grande', -293.4, 106.4, 180], ['vaso_nero_alto', -347.6, 95, 98],
-    ['stendino', -379.8, 59.6, 280], ['bidone_giallo', -378.6, 63, 280], ['bidone_verde', -378.4, 64, 280], ['bidone_grigio', -378.8, 62.2, 280], ['cassonetti', -361.4, 90.6, 350]
+    ['segnale_divieto_accesso', -307.6, 85, 90], ['lampione_alto', -338.7, 96.1, 270], ['lampione_alto', -334.7, 113.9, 200], ['lampione_alto', -345.2, 131.6, 60], ['lampione_alto', -288.6, 120.4, 270], ['segnale_strisce', -339.8, 91, 90], ['vaso_bianco_grande', -298.8, 106.2, 180], ['vaso_bianco_grande', -293.4, 106.4, 180], ['vaso_nero_alto', -347.6, 95, 98],
+    ['stendino', -378.3, 59.1, 280], ['bidone_giallo', -378.6, 63, 280], ['bidone_verde', -378.4, 64, 280], ['bidone_grigio', -378.8, 62.2, 280], ['cassonetti', -361.4, 90.6, 350]
   ],
   // le auto in sosta dove sono nelle foto
   posti: [[-344.6, 93, 184], [-342.4, 108.6, 192], [-341, 115.6, 192], [-339.2, 125, 192], [-391, 53.2, 108], [-390, 56.2, 108], [-389, 59.2, 108], [-388, 62.2, 108], [-381.6, 52.4, 162], [-352, 79.6, 82], [-358, 80.4, 82], [-300, 116.6, 100], [-304.4, 117.6, 100], [-308.8, 118.6, 100], [-313.4, 119.4, 100], [-317.6, 120, 100], [-322, 121.4, 105], [-326.4, 122.8, 105], [-303.6, 91.4, 87], [-310, 91.2, 87], [-325.4, 92.6, 85], [-372.6, 60, 5]],

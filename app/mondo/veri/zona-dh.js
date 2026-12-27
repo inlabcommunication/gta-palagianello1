@@ -10,7 +10,7 @@ export default {
   oggetti: [
     // inizio di Corso Repubblica (foto 8, 9, 6706): due pergole bianche contro le case dell'Aleph coi tavolini chiari sotto, tavoli neri e sedie ocra verso il corso, vasi antracite, vaso bianco col banano, bidone nero
     ['pergola_bianca', -225.2, -246.4, 98], ['pergola_bianca', -225.8, -250.7, 98],
-    ...[[-225.6, -244.9], [-224.7, -247.6], [-226, -251.4]].flatMap(([x, z]) => lungo(x, z, 'tavolino_bar', 'sedia_bianca')),
+    ...[[-225.2, -243.3], [-224.7, -248.2], [-226, -251.4]].flatMap(([x, z]) => lungo(x, z, 'tavolino_bar', 'sedia_bianca')),
     ...[[-222.1, -247.2], [-221, -249.7], [-221.4, -252.3], [-219.6, -251.4], [-219.4, -254], [-221.3, -255], [-219.3, -256.6]].flatMap(([x, z]) => lungo(x, z, 'tavolo_nero', 'sedia_ocra')),
     ['tavolo_alto_nero', -222.5, -244.7, 0], ['sgabello_nero', -223.1, -244.5, 0], ['sgabello_nero', -221.9, -244.5, 0],
     ['vaso_nero_alto', -219.4, -245, 0], ['vaso_bianco_grande', -218.2, -245.8, 0], ['barile_nero', -217.8, -246.8, 0], ['vaso_nero_alto', -217.7, -247.7, 0], ['vaso_nero_alto', -218.1, -258.6, 0], ['vaso_cactus', -223.2, -249.1, 0],
