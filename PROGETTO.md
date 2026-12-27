@@ -97,6 +97,7 @@ export default {
       persiana, tapp, porta, infissi, ringhiera, serranda, tenda, soletta: '#…',   // colori di serie della casa
       auto: false,                           // i muri non descritti restano senza aperture (se manca: si riempiono a caso con gli stessi colori)
       tettoCose: 0, torrino: true|false,
+      fili: 0,                       // niente fili della luce sul muro (nelle foto non ci sono)
       muri: {
         2: {                                 // numero del muro nella pianta (mappina.py … muri; oppure foto_vere.py sopra). Puo' ridire muro, tinta, sporco, zoccolo, cornici… solo per se'
           tratti: [{ da, a, y0, y1, muro, tinta, sporco, zoccolo }],                   // pezzo di muro d'altro colore o materiale (tutto facoltativo: da/a in x, y0/y1 in y)

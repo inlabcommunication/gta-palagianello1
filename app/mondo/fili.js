@@ -10,7 +10,7 @@ function nastro(t, A, B, p, l, ox, oz, n = 8) {
 }
 /** fili fissati al muro sotto il primo solaio e una discesa verso il contatore */
 export function filiMuro(t, c, ox, oz) {
-  const u = c.u; if ((c.stile !== 'antico' && c.stile !== 'anni50') || u.piani < 1 || caso(u.id) < .3) return;
+  const u = c.u; if ((c.stile !== 'antico' && c.stile !== 'anni50') || u.piani < 1 || u.vera?.fili === 0 /* nelle foto i fili non ci sono */ || caso(u.id) < .3) return;
   for (const w of c.pareti) {
     if (w.k !== 3 || w.L < 3 || w.fori.some(f => f.locale)) continue; const alto = u.y + u.pt - .3, cima = w.fori.filter(f => f.y < alto - .4).reduce((m, f) => Math.max(m, f.y + f.h + .28), 0), y = Math.max(alto, cima); if (y > c.gronda - .4 || w.fori.some(f => f.y < y + .05 && f.y + f.h > y - .12)) continue;
     const P = (x, yy, o = .05) => [w.x + w.dx * x + w.nx * o, yy, w.z + w.dz * x + w.nz * o], n = Math.max(1, Math.round(w.L / 2.6)); for (const [dy, l] of [[0, .032], [-.07, .02]]) for (let i = 0; i < n; i++) nastro(t, P(w.L * i / n, y + dy), P(w.L * (i + 1) / n, y + dy), .035 + .03 * caso(u.id + i + dy), l, ox, oz, 2);

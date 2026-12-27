@@ -13,7 +13,7 @@ export const ARREDI = {
 export function comeSta(s) { const q = s?.stanza || {}, o = {}; for (const k in ARREDI) { const V = ARREDI[k][1]; o[k] = k === 'altro' ? (Array.isArray(q.altro) ? q.altro.filter(v => V[v]) : []) : V[q[k]] ? q[k] : Object.keys(V)[0]; } return o; }
 export const mio = (s, k, v) => !ARREDI[k][1][v][1] || (s.stanza?.presi || []).includes(k + ':' + v);
 /** trofei e ricordi guadagnati: [id, nome, quante volte] */
-const RICORDI = [['biliardo', 'Coppa di biliardo del Mixò'], ['carte', 'Coppa di briscola del Mixò'], ['freccette', 'Coppa di freccette del Mixò'], ['toro', 'Volante d’oro di Rocco'], ['bar', 'Tazza del re del Mixò'], ['orecchiette', 'Orecchiette di zia Nunzia'], ['cornetti', 'Cornetto d’onore di Teresa'], ['cataldo', 'Coppola di zio Cataldo'], ['serenata', 'Chitarrina di Tonino'], ['tesoro', 'Cassetta del tesoro'], ['ballo', 'Tamburello di Lucia']];
+const RICORDI = [['biliardo', 'Coppa di biliardo del Mixò'], ['carte', 'Coppa di briscola del Mixò'], ['freccette', 'Coppa di freccette del Mixò'], ['toro', 'Volante d’oro di Rocco'], ['bar', 'Tazza del re del Mixò'], ['orecchiette', 'Orecchiette di nonna Rachele'], ['cornetti', 'Cornetto d’onore di Teresa'], ['cataldo', 'Coppola di zio Cataldo'], ['serenata', 'Chitarrina di Tonino'], ['tesoro', 'Cassetta del tesoro'], ['ballo', 'Tamburello di Lucia']];
 export function ricordi(s) { return RICORDI.map(([id, n]) => [id, n, ['biliardo', 'carte', 'freccette'].includes(id) ? (s.trofei || []).filter(t => t.id === id).length : s.memoria?.[id] ? 1 : 0]); }
 // ---------- i ricordi in piccolo, tutti sui 20 cm, appoggiati in (0,0,0) col davanti verso +z
 function cose(S) {

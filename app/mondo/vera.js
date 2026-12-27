@@ -45,7 +45,7 @@ export function descrivi(w, a) {
     const vano = m0 === 'vano', m = vano ? m0 : modulo(M, m0); if (!m) continue; const F = vano ? [2, 2.4, 0] : M[m].foro; if (!F) { console.warn('non e\' un\'apertura: ' + m0 + ', casa ' + u.id); continue; } const l = o.l ?? F[0], h = o.h ?? F[1];
     for (const p of lista(ps)) for (const x of lista(xs)) {
       const y = !p && !F[2] && o.dy === undefined ? base(w, x, 1) : H(p) + (o.dy ?? F[2]) + (!F[2] && p > 0 ? .02 : 0); if (chiuso(x, y, l, h)) continue;
-      const c = o.cornice ?? D.cornici ?? V.cornici, f = { x, y, l, h, sotto: !!F[2], alto: p > 0, bordo: NUDI.test(m0) ? 0 : .16 }; if (c && (NUDI.test(m0) || o.cornice)) f.c = { col: tinta(c, PIETRA), l: o.lc ?? .13, sp: .03 }; if (vano) f.vano = { prof: Math.min(o.prof ?? .5, 3), col: tinta(o.tinta, A.col) }; w.fori.push(f); if (vano) continue;
+      const c = o.cornice ?? D.cornici ?? V.cornici, f = { x, y, l, h, sotto: !!F[2], alto: p > 0, bordo: NUDI.test(m0) ? 0 : .16 }; if (c && (NUDI.test(m0) || o.cornice)) f.c = { col: tinta(c, PIETRA), l: o.lc ?? .13, sp: .03 }; if (o.scala) f.scala = tinta(o.scala, PIETRA); /* colore degli scalini davanti alla porta */ if (vano) f.vano = { prof: Math.min(o.prof ?? .5, 3), col: tinta(o.tinta, A.col) }; w.fori.push(f); if (vano) continue;
       const neg = VETRINA.test(m0), q = { foro: true, sx: l / F[0], sy: h / F[1] }; if (neg) q.ins = 1; else if (p > 0 || F[2]) q.luce = 1; if (o.testo) q.k = scritta(o.testo, o.f, o.k, o.c); metti(m, x, y, 0, colore(m0, o, D, V, casa.tinte), q);
       if (!p && w.k === 3 && PORTA.test(m0) && !casa.porta) casa.porta = { x: w.x + w.dx * x + w.nx * .5, z: w.z + w.dz * x + w.nz * .5, y, r: Math.atan2(w.nx, w.nz) }; if (o.testo && !casa.negozio) casa.negozio = o.testo;
     }
