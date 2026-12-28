@@ -1,4 +1,4 @@
-# GTA Palagianello
+# New Life Palagianello
 
 > **Riprendi il lavoro da qui: [PASSAGGIO.md](PASSAGGIO.md)** (a che punto siamo, cosa manca, come ripartire).
 
@@ -6,7 +6,7 @@
 Si gioca nel paese vero di Palagianello (TA): strade, case, colline, gravina e campagna fino alla Masseria Sacramento, in scala 1:1.
 Gioco indipendente di InLab Communication, non affiliato a Rockstar Games o Take-Two Interactive.
 
-> **Nome.** "GTA" è un marchio di Take-Two/Rockstar: prima di rendere pubblico il gioco o usarlo come pubblicità va cambiato.
+> **Nome.** Il gioco si chiama **New Life** (il paese è Palagianello). Il nome di prima non si usa più da nessuna parte.
 > Si cambia in un posto solo: `app/nome.js`.
 
 ## Provarlo
@@ -14,7 +14,7 @@ Gioco indipendente di InLab Communication, non affiliato a Rockstar Games o Take
 |---|---|---|
 | Preparare | `npm install` | una volta sola |
 | Costruire il sito | `node build.mjs` | cartella `dist/sito/` da mettere su qualunque spazio web |
-| Costruire anche il file unico | `node build.mjs unico` | `dist/gta-palagianello.html`: si apre con un doppio clic |
+| Costruire anche il file unico | `node build.mjs unico` | `dist/new-life-palagianello.html`: si apre con un doppio clic |
 
 Serve un browser recente (Chrome, Edge, Firefox, Safari 16 o più nuovo) con la grafica 3D attiva. La qualità si adatta da sola al dispositivo.
 

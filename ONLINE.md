@@ -3,7 +3,7 @@
 Progetto deciso ma fermo: si riprende quando c'è il `firebaseConfig`. Niente di questo esiste ancora nel gioco.
 
 OBIETTIVO
-Aggiungi a GTA Palagianello la modalità condivisa "In paese": i giocatori veri si vedono, si trovano, si parlano e si sfidano nella stessa Palagianello. Usa Firebase (Authentication con Google + Realtime Database, europe-west1). Non rifare i sistemi che già funzionano: storia, missioni, telefono, minimappa, salvataggi, character creator. La storia deve funzionare anche senza internet o con Firebase spento.
+Aggiungi a New Life Palagianello la modalità condivisa "In paese": i giocatori veri si vedono, si trovano, si parlano e si sfidano nella stessa Palagianello. Usa Firebase (Authentication con Google + Realtime Database, europe-west1). Non rifare i sistemi che già funzionano: storia, missioni, telefono, minimappa, salvataggi, character creator. La storia deve funzionare anche senza internet o con Firebase spento.
 
 1. DUE STATI, UN SOLO PAESE
 - STORIA: missioni, lavori, minigiochi, interni privati. Sono invisibile agli altri e non li vedo.

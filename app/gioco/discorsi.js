@@ -148,9 +148,9 @@ export const DISCORSI = [
     ['Alla Masseria: Enrico cucina per dieci anche se siamo in due', 2, 'Allora salutamel{o|o}! E lascia spazio per il dolce.'],
     ['Da nessuno', 1, 'Da nessuno? Di domenica? Ma vuoi che lo venga a sapere mia madre?', [['Se lo viene a sapere, che succede?', 2, 'Che ti trovi seduto a tavola con sette parenti e non ti alzi fino alle cinque.'], ['Meglio di no!', 1, 'Meglio di no, sì. È una donna pericolosa. Cucina.'], ['A me piace stare in pace', 0, 'La pace, di domenica. Beat{o|a} te.']]],
     ['Io la domenica lavoro', 0, 'E allora mangia due volte il lunedì.']], (G, s) => (s.giorno - 1) % 7 === 6 && s.ora > 9 && s.ora < 14],
-  ['', 'Ma sei tu che hai vinto la Toro a Rocco? In piazza non si parla d’altro.', [
-    ['Ho avuto una buona macchina e un po’ di fortuna', 2, 'E pure modest{o|a}! Rocco ancora dice che gli si era annuvolato il casco.'],
-    ['Sì, e non c’è stata gara', 0, 'Ehi, campione. Guarda che Rocco è mio cugino. Di terzo grado, ma sempre cugino.', [['Allora digli che guida bene', 2, 'Glielo dico. Gli fa piacere. E intanto vuole la rivincita!'], ['Allora digli di prendere lezioni', -2, 'Ah sì? E lezioni di educazione, tu, quando le prendi?!'], ['Quante persone sono cugine di Rocco?', 1, 'Metà paese. L’altra metà gli deve dei soldi.']]],
+  ['', 'Ma sei tu che hai vinto la Toro a Falco? In piazza non si parla d’altro.', [
+    ['Ho avuto una buona macchina e un po’ di fortuna', 2, 'E pure modest{o|a}! Falco ancora dice che gli si era annuvolato il casco.'],
+    ['Sì, e non c’è stata gara', 0, 'Ehi, campione. Guarda che Falco è mio cugino. Di terzo grado, ma sempre cugino.', [['Allora digli che guida bene', 2, 'Glielo dico. Gli fa piacere. E intanto vuole la rivincita!'], ['Allora digli di prendere lezioni', -2, 'Ah sì? E lezioni di educazione, tu, quando le prendi?!'], ['Quante persone sono cugine di Falco?', 1, 'Metà paese. L’altra metà gli deve dei soldi.']]],
     ['Quale Toro?', 0, 'Quale Toro, dice. Quella gialla che si sente da Mottola!']], (G, s) => !!s.memoria?.toro],
   ['', 'Ho sentito che ti stai facendo casa. Auguri! E i muratori, vengono?', [
     ['Vengono, vengono. Quando dicono «domani» è quasi vero', 2, 'Quasi! Ah ah. A me «domani» è durato due anni. Ma il bagno è bellissimo.'],
@@ -166,8 +166,8 @@ export const DRITTE = ['Se ti piacciono le carte, al Number One Peppino trova se
 /** quello che si dice in paese. Una riga, oppure [riga, quando(G, s)]: le notizie su chi gioca vengono per prime */
 export const NOTIZIE = [
   ['Dicono che c’è {uno|una} nuov{o|a} alla Masseria. Un tipo che parla con tutti. …Ah, sei tu?', (G, s) => (s.missione || 0) < 4],
-  ['Rocco non esce di casa da quando ha perso la Toro. Cioè, esce. Ma a piedi.', (G, s) => !!s.memoria?.toro],
-  ['Rocco va dicendo che nessuno ha il coraggio di corrergli contro. Lo dice forte, così lo sentono tutti.', (G, s) => !s.memoria?.toro && (s.missione || 0) > 4],
+  ['Falco non esce di casa da quando ha perso la Toro. Cioè, esce. Ma a piedi.', (G, s) => !!s.memoria?.toro],
+  ['Falco va dicendo che nessuno ha il coraggio di corrergli contro. Lo dice forte, così lo sentono tutti.', (G, s) => !s.memoria?.toro && (s.missione || 0) > 4],
   ['La festa alla locomotiva se la ricordano ancora. A mio zio fanno ancora male i piedi.', (G, s) => (s.missione || 0) > 9],
   ['Dicono che hai aperto un’attività. Mia cugina già chiede se le fai lo sconto.', (G, s) => !!s.attivita], ['Ho visto i muri della casa nuova. Belli dritti. Non è scontato, eh.', (G, s) => !!s.mutuo],
   ['Hanno visto i carabinieri correre, l’altro giorno. Non sarai mica stat{o|a} tu?', G => (G.stato.traguardi?.n?.arresti || 0) > 0], ['Oggi piove e il bar è pieno. Quando il bar è pieno, le notizie se le inventano.', G => !!G.meteo?.piove],

@@ -26,7 +26,7 @@ const POSTA = [
   ['casa', 'Agenzia immobiliare', 'Prima o poi, una casa', 'Dormire alla Masseria è bello, ma un giorno vorrai chiudere una porta tua.\n\nCi vuole un anticipo, quindi cominci presto a risparmiare. Quando è il momento, passi da noi.', s => s.missione >= 11],
   ['michele', 'Mastro Michele', 'I lavori di casa', 'Buongiorno {nome}, scrivo io ma detto a mia nipote.\n\nRecinto, prato, piante, piscina: si fa un pezzo alla volta, quando ci sono i soldi. Mi trovi davanti a casa tua dalle sette alle otto di sera. Per pavimento, pareti e cucina guarda il progetto sul tavolo.\n\nSe poi fai anche il piano di sopra, una camera la puoi dare a chi viene a dormire in paese: ogni notte entra qualcosa.', s => !!s.memoria?.casa_mia],
   ['ospiti', 'Una coppia di Bari', 'Grazie della camera', 'Abbiamo dormito benissimo. Il silenzio, il gallo alle cinque, di nuovo il silenzio.\n\nTorniamo d’estate. Se c’è la piscina, torniamo prima.', s => (s.ospiti || 0) > 0],
-  ['rocco', 'Rocco', 'Ho saputo che guidi', 'Dicono che te la cavi al volante. Fammi vedere: dal livello 5 ti aspetto per una sfida.\n\nPorta una macchina che cammina. Quella di Zio Cataldo non vale.', (s, l) => l >= 4]
+  ['rocco', 'Falco', 'Ho saputo che guidi', 'Dicono che te la cavi al volante. Fammi vedere: dal livello 5 ti aspetto per una sfida.\n\nPorta una macchina che cammina. Quella di Zio Cataldo non vale.', (s, l) => l >= 4]
 ];
 /** il post del giorno: [chi, richiesta, testi (il primo e' quello buono), perche'] */
 const POST = [
