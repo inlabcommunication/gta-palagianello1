@@ -1,12 +1,12 @@
 // Prepara il gioco da consegnare.
 //   node build.mjs            -> dist/sito/   (cartella da mettere online: index.html, gioco.js, risorse/)
-//   node build.mjs unico      -> anche dist/new-life-palagianello.html (tutto in un file solo, si apre col doppio clic)
+//   node build.mjs unico      -> anche dist/new-life.html (tutto in un file solo, si apre col doppio clic)
 import { build } from 'esbuild'; import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, statSync, copyFileSync } from 'node:fs'; import { join, dirname, extname } from 'node:path';
-import { createHash } from 'node:crypto'; import { LUOGO, NOME, TITOLO } from './app/nome.js';
+import { createHash } from 'node:crypto'; import { NOME, SCRITTA, TITOLO } from './app/nome.js';
 const FUORI = /^(prova|scarti)\//, SITO = 'dist/sito', unico = process.argv.includes('unico'), veloce = process.argv.includes('veloce');
 const tutti = (d, b = '') => readdirSync(d, { withFileTypes: true }).flatMap(f => f.isDirectory() ? tutti(join(d, f.name), b + f.name + '/') : [b + f.name]), KB = n => (n / 1024).toFixed(0) + ' KB', MB = n => (n / 1048576).toFixed(1) + ' MB';
 const r = await build({ entryPoints: ['app/avvio.js'], bundle: true, minify: true, write: false, format: 'iife', target: ['es2022', 'safari16'], legalComments: 'none', logLevel: 'error' }), js = r.outputFiles[0].text;
-const base = readFileSync('app/pagina.html', 'utf8').replaceAll('__NOME__', NOME).replace('__TITOLO__', LUOGO ? `${TITOLO} <em>${LUOGO}</em>` : TITOLO);
+const base = readFileSync('app/pagina.html', 'utf8').replaceAll('__NOME__', NOME).replace('__TITOLO__', SCRITTA);
 // dei materiali sciolti servono solo quelli delle stanze; quelli delle strade viaggiano gia' dentro gli "strati"
 const stanze = readdirSync('app/mondo').filter(f => /^(stanze|interni|arredi|merci)/.test(f)).map(f => readFileSync('app/mondo/' + f, 'utf8')).join('\n'), serve = f => { const m = /^materiali\/(?!strati_)(.+)_[a-z]\.webp$/.exec(f); return !m || stanze.includes(`'${m[1]}'`); };
 const res = tutti('risorse').filter(f => !FUORI.test(f) && serve(f)); rmSync(SITO, { recursive: true, force: true }); mkdirSync(SITO, { recursive: true });

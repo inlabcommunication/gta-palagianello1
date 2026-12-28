@@ -1,9 +1,10 @@
 // La rete delle strade vere: per il navigatore, il traffico, i pedoni, i lampioni e i cartelli.
-import { pacco } from '../motore/caricatore.js'; import { POSTI, bussola, sgombro } from './veri/indice.js';
+import { pacco } from '../motore/caricatore.js'; import { POSTI, STRADE, bussola, sgombro } from './veri/indice.js';
 export async function creaRete(T) {
-  const R = await pacco('mondo/rete'), nodi = R.nodi.map(([x, z]) => ({ x, z, y: T.suolo(x, z), archi: [] })), TIPO = { mot: 'autostrada', pri: 'statale', ter: 'principale', sec: 'principale', res: 'via', unc: 'campagna', ser: 'servizio', liv: 'vicolo', ped: 'pedonale' };
+  const R = await pacco('mondo/rete'), nodi = R.nodi.map((q, i) => STRADE.nodi[i] || q).map(([x, z]) => ({ x, z, y: T.suolo(x, z), archi: [] })), TIPO = { mot: 'autostrada', pri: 'statale', ter: 'principale', sec: 'principale', res: 'via', unc: 'campagna', ser: 'servizio', liv: 'vicolo', ped: 'pedonale' };
   const archi = R.archi.map(([a, b, m, c, mar, ow, so, v, n, ponte, k, cl], i) => {
     if (k === 'pri' && !ow && c < 6) c = 9.25; // la Statale prima del ponte: la carta la misura stretta, ma ha due corsie come il resto (il suolo e' in zona-ro.js)
+    const vera = STRADE.archi[i]; if (vera) { m = vera.p.flat(); c = vera.c; so = vera.so || 0; } // vista nelle foto: carreggiate separate
     const p = [[nodi[a].x, nodi[a].z]]; for (let q = 0; q < m.length; q += 2) p.push([m[q], m[q + 1]]); p.push([nodi[b].x, nodi[b].z]); const s = [0]; for (let q = 1; q < p.length; q++) s.push(s[q - 1] + Math.hypot(p[q][0] - p[q - 1][0], p[q][1] - p[q - 1][1]));
     const A = { i, a, b, p, s, l: s.at(-1), c, m: mar, ow, so, v, n, ponte: !!ponte, k: TIPO[k] || 'via', cl }; nodi[a].archi.push(A); if (b !== a) nodi[b].archi.push(A); return A;
   });

@@ -8,7 +8,8 @@ export const scorda = () => toglie(CHIAVE);
 export function ripresa() { const d = legge(CHIAVE); if (!d || !d.stato || !(Date.now() - d.quando < DURA) || !isFinite(d.x) || !isFinite(d.z)) return null; const stato = migra(d.stato); return stato ? { ...d, stato: { ...stato, album: d.stato.album || [] } } : null; }
 /** quante volte la grafica e' caduta di recente: serve a partire piu' leggeri */
 export function cadute() { const g = legge(GRAFICA); return g && Date.now() - g.ultima < 14 * 86400e3 ? g : { n: 0, ultima: 0, serie: 0 }; }
-export function annotaCaduta() { const g = cadute(), ora = Date.now(); scrive(GRAFICA, { n: g.n + 1, serie: ora - g.ultima < 150e3 ? (g.serie || 0) + 1 : 1, ultima: ora }); const d = legge(CHIAVE); if (d) { d.caduta = true; d.quando = ora; scrive(CHIAVE, d); } return cadute(); }
+/** caricando = e' caduta prima ancora di cominciare: troppo peso per quel dispositivo */
+export function annotaCaduta(caricando) { const g = cadute(), ora = Date.now(); scrive(GRAFICA, { n: g.n + 1, serie: ora - g.ultima < 150e3 ? (g.serie || 0) + 1 : 1, ultima: ora, avvio: !!(caricando || g.avvio) }); const d = legge(CHIAVE); if (d) { d.caduta = true; d.quando = ora; scrive(CHIAVE, d); } return cadute(); }
 /** si ricarica per avere la versione nuova: l'istantanea serve a rientrare dritti in partita. true se c'e' */
 export function segnaAggiorna() { const d = legge(CHIAVE); if (!d) return false; d.aggiorna = true; d.quando = Date.now(); return scrive(CHIAVE, d); }
 /** tiene pronta l'istantanea mentre si gioca */

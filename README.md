@@ -1,4 +1,4 @@
-# New Life Palagianello
+# New Life
 
 > **Riprendi il lavoro da qui: [PASSAGGIO.md](PASSAGGIO.md)** (a che punto siamo, cosa manca, come ripartire).
 
@@ -14,7 +14,7 @@ Gioco indipendente di InLab Communication, non affiliato a Rockstar Games o Take
 |---|---|---|
 | Preparare | `npm install` | una volta sola |
 | Costruire il sito | `node build.mjs` | cartella `dist/sito/` da mettere su qualunque spazio web |
-| Costruire anche il file unico | `node build.mjs unico` | `dist/new-life-palagianello.html`: si apre con un doppio clic |
+| Costruire anche il file unico | `node build.mjs unico` | `dist/new-life.html`: si apre con un doppio clic |
 
 Serve un browser recente (Chrome, Edge, Firefox, Safari 16 o più nuovo) con la grafica 3D attiva. La qualità si adatta da sola al dispositivo.
 

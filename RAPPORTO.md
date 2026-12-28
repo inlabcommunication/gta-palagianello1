@@ -1,4 +1,4 @@
-# New Life Palagianello — resoconto dell'aggiornamento
+# New Life — resoconto dell'aggiornamento
 
 > Questo rapporto descrive la versione consegnata (`e61a526`). I lavori venuti dopo, ancora in corso, sono in [PASSAGGIO.md](PASSAGGIO.md).
 

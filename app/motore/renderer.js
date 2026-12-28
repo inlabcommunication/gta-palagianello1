@@ -1,5 +1,5 @@
 // Disegno: qualita, telecamera, ombre, risoluzione che si adatta da sola, effetti (solo in alta).
-import * as THREE from 'three';
+import * as THREE from 'three'; import { prova3D } from './grafica3d.js';
 // Contrasto come nelle foto vere del paese (misurato su 30 confronti: neri piu' fondi, bianchi che splendono). Solo di giorno: con l'esposizione alta della sera si spegne da solo
 { const K = THREE.ShaderChunk, F = K.tonemapping_pars_fragment, a = F.indexOf('vec3 ACESFilmicToneMapping'), b = F.indexOf('return saturate( color );', a); if (a > 0 && b > 0 && !F.includes('uso_foto')) K.tonemapping_pars_fragment = F.slice(0, b) + `/* uso_foto */ color=saturate(color); { vec3 g=pow(color,vec3(.4545)),h=pow(clamp((g-.045)/.86,0.,1.),vec3(1.3)); g=mix(g,h,.58*smoothstep(1.32,1.1,toneMappingExposure)); color=pow(g,vec3(2.2)); }
 	` + F.slice(b); }
@@ -10,9 +10,8 @@ export const QUALITA = {
 };
 /** telefono o tavoletta? (gli iPad si presentano come Mac, ma hanno il tocco) */
 export const telefono = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && (Math.min(screen.width, screen.height) < 900 || /Macintosh/.test(navigator.userAgent)));
-export function qualitaConsigliata() {
-  const tel = telefono(); let gpu = '';
-  try { const g = document.createElement('canvas').getContext('webgl2'), e = g.getExtension('WEBGL_debug_renderer_info'); gpu = String(g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER)); g.getExtension('WEBGL_lose_context')?.loseContext(); } catch { }
+export function qualitaConsigliata(gpu = prova3D().gpu || '') {
+  const tel = telefono();
   const mem = navigator.deviceMemory || (tel ? 4 : 8); if (/swiftshader|llvmpipe|software/i.test(gpu)) return 'bassa'; if (tel) return mem >= 6 || /Apple GPU|Adreno \(TM\) [78]|Mali-G[67]1[05]|Xclipse/i.test(gpu) ? 'media' : 'bassa'; return /RTX|GTX|Radeon (RX|Pro)|Apple M\d|Arc/i.test(gpu) ? 'alta' : 'media';
 }
 export function creaRenderer(tela, q) {

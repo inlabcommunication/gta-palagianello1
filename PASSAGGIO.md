@@ -1,4 +1,4 @@
-# Passaggio di consegne — New Life Palagianello
+# Passaggio di consegne — New Life
 
 Per chi riprende il lavoro in un'altra chat. Leggi questo file per primo, poi `PROGETTO.md` (come è fatto il gioco, regole, formato delle schede) e `RAPPORTO.md` (cosa c'è, cosa è provato, cosa è provvisorio). Situazione al 24 dicembre 2026.
 

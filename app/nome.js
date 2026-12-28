@@ -1,2 +1,2 @@
-// Il nome del gioco sta solo qui: si cambia in un posto solo. TITOLO e' il nome, LUOGO il paese dove si gioca (domani potrebbero essere altri).
-export const TITOLO = 'New Life', LUOGO = 'Palagianello', NOME = LUOGO ? `${TITOLO} ${LUOGO}` : TITOLO, SOTTOTITOLO = 'Un paese vero. Una vita tutta tua.', CREDITO = 'Gioco indipendente di InLab Communication.';
+// Il nome del gioco sta solo qui: si cambia in un posto solo. TITOLO e' il nome; SCRITTA e' lo stesso nome come si vede in grande, con la parola gialla fra <em>. Il paese (Palagianello) non sta nel nome: domani potrebbero essere altri.
+export const TITOLO = 'New Life', NOME = TITOLO, SCRITTA = 'New <em>Life</em>', SOTTOTITOLO = 'Un paese vero. Una vita tutta tua.', CREDITO = 'Gioco indipendente di InLab Communication.';
