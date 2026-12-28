@@ -196,6 +196,15 @@ Coordinate: metri, x est, z sud, y su. `rotation.y=r` guarda verso `(sin r, cos 
 - Auto per livello: in `garage.js` ogni voce del LISTINO ha il livello da cui si vende. La Toro non si compra: gira col padrone, chiusa (`v.chiusa`), e dal livello 5 si vince con la sfida `EXTRA.toro` in `capitoli.js` (`G.missioni.sfida/avviaSfida`; `stato.memoria.toro`).
 - Prova con foto di tutto questo: `node strumenti/prove/novita.mjs casa|furgone|polizia|anello|telefono|toro cartella [ora|alto]`.
 
+## Account, copia online e classifica (`app/online/`)
+Firebase, solo piano gratuito (Spark): Authentication con Google + Cloud Firestore in Europa. In `config.js` va **solo** il `firebaseConfig`; `null` = tutto spento e nascosto. Le regole di sicurezza sono in `firestore.rules` e si incollano nella console di Firebase: se cambiano qui, vanno cambiate anche li'.
+- `classifica/{uid}` = `{nome, livello, missioni, soldi, ordine, quando}`: la legge chi e' entrato, la scrive solo il proprietario. `ordine = livello*1e12 + missioni*1e9 + soldi`, un campo solo per mettere in fila tutti senza indici. In classifica resta il risultato piu' alto (`migliore`), anche se si ricomincia da capo. Missioni = capitoli finiti + favori; soldi = tasca + banca. Il nome e' quello scelto nel gioco, ripulito (`nomePulito`): mai email o nome di Google.
+- `partite/{uid}` = la partita com'e' in localStorage (testo), piu' `ultimo`: la legge e la scrive solo il proprietario.
+- `logica.js` decide senza Firebase (`decide`: manda, prendi, pari, chiedi) e si prova da solo: `strumenti/prove/online-logica.mjs`. `linea.js` e' il modulo `G.online` (`attivo, dentro, riga, posto, totale, scelta, guaio`; evento `online`). `fuoco.js` e' l'unico file che conosce Firebase: `build.mjs` ne fa `online.js`, a parte, scaricato solo quando serve. La pagina e' `app/interfaccia/classifica.js`, uguale nel menu e nel telefono.
+- Chiavi nuove sul dispositivo: `palagianello-online` (account e ultima copia uguale), `palagianello-prima` (la partita messa da parte quando se ne sceglie un'altra). La partita di qui non si cambia mai mentre si gioca: solo dal menu.
+- Prova intera con un Firebase finto: `strumenti/prove/online.mjs` (le istruzioni sono in cima al file).
+- Limite da sapere: senza un server nostro chi sa programmare puo' scriversi un punteggio falso entro i limiti delle regole; la riga si cancella a mano dalla console.
+
 ## Gare, sfida di Falco e rotonda
 - `M.pista(lungo, giro)` in `app/gioco/missioni.js` da' i punti di passaggio: Via Roma, piazza, Corso Gramsci (col giro anche Via Matteotti e Via Cairoli), distributore, rettilineo. La linea la fa `linea()` in `mezzi.js`; `allarga()` la sposta dove c'e' un palo, `spazio()` tiene i rivali lontani dagli ostacoli.
 - Tappe ogni 100 m: prossima verde, le altre gialle, traguardo a scacchi. `R.gara()` in `radar.js` le disegna su radar e mappa.

@@ -33,7 +33,7 @@ Serve un browser recente (Chrome, Edge, Firefox, Safari 16 o più nuovo) con la 
 ## Modalità
 - **Nuova partita:** crei il personaggio e vivi la storia in 10 capitoli; Nico è la tua guida. Finita la storia la vita continua libera.
 - **Gioca come ospite:** sei Nico e giri libero per il paese, senza missioni né telefonate. Puoi guidare, entrare nei negozi e, se vuoi, chiedere un lavoretto a chi ci lavora: fai il lavoro e ti pagano. Niente resta salvato.
-- Si salva in un posto solo: dormendo nella stanza alla Masseria Sacramento. Il salvataggio resta sul dispositivo.
+- Si salva finendo una missione o dormendo. Il salvataggio resta sul dispositivo; chi entra con Google ne tiene una copia sul suo account.
 
 ## Dove sono le cose
 | Cartella | Contenuto |
@@ -55,7 +55,7 @@ Serve un browser recente (Chrome, Edge, Firefox, Safari 16 o più nuovo) con la 
 
 ## Da completare prima di pubblicarlo
 - Nome senza marchi altrui; loghi ufficiali e via libera scritto di ogni attività (insegne, arredi e frasi sono provvisori).
-- Account online, classifiche e statistiche: non esistono. Servono server, dominio e informativa privacy. I salvataggi passano tutti da `app/gioco/salvataggio.js`, unico punto da collegare.
+- Account online, copia della partita e classifica ci sono (`app/online/`, vedi `PROGETTO.md`) ma restano spenti finché in `app/online/config.js` non c'è il `firebaseConfig`. Prima di aprirli a tutti serve un'informativa privacy (chi tratta i dati, per quanto, come farli cancellare).
 - Volti: generici. Per le somiglianze servono modelli fatti da un artista e la liberatoria di ogni persona.
 - Prove su telefoni veri di fasce diverse.
 

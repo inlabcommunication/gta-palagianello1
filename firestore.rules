@@ -1,0 +1,32 @@
+rules_version = '2';
+// New Life: chi puo' leggere e scrivere che cosa. Ognuno scrive solo il suo, con numeri credibili.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function io(uid) { return request.auth != null && request.auth.uid == uid; }
+    function numeri(d) {
+      return d.livello is int && d.livello >= 1 && d.livello <= 500
+        && d.missioni is int && d.missioni >= 0 && d.missioni <= 999
+        && d.soldi is int && d.soldi >= 0 && d.soldi <= 999999999
+        && d.quando == request.time;
+    }
+    // la classifica: solo nome scelto nel gioco, livello, missioni e soldi. La vede chi e' iscritto
+    match /classifica/{uid} {
+      allow read: if request.auth != null;
+      allow delete: if io(uid);
+      allow create, update: if io(uid)
+        && request.resource.data.keys().hasOnly(['nome', 'livello', 'missioni', 'soldi', 'ordine', 'quando'])
+        && request.resource.data.nome is string && request.resource.data.nome.size() >= 1 && request.resource.data.nome.size() <= 16
+        && numeri(request.resource.data)
+        && request.resource.data.ordine == request.resource.data.livello * 1000000000000 + request.resource.data.missioni * 1000000000 + request.resource.data.soldi;
+    }
+    // la partita salvata: la vede e la cambia solo il suo proprietario
+    match /partite/{uid} {
+      allow read, delete: if io(uid);
+      allow create, update: if io(uid)
+        && request.resource.data.keys().hasOnly(['dati', 'ultimo', 'livello', 'missioni', 'soldi', 'quando'])
+        && request.resource.data.dati is string && request.resource.data.dati.size() <= 400000
+        && request.resource.data.ultimo is int
+        && numeri(request.resource.data);
+    }
+  }
+}
