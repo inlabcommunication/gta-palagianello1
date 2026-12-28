@@ -46,7 +46,7 @@ export const GENTE = {
     ]
   },
   cornetti: {
-    titolo: 'Il ladro di cornetti', sotto: 'Un vassoio sparito, una pista di briciole', premio: 15, dopo: 2, da: 'Teresa', dove: 'sublime', lato: -2.4, modello: 'donna05',
+    titolo: 'Il ladro di cornetti', sotto: 'Un vassoio sparito, una pista di briciole', premio: 15, dopo: 7, da: 'Teresa', dove: 'sublime', lato: -2.4, modello: 'donna05',
     invito: [['Teresa', 'Al ladro! Al ladro! Mi hanno preso il vassoio dei cornetti dalle mani!', 'indica'], ['Teresa', 'Ventiquattro, alla crema! Il battesimo è fra mezz’ora! Aiutami, ti prego.']],
     tappe: [
       async S => { const t = await S.persona('Teresa', 'sublime', { lato: -2.4, modello: 'donna05' }); void t; await S.parla([['io', 'Da che parte è andato?'], ['Teresa', 'Non lo so, ma perdeva briciole: segui quelle!']]); const a = posto(S.G, 'sublime'), b = posto(S.G, 'mixo'), via = [.3, .55, .8].map(k => ({ x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k })); await S.raccogli(via, { cosa: 'cornetto', testo: 'Segui i cornetti caduti', invito: 'Raccogli il cornetto' }); },
@@ -91,7 +91,7 @@ export const GENTE = {
     ]
   },
   serenata: {
-    titolo: 'La serenata', sotto: 'Tonino è innamorato. E stonato', premio: 18, dopo: 3, da: 'Tonino', dove: 'castello', lato: 2, modello: 'uomo02',
+    titolo: 'La serenata', sotto: 'Tonino è innamorato. E stonato', premio: 18, dopo: 5, da: 'Tonino', dove: 'castello', lato: 2, modello: 'uomo02',
     invito: [['Tonino', '{nome}, mi devi aiutare. Sono innamorato perso di Assunta, e stasera le faccio la serenata.'], ['Tonino', 'Il problema è che canto come un trattore. Mi serve qualcuno che mi suggerisca le parole.']],
     tappe: [
       async S => { await S.persona('Tonino', 'castello', { lato: 2, modello: 'uomo02' }); await S.parla([['io', 'Ma lei che cosa le piace?'], ['Tonino', 'E che ne so! Chiedi a Rosa, la sua migliore amica: sta sempre qui al castello, a guardare la gravina.']]); const r = await S.persona('Rosa', 'castello', { lato: -4.5, modello: 'donna04' }); await S.incontra(r, { testo: 'Chiedi a Rosa che cosa piace ad Assunta' }); await S.parla([['Rosa', 'Tonino? Ancora? L’anno scorso le ha cantato l’inno nazionale. Lei aspetta ancora le scuse.', 'ride'], ['Rosa', 'Per cominciare, qualcosa di dolce: gli occhi, le stelle, quelle cose lì. Poi però basta poesie: è una concreta.'], ['io', 'Concreta come?'], ['Rosa', 'Come le orecchiette della domenica. E niente luna, che soffre il freddo pure ad agosto.']]); },
@@ -172,7 +172,7 @@ export const GENTE = {
     ]
   },
   tinta: {
-    titolo: 'La fila di Loredana', sotto: 'Un salone pieno, l’armadietto vuoto e nessuno che risponde al telefono', premio: 12, dopo: 3, da: 'Loredana', dove: 'paresteta', lato: 2.4, modello: 'donna03',
+    titolo: 'La fila di Loredana', sotto: 'Un salone pieno, l’armadietto vuoto e nessuno che risponde al telefono', premio: 12, dopo: 5, da: 'Loredana', dove: 'paresteta', lato: 2.4, modello: 'donna03',
     invito: [['Loredana', 'Aiuto! Ho il salone pieno, tre signore in poltrona e l’armadietto vuoto!', 'indica'], ['Loredana', 'Da Paresteta hanno tutto quello che ci serve, ma oggi in negozio c’è la fila. Dai una mano tu, così il mio ordine parte prima?']],
     tappe: [
       async S => { await S.parla([['io', 'Che cosa ti serve?'], ['Loredana', 'Tutto quello che c’è sulla lista! L’ultima volta mancava il balsamo, e il matrimonio era il suo.']]); await S.attivita('salone', { testo: 'Dai una mano da Paresteta' }); },

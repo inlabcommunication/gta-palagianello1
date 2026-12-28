@@ -1,7 +1,7 @@
 // Dopo un k.o. del protagonista: buio, e ci si rialza davanti alla Casa della Salute, in fondo a Via Roma, senza piu' un euro in tasca (i soldi in banca restano).
 // K.O. e arresto hanno la stessa scena: rallentatore, colori che se ne vanno, poi il buio e si riparte. L'arresto lo porta avanti attori/forze.js: qui c'e' solo l'aspetto.
 // Vale anche durante la storia: prima ci si rialza li', poi la missione chiede se riprovare e riporta al punto di controllo.
-import { buio, euro } from './aiuti.js'; import { posto } from './luoghi.js';
+import { buio, euro } from './aiuti.js'; import { posto } from './luoghi.js'; import { sbloccato } from './sblocchi.js';
 const LUOGHI = ['salute', 'arrivo', 'comune', 'stazione', 'castello', 'chiesa', 'masseria', 'distributore', 'padel']; // il primo che esiste: gli altri sono di riserva
 export function creaSoccorso(G) {
   const P = G.giocatore; let t = -1, occupato = false, scena = null, mioLento = false;
@@ -16,7 +16,7 @@ export function creaSoccorso(G) {
       let q = null; for (const n of LUOGHI) { try { q = posto(G, n); } catch { } if (q) break; }
       if (q) { const r = (q.r ?? 0) + (q.porta ? Math.PI : 0); P.metti(q.x, q.z, r); G.camera?.dietro?.(r); await G.citta.prepara?.(q.x, q.z); }
       /* i contanti addosso si perdono tutti; quelli in banca no */ const persi = G.stato.soldi || 0, conto = G.stato.conto || 0; if (persi) G.paga?.(-persi, 'Persi'); if (!G.missioni?.attiva) G.vita?.passa?.(1.5); G.forze?.azzera?.();
-      const banca = conto >= 1 ? `In banca hai ancora ${euro(conto)}.` : persi >= 1 ? 'La prossima volta mettili in banca, su Corso Gramsci: lì non li perdi.' : ''; G.bus.di('notifica', { titolo: 'Di nuovo in piedi', testo: `Ti hanno medicato alla Casa della Salute. ${persi >= 1 ? `Hai perso i contanti che avevi addosso: ${euro(persi)}. ` : ''}${banca}`.trim(), icona: 'cuore', tempo: 8 });
+      const banca = conto >= 1 ? `In banca hai ancora ${euro(conto)}.` : persi >= 1 && sbloccato(G, 'banca') ? 'La prossima volta mettili in banca, su Corso Gramsci: lì non li perdi.' : ''; G.bus.di('notifica', { titolo: 'Di nuovo in piedi', testo: `Ti hanno medicato alla Casa della Salute. ${persi >= 1 ? `Hai perso i contanti che avevi addosso: ${euro(persi)}. ` : ''}${banca}`.trim(), icona: 'cuore', tempo: 8 });
     } catch (e) { console.error('soccorso', e); if (P.ko) P.rialza(); }
     finally { await luce?.(); occupato = false; } G.bus.di('curato', {});
   }

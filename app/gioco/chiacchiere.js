@@ -1,6 +1,6 @@
 // Due chiacchiere con chi passa: ci si ferma, si saluta e si sceglie. «Come va?» e' un discorso vero, con domande che continuano; poi le notizie del paese, le battute e, volendo, la litigata a parole.
 // Ognuno ha il suo carattere: chi e' allegro, chi e' permaloso, chi non la finisce piu'. Quello che si e' gia' sentito non torna finche' non si e' sentito tutto (resta nella partita salvata). I testi stanno in discorsi.js.
-import { inviti } from './inviti.js'; import { parla, scegli, testo } from './aiuti.js'; import { ATTACCHI, BATTUTE, BOTTE, COLPITO, DISCORSI, DRITTE, INDOVINELLI, NOMI, NOTIZIE, OFFESI, SALUTI, SBAGLIATO } from './discorsi.js';
+import { inviti } from './inviti.js'; import { parla, scegli, testo } from './aiuti.js'; import { sbloccato } from './sblocchi.js'; import { ATTACCHI, BATTUTE, BOTTE, COLPITO, DISCORSI, DRITTE, INDOVINELLI, NOMI, NOTIZIE, OFFESI, SALUTI, SBAGLIATO } from './discorsi.js';
 const caso = L => L[Math.random() * L.length | 0], mischia = L => { const M = [...L]; for (let i = M.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [M[i], M[j]] = [M[j], M[i]]; } return M; };
 export async function creaChiacchiere(G) {
   const I = inviti(G), s = () => G.stato, fatti = new WeakSet(); let ora = null, t = 0, occupato = false, tDi = 0;
@@ -26,7 +26,7 @@ export async function creaChiacchiere(G) {
       } catch (e) { console.warn('chiacchiera', e.message); return null; } finally { I.silenzio--; occupato = false; ora = null; if (sc && !p.morto && !dopo) sc.t = .2; dopo?.(); } },
     aggiorna(dt) { if ((t -= dt) > 0) return; t = .2; ora = null; if (!libero()) return; const P = G.giocatore; if (Math.hypot(P.vel?.x || 0, P.vel?.z || 0) > 3.4) return; let m = 2.1; for (const p of G.gente?.M?.tutti || []) { const d = Math.hypot(p.pos.x - P.pos.x, p.pos.z - P.pos.z); if (d < m && Math.abs(p.pos.y - P.pos.y) < 1.5 && adatto(p)) { m = d; ora = p; } } },
     via() { togli(); } };
-  const dritta = () => { const i = nuovo('dritte', DRITTE.length); return DRITTE[i][0].toLowerCase() + DRITTE[i].slice(1); }, invito = () => (G.missioni?.regia?.cap === 9 ? 'Senti, domani sera c’è una festa alla Masseria, per tutto il paese. Vieni?' : '');
+  const dritta = () => { const i = nuovo('dritte', DRITTE.length, i => !Array.isArray(DRITTE[i]) || sbloccato(G, DRITTE[i][1])), t = [].concat(DRITTE[i])[0]; return t[0].toLowerCase() + t.slice(1); }, invito = () => (G.missioni?.regia?.cap === 9 ? 'Senti, domani sera c’è una festa alla Masseria, per tutto il paese. Vieni?' : '');
   /** chi e' stato bene si presenta (nomi di fantasia) */ const saluta = (u, righe) => { const p = u.p; if (invito()) { righe.push(u.io(invito()), u.lui(caso(['Una festa? E me lo chiedi? Porto il vino!', 'Vengo, vengo. E porto pure mia sorella.', 'Alla Masseria? Ci sono. Che si mangia?', 'Volentieri! Era ora che si facesse qualcosa.']), 'applaude')); return ''; } if (Math.random() > .55) return ''; const nome = caso(NOMI[giovane(p) ? (p.donna ? 'ragazza' : 'ragazzo') : p.donna ? 'donna' : 'uomo'].filter(x => x !== s().nome)); righe.push(u.lui(caso([`Comunque, piacere: ${nome}.`, `Io sono ${nome}. Quando mi vedi, fermati.`, `${nome}, piacere mio. Ci si vede in giro!`]), 'saluta')); return nome; };
   // ---------- come va?
   async function comeVa(u) {

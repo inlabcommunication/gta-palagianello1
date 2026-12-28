@@ -1,6 +1,6 @@
 // I soldi in tasca e quelli in banca. In tasca: si spendono per tutto (caffe', benzina, giochi), ma chi va K.O. li perde e chi viene arrestato ci paga la multa.
 // Sul conto: al sicuro, fermi li'; pagano solo le cose grosse (G.paga(..., { grosso: true }): casa, auto, mutuo, la propria attivita'). Si versa e si preleva in banca, su Corso Gramsci, o alle Poste.
-import { euro, scegli } from './aiuti.js'; import { inviti } from './inviti.js'; import { posto } from './luoghi.js'; import { porteAperte } from '../mondo/porte-aperte.js';
+import { euro, scegli } from './aiuti.js'; import { inviti } from './inviti.js'; import { posto } from './luoghi.js'; import { porteAperte } from '../mondo/porte-aperte.js'; import { sbloccato } from './sblocchi.js';
 const TAGLI = [10, 20, 50, 100, 200, 500], TANTI = 150;
 export async function creaBanca(G) {
   const s = () => G.stato, I = inviti(G), via = [], cent = v => Math.round(v * 100) / 100, tasca = () => s().soldi || 0, conto = () => s().conto || 0; let aperto = false, frecce = null;
@@ -22,10 +22,10 @@ export async function creaBanca(G) {
   };
   const P = []; try { const b = posto(G, 'banca'); P.push({ id: 'banca', nome: 'Banca', x: b.x, z: b.z, porta: b.porta }); } catch (e) { console.warn('banca', e.message); }
   try { const q = G.citta.posti?.poste, p = q?.porte?.[0] || q; if (p && Number.isFinite(p.x)) { const r = p.r ?? 0; P.push({ id: 'poste', nome: 'Poste', x: p.x + Math.sin(r) * 1.9, z: p.z + Math.cos(r) * 1.9, porta: { x: p.x, z: p.z, r } }); } } catch (e) { console.warn('poste', e.message); }
-  B.punti = P; const fuori = () => !G.interni?.dentro;
+  B.punti = P; const fuori = () => !G.interni?.dentro && sbloccato(G, 'banca') /* prima si apre il conto: missione 3 */;
   for (const p of P) { via.push(I.metti({ x: p.x, z: p.z, r: 1.9, testo: () => `${p.nome}: versa o preleva`, quando: () => fuori() && !aperto && !(G.forze?.livello > 0), fa: () => { B.sportello(p.nome); } })); G.radar?.segna?.('luogo:' + p.id, { x: p.x, z: p.z, icona: 'soldi', colore: 'verde', nome: p.nome, luogo: true }); }
   try { frecce = await porteAperte(G, () => P.map(p => ({ id: p.id, x: p.porta.x, z: p.porta.z, y: p.porta.y ?? G.T.altezza(p.x, p.z), r: p.porta.r })), () => !fuori()); } catch (e) { console.warn('frecce banca', e.message); }
   // la prima volta che si gira con tanti contanti, un consiglio
-  via.push(G.bus.su('soldi', d => { const m = s().memoria ||= {}; if (!(d?.delta > 0) || m.sa_banca || tasca() < TANTI || G.missioni?.prova) return; m.sa_banca = true; G.bus.di('notifica', { titolo: 'Hai molti contanti addosso', testo: 'Se vai K.O. li perdi tutti. Mettili sul conto: in banca, su Corso Gramsci, o alle Poste.', icona: 'soldi', tempo: 9 }); }));
+  via.push(G.bus.su('soldi', d => { const m = s().memoria ||= {}; if (!(d?.delta > 0) || m.sa_banca || tasca() < TANTI || G.missioni?.prova || !sbloccato(G, 'banca')) return; m.sa_banca = true; G.bus.di('notifica', { titolo: 'Hai molti contanti addosso', testo: 'Se vai K.O. li perdi tutti. Mettili sul conto: in banca, su Corso Gramsci, o alle Poste.', icona: 'soldi', tempo: 9 }); }));
   B.aggiorna = dt => frecce?.aggiorna(dt); B.via = () => { via.forEach(f => f?.()); frecce?.via?.(); }; return B;
 }

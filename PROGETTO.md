@@ -215,6 +215,14 @@ Firebase, solo piano gratuito (Spark): Authentication con Google + Cloud Firesto
 - Le scritte sui muri e sulle insegne stanno in una tela sola da 208 posti (`POSTI` in `vera.js`): prima di inventare un colore nuovo per la stessa scritta, riusare quello che c'e'. `schede.mjs tutte` dice quanti posti sono presi, `attivita.mjs` si ferma se non bastano.
 - La rotonda prima di Sacramento: `app/mondo/rotonda.js` (cordolo), `veri/zona-ro.js` (alberi), `veri/zona-m.js` (cartelli e frecce).
 
+## Personaggi e posti che si sbloccano (`app/gioco/sblocchi.js`)
+- All'inizio si conosce solo Nico. Ogni missione fa conoscere qualcuno (scheda «Personaggio sbloccato», `H.sbloccato` in `hud.js`) e apre il suo posto: porta, freccia, lavori, giochi, spillo sulla mappa. **Una tabella sola**, `PERSONE`: `cap` e `tappa` dicono alla fine di quale pezzo di storia arriva; per spostare uno sblocco basta cambiare li'.
+- Chiedere sempre a `sbloccato(G, luogo)`: vale per l'ospite (tutto aperto) e per le partite salvate prima (si ricava da `stato.missione` e `stato.tappa`). Quello che si sblocca a meta' missione sta in `stato.memoria.sblocchi`.
+- Le missioni entrano e fanno lavorare anche dove e' ancora chiuso (`G.interni.entra`, `A.avvia(id, {missione: true})`): si chiudono solo gli inviti (`G.interni.aperta(id)`, `G.attivita.conosciuta(id)`).
+- Aperti a tutti da subito: B&B, parrucchiere, supermercato, distributore, taxi, fioraia, giochi all'aperto (gara in campagna, foto, oggetti, cortile, rigori). Un favore chiesto davanti a un posto deve avere `dopo` maggiore del `cap` di chi ci lavora.
+- I volti sono i modelli 3D del gioco in una striscia: `node strumenti/ritratti.mjs` → `risorse/interfaccia/amici.webp` (ordine = `volto`). Rifarla quando cambia una faccia.
+- Prove: `strumenti/prove/sblocchi.mjs [cartella] [telefono]`; `storia.mjs creata 0 10` controlla che ogni capitolo sblocchi chi deve.
+
 ## Traffico e persone che non si incastrano
 - **Corsie** (`app/attori/corsie.js`): sensi unici dalla carta (`ow` in `rete.json`), niente inversioni a U se c'e' un'altra strada, in rotatoria ha la precedenza chi e' dentro (`d.anello`). `traffico.js` allunga la strada davanti a ogni auto a ogni passo (`allunga`): senza, in fondo alle vie lunghe tiravano dritto nei campi. Prova: `node strumenti/prove/fuori-strada.mjs sacramento|paese|statale`.
 - **Girare attorno agli ostacoli** (`app/attori/sentiero.js`): `sgombra` dice se si passa dritti, `sentiero` cerca il giro su una griglia fatta sul momento, `pianPiano` fa lo stesso un pezzetto per fotogramma per i giri lunghi. Lo usano `Attore` (persone della storia: `#verso`) e la gente che accompagna (`M.giraAttorno`). Chi non riesce ad avvicinarsi per troppo tempo viene spostato, meglio se il giocatore non guarda. Prova: `node strumenti/prove/compagni.mjs paese|masseria|zone 16 [dietro]`.

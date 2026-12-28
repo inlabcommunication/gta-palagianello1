@@ -31,7 +31,7 @@ Serve un browser recente (Chrome, Edge, Firefox, Safari 16 o più nuovo) con la 
 | Telefono, mappa, pausa | T, M, Esc | pulsanti in alto |
 
 ## Modalità
-- **Nuova partita:** crei il personaggio e vivi la storia in 10 capitoli; Nico è la tua guida. Finita la storia la vita continua libera.
+- **Nuova partita:** crei il personaggio e vivi la storia; Nico è la tua guida. All'inizio conosci solo lui: ogni missione sblocca un personaggio e il suo locale. Finita la storia la vita continua libera.
 - **Gioca come ospite:** sei Nico e giri libero per il paese, senza missioni né telefonate. Puoi guidare, entrare nei negozi e, se vuoi, chiedere un lavoretto a chi ci lavora: fai il lavoro e ti pagano. Niente resta salvato.
 - Si salva finendo una missione o dormendo. Il salvataggio resta sul dispositivo; chi entra con Google ne tiene una copia sul suo account.
 
@@ -50,6 +50,7 @@ Serve un browser recente (Chrome, Edge, Firefox, Safari 16 o più nuovo) con la 
 - **Nome del gioco:** `app/nome.js`.
 - **Un locale** (nome, indirizzo, insegna, colori, titolare): `app/mondo/locali.js`; poi `node strumenti/indice-luoghi.mjs`.
 - **Dialoghi e missioni:** `app/gioco/capitoli.js`.
+- **Chi si sblocca e quando:** la tabella in `app/gioco/sblocchi.js`.
 - **Prezzi e stipendi:** `app/gioco/vita.js`, `app/gioco/garage.js`.
 - **Un modello 3D** (persona, auto, oggetto): `node strumenti/impacca.mjs modello.glb risorse/<cartella>/<nome>.json`, con i nomi dei pezzi scritti in `PROGETTO.md`.
 
