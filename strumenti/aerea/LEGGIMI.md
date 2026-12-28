@@ -8,6 +8,7 @@ Vale anche per un paese nuovo, se la Regione pubblica foto aeree buone (qui: 201
 4. `alberi_mancanti.py` e `sparsi.py` trovano le chiome vere che nel gioco non ci sono -> `app/mondo/veri/alberi-visti.js`.
 5. `tetti_misura.py` misura il colore dei tetti -> `strumenti/mondo/tetti.py` -> `app/mondo/tetti.js`.
 6. `buchi.mjs` + `buchi.py`: il gioco da sopra col vuoto rosa, per trovare dove manca il terreno.
+7. `contorni.py out.jpg lato "x0,z0" …`: contorni di tutte le case sopra la foto aerea. **Da fare per primo in un paese nuovo**: la carta puo' essere vecchia di anni e qui mancavano 12 palazzine (`veri/zona-pa.js`). Un rettangolo chiaro senza ombra non e' una casa: e' un piazzale di cemento.
 7. `node strumenti/prove/pedoni.mjs` (percorsi che toccano i muri) e, se serve, `node strumenti/libera_pedoni.mjs`.
 
 I percorsi in testa agli script (`/tmp/gta`, `/opt/lavoro/geo`) sono cartelle di lavoro: si cambiano secondo il computer.
