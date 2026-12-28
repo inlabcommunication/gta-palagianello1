@@ -5,7 +5,8 @@ const sm = (a, b, x) => { x = cl((x - a) / (b - a), 0, 1); return x * x * (3 - 2
 export const ASPETTO = { Nico: ['nico'], Antonio: ['antonio'], Mariangela: ['mariangela'], Mariagrazia: ['mariagrazia'], Stefano: ['ruolo-orafo'], Gianmarco: ['gianmarco'], Angelo: ['angelo'], 'Chef Enrico': ['enrico'], Giulia: ['donna02'], Luca: ['uomo02'], Rosa: ['donna04'], Michele: ['uomo06'], Lucia: ['donna05'], Franco: ['uomo04'], Anna: ['donna03'], Vito: ['uomo01'], Carmela: ['donna01'], Peppino: ['peppino'], Mlon: ['mlon'], Domenico: ['uomo03'], Andrea: ['andrea'], Francesco: ['uomo02'], Teresa: ['donna06'], Mimmo: ['uomo05'], Nunzia: ['ruolo-nonna'], Sergio: ['uomo03'] };
 export class Attore {
   static async crea(G, nome, x, z, r = 0, o = {}) { let k = 0; const seme = [...nome].reduce((a, c) => a + c.charCodeAt(0), o.seme || 0), p = await Persona.crea(o.modello || ASPETTO[nome]?.[0] || 'uomo03', { caso: () => caso(seme + ++k), tinte: o.tinte }); return new Attore(G, nome, p, x, z, r, o); }
-  constructor(G, nome, persona, x, z, r, o) { this.G = G; this.id = 'storia' + numero++; this.nome = nome; this.persona = persona; this.pos = new THREE.Vector3(x, G.T.altezza(x, z), z); this.r = r; this.v = 0; this.stato = 'fermo'; this.raggio = .27; this.salute = o.salute ?? 60; this.forza = o.forza ?? 1; this.auto = null; this.ko = false; this.t = 0; this.fermoDa = 0; this.storia = true; persona.livello(0); persona.g.position.copy(this.pos); persona.g.rotation.set(0, r, 0); G.scena.add(persona.g); }
+  constructor(G, nome, persona, x, z, r, o) { this.G = G; this.id = 'storia' + numero++; this.nome = nome; this.persona = persona; this.pos = new THREE.Vector3(x, G.T.altezza(x, z), z); this.r = r; this.v = 0; this.stato = 'fermo'; this.raggio = .27; this.salute = o.salute ?? 60; this.forza = o.forza ?? 1; this.auto = null; this.ko = false; this.t = 0; this.fermoDa = 0; this.storia = true; persona.livello(0); persona.g.position.copy(this.pos); persona.g.rotation.set(0, r, 0); G.scena.add(persona.g); (G.attori ||= new Set()).add(this); /* chi passa per strada deve vederlo e girargli attorno */ this._vel = { x: 0, z: 0 }; }
+  /** dove sta andando (lo guarda chi passa, per scansarsi) */ get vel() { const w = this._vel; w.x = Math.sin(this.r) * this.v; w.z = Math.cos(this.r) * this.v; return w; }
   metti(x, z, r = this.r) { if (this.auto) this.scendiSubito(); this.pos.set(x, this.G.T.altezza(x, z), z); this.r = r; this.punti = null; this.stato = 'fermo'; this.v = 0; this.persona.g.position.copy(this.pos); this.persona.g.rotation.set(0, r, 0); return this; }
   get g() { return this.persona.g; }
   distanza(p = this.G.giocatore.pos) { return Math.hypot(p.x - this.pos.x, p.z - this.pos.z); }
@@ -75,5 +76,5 @@ export class Attore {
   }
   /** mette un oggetto in mano; .posa() lo toglie */
   tiene(o, lato, pos, rot) { this.posa(); this._mano = this.persona.inMano(o, lato, pos, rot); return this; } posa() { this._mano?.(); this._mano = null; return this; }
-  via() { if (this.morto) return; this.morto = true; this.posa(); if (this.auto?.guidatore === this) this.auto.guidatore = null; this.persona.via(); }
+  via() { if (this.morto) return; this.morto = true; this.G.attori?.delete(this); this.posa(); if (this.auto?.guidatore === this) this.auto.guidatore = null; this.persona.via(); }
 }

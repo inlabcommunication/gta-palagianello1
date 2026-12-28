@@ -47,6 +47,8 @@ if _VT: _VT=unary_union(_VT).buffer(1); BU=pr(unary_union([p for p in pezzi(BU) 
 # case tolte dentro il paese perche' nelle foto non ci sono: anche li' il terreno torna intero, senza toccare quelle accanto. Sotto un corpo nuovo il buco non si vede e resta: si richiude solo quello che avanza
 _NV=unary_union([Polygon(v['p']).buffer(0) for v in _SJ['nuove'] if len(v['p'])>2]); _VD=[p for i in _SJ['tolte'] if i in _PC and _PC[i][0][1]<=1230 for p in [Polygon(_PC[i]).buffer(0).difference(_NV)] if p.area>1]
 if _VD: _VD=unary_union(_VD).buffer(.45,join_style='mitre'); _TO=set(_SJ['tolte']); BU=pr(unary_union([p for p in pezzi(dif(BU,dif(_VD,unary_union([Polygon(q).buffer(.1) for i,q in _PC.items() if i not in _TO and Polygon(q).distance(_VD)<2])))) if p.area>1]))
+# dove il modello di un monumento e' piu' piccolo della casa della carta restava un buco (si vedeva il cielo): i punti vengono da strumenti/aerea/buchi.mjs, che fotografa il gioco da sopra col vuoto rosa
+_BC=unary_union([Polygon(q).buffer(0) for q in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'buchi.json')))]); BU=pr(unary_union([p for p in pezzi(dif(BU,_BC)) if p.area>1]))
 # raccordo gli angoli degli incroci e tolgo le case
 def raccorda(g,r): return g.buffer(r,quad_segs=3).buffer(-r,quad_segs=3)
 guid=unary_union([F.get('asfalto'),F.get('basole')]); lim=BU.buffer(.35,join_style='mitre')

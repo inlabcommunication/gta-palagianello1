@@ -1,5 +1,5 @@
 // node dallalto.mjs cartella "x0,z0" …  fotografa il GIOCO da sopra, 100x100 m, 760x760
-const { pagina } = await import('/home/user/chatbotai/strumenti/prove/pagina.mjs');
+const { pagina } = await import('../prove/pagina.mjs');
 const [, , dir, ...V] = process.argv, p = await pagina('app/prova-gioco.js', { w: 760, h: 760, attesa: 110000 }), P = p.P;
 await P.evaluate(() => window.avvia({ q: 'media', moduli: ['traffico', 'gente', 'meteo', 'garage'], stato: { ora: 12.5, giorno: 1 } }));
 for (const v of V) { const [x0, z0] = v.split(',').map(Number), x = x0 + 50, z = z0 + 50;

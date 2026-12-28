@@ -39,6 +39,7 @@ export async function creaDialoghi(G) {
     apriScena(d); let i = -1; try { for (const b of d.battute) { if (!S) break; await battuta(b); } if (S && d.scelte.length) { if (!d.battute.length) { S.b = { testo: forma(G, d.titolo || '', d.dati), nome: '' }; S.n = 1e5; S.scritti = -1; S.eChi.hidden = true; S.eP.hidden = !d.titolo; scriviP(); } i = await scelta(d); } } finally { chiudiScena(); }
     const s = d.scelte[i]; if (typeof s?.f === 'function') await s.f(i); const v = typeof s?.vai === 'function' ? await s.vai(i) : s?.vai; if (v && (v.battute || Array.isArray(v))) await esegui(normale(v, { chi: v.chi || d.chi, nome: v.nome || d.nome })); return i;
   }
+  /** con chi sta parlando il giocatore: { chi, pos }, o null */ Object.defineProperty(D, 'con', { get: () => S?.altro ? { chi: S.altro.chi, pos: S.altro.chi.pos || S.altro.p.g.position } : null });
   const accoda = d => { const r = coda.then(() => esegui(d)); coda = r.catch(e => console.error('dialogo', e)); return r; };
   /** parla({chi,nome,battute:[{chi,nome,testo,clip}],scelte:[{testo,sotto,vai|f,bloccata}],scena,camera}) oppure parla([{chi,testo}],opzioni). Torna il numero della scelta, -1 se non ce n'erano. chi:'io' = il giocatore */
   D.parla = (a, o = {}) => accoda(normale(a, o));
