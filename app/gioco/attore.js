@@ -1,5 +1,5 @@
 // Le persone della storia: camminano sui marciapiedi, accompagnano, salgono in auto, parlano, si azzuffano. Sempre solide e mai bloccate.
-import * as THREE from 'three'; import { Persona, movimento } from '../attori/persona.js'; import { siedi, mezzaVia, alzati } from '../attori/seduta.js'; import { percorsoPiedi } from './luoghi.js'; import { pianPiano, sentiero, sgombra } from '../attori/sentiero.js'; import { cl, giro } from './aiuti.js';
+import * as THREE from 'three'; import { Persona, movimento } from '../attori/persona.js'; import { siedi, mezzaVia, alzati } from '../attori/seduta.js'; import { regge } from '../attori/mani.js'; import { percorsoPiedi } from './luoghi.js'; import { pianPiano, sentiero, sgombra } from '../attori/sentiero.js'; import { cl, giro } from './aiuti.js';
 const sm = (a, b, x) => { x = cl((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }, _v = new THREE.Vector3(), caso = n => { const s = Math.sin(n * 77.7 + 5.3) * 43758.5453; return s - Math.floor(s); }; let numero = 1;
 /** aspetto di ognuno: chi ha un modello suo (i titolari), gli altri un passante sempre uguale */
 export const ASPETTO = { Nico: ['nico'], Antonio: ['antonio'], Mariangela: ['mariangela'], Mariagrazia: ['mariagrazia'], Stefano: ['ruolo-orafo'], Gianmarco: ['gianmarco'], Angelo: ['angelo'], 'Chef Enrico': ['enrico'], Giulia: ['donna02'], Luca: ['uomo02'], Rosa: ['donna04'], Michele: ['uomo06'], Lucia: ['donna05'], Franco: ['uomo04'], Anna: ['donna03'], Vito: ['uomo01'], Carmela: ['donna01'], Peppino: ['peppino'], Mlon: ['mlon'], Domenico: ['uomo03'], Andrea: ['andrea'], Francesco: ['uomo02'], Teresa: ['donna06'], Mimmo: ['uomo05'], Nunzia: ['ruolo-nonna'], Sergio: ['uomo03'] };
@@ -75,6 +75,7 @@ export class Attore {
     g.position.copy(this.pos); g.rotation.set(0, this.r, 0); this.persona.muovi(this.ko ? 0 : this.v); this.persona.aggiorna(dt, d);
   }
   /** mette un oggetto in mano; .posa() lo toglie */
+  /** un mazzo di fiori in mano, dritto davanti */ tieneMazzo(o) { this.posa(); this._mano = regge(this.persona, o); return this; }
   tiene(o, lato, pos, rot) { this.posa(); this._mano = this.persona.inMano(o, lato, pos, rot); return this; } posa() { this._mano?.(); this._mano = null; return this; }
   via() { if (this.morto) return; this.morto = true; this.G.attori?.delete(this); this.posa(); if (this.auto?.guidatore === this) this.auto.guidatore = null; this.persona.via(); }
 }

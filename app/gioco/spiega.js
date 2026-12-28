@@ -1,9 +1,9 @@
 // Le spiegazioni dentro la storia: Nico fa vedere il telefono, Enrico fa vedere la casa. Chi gioca impara facendo, non leggendo un foglio.
 import * as THREE from 'three'; import { Persona } from '../attori/persona.js'; import { ASPETTO } from './attore.js'; import { parla } from './aiuti.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
-/** Nico: il telefono, la mappa coi taxi, il quieto vivere del paese. Poi lo si apre davvero (se non lo si apre si va avanti lo stesso) */
+/** Nico: il telefono, il taxi, le foto. Poi lo si apre davvero (se non lo si apre si va avanti lo stesso) */
 export async function telefono(S) {
-  await S.parla([['Nico', 'Aspetta, una cosa importante: tira fuori il telefono. Lì dentro c’è tutto.'], ['Nico', 'Ci trovi i messaggi, i contatti, le missioni, le tue auto. In «Il mio stato» vedi come stai.'], ['Nico', 'E nell’app «Mappa» ci sono i luoghi del paese. Se paghi, un taxi ti porta dove vuoi tu.']]);
+  await S.parla([['Nico', 'Aspetta, una cosa importante: tira fuori il telefono. Lì dentro c’è tutto.'], ['Nico', 'Ci trovi i messaggi, i contatti, le missioni, le tue auto. In «Il mio stato» vedi come stai.'], ['Nico', 'Se devi andare lontano c’è l’app «Taxi»: scegli il posto, paghi e ci sei.'], ['Nico', 'E se vedi un bel posto apri la «Fotocamera» e scatta: la foto finisce nell’album. Per i sette posti più belli il Comune ti dà cinque euro l’uno.']]);
   const T = S.G.telefono; if (S.prova || !T) return; S.obiettivo('Apri il telefono'); S.aiuto(S.G.comandi?.tocco ? 'Tocca il telefono in alto a destra.' : 'Premi [T] per aprire il telefono.', 8); let t = 0, visto = false; await S.finche(dt => { t += dt; if (T.aperto) visto = true; return visto ? !T.aperto : t > 25; }); S.obiettivo('');
 }
 /** come funzionano i carabinieri, detto per strada */

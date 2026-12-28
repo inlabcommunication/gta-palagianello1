@@ -1,6 +1,6 @@
 // Chi sale su un mezzo ci sta dentro: il sedile e' uno solo per modello d'auto, le persone no. Si guarda quanto e' alta la testa e dove sono i piedi nella posa da seduti,
 // quanto sono alti tetto e parabrezza e dov'e' il pianale proprio li', e si trova la seduta giusta: un po' piu' giu' o piu' su, e solo se non basta la figura un filo piu' piccola.
-import * as THREE from 'three'; import { movimento, tracce } from './persona.js'; import { arto } from './mani.js';
+import * as THREE from 'three'; import { movimento, tracce } from './persona.js'; import { arto } from './mani.js'; import { pedala } from './pedali.js';
 const Q = .02, FIN = .34, ARIA = .03, GIU_MAX = .13, MINIMA = .8, _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _m = new THREE.Matrix4(), _q = new THREE.Quaternion();
 const carrozze = new Map(), profili = new Map(), regole = new Map();
 /** altezza del tetto e del pianale a quadretti di 2 cm, una volta per modello di mezzo. Si legge dalla vista vera, nello spazio del mezzo */
@@ -40,7 +40,7 @@ export function regola(p, vista, sed, posa) {
 }
 const verso = (g, s) => g.scale.set(g.scale.x < 0 ? -s : s, s, s);
 /** mette il bacino sul sedile (a ogni fotogramma, dopo aver aggiornato la persona). dx = scarto di lato mentre scavalca il posto accanto */
-export function siedi(p, vista, sed, posa, dx = 0) { const b = p.ossa.get('pelvis')?.position; if (!b) return; const r = regola(p, vista, sed, posa); verso(p.g, r.s); p.g.position.set(sed[0] - b.x * r.s + dx, sed[1] + r.y - b.y * r.s, sed[2] - b.z * r.s); if (vista.tre && !p.vedi) piediDentro(p, vista); }
+export function siedi(p, vista, sed, posa, dx = 0) { const b = p.ossa.get('pelvis')?.position; if (!b) return; const r = regola(p, vista, sed, posa); verso(p.g, r.s); p.g.position.set(sed[0] - b.x * r.s + dx, sed[1] + r.y - b.y * r.s, sed[2] - b.z * r.s); if (vista.tre && !p.vedi) piediDentro(p, vista); else if (vista.pedali) pedala(p, vista); }
 /** nell'Ape il muso e' corto: i piedi si tirano indietro finche' le punte stanno dentro */
 function piediDentro(p, vista) { const C = carrozza(vista), g = vista.g; p.g.updateWorldMatrix(true, true); for (const l of ['l', 'r']) { const f = p.ossa.get('foot_' + l), b = p.ossa.get('ball_' + l); if (!f || !b) continue; const v = g.worldToLocal(_b.setFromMatrixPosition(b.matrixWorld)); let z = 9; for (const y of [-.04, 0, .06]) for (const x of [-.04, 0, .04]) z = Math.min(z, C.muso(v.x + x, v.y + y) ?? 9); const d = v.z + .1 - z; if (z < 9 && d > 0) { const T = g.worldToLocal(new THREE.Vector3().setFromMatrixPosition(f.matrixWorld)); T.z -= d; arto(p, 'gamba', l, g.localToWorld(T)); } } }
 /** sale o scende: k = 0 in piedi fuori, 1 seduto. La figura cambia misura attorno al bacino, che resta dov'era, e va all'altezza della sua seduta */

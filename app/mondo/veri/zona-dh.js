@@ -4,9 +4,9 @@ const lungo = (x, z, t, s) => [[t, x, z, 0], [s, x, z - .74, 0], [s, x, z + .74,
 export default {
   suoli: [
     // il gradino chiaro su cui poggia la veranda del Fashion Cafe'
-    { base: 'marciapiede', tipo: 'lastre', tinta: '#e9dcc6', p: [[-91.8, -240.4], [-89.4, -240.4], [-89.4, -234.7], [-85, -234.4], [-85, -233], [-91.8, -233.3]] },
+    { base: 'marciapiede', tipo: 'lastre', tinta: '#e9dcc6', p: [[-65.35, -239.85], [-63, -239.85], [-63, -234.1], [-58.6, -233.85], [-58.6, -232.45], [-65.35, -232.75]] },
   ],
-  via: { oggetti: [[[-227.4, -270], [-214.6, -270], [-214.6, -243.4], [-227.4, -243.4]], [[-93.8, -245.8], [-89.4, -245.8], [-89.4, -240.8], [-93.8, -240.8]], [[-193, -227], [-174, -227], [-174, -221], [-193, -221]]] },
+  via: { oggetti: [[[-227.4, -270], [-214.6, -270], [-214.6, -243.4], [-227.4, -243.4]], [[-193, -227], [-174, -227], [-174, -221], [-193, -221]]] },
   oggetti: [
     // inizio di Corso Repubblica (foto 8, 9, 6706): due pergole bianche contro le case dell'Aleph coi tavolini chiari sotto, tavoli neri e sedie ocra verso il corso, vasi antracite, vaso bianco col banano, bidone nero
     ['pergola_bianca', -225.2, -246.4, 98], ['pergola_bianca', -225.8, -250.7, 98],
@@ -20,8 +20,8 @@ export default {
     // davanti al Mixo': pedana col telaio bruno, lampione a tre lanterne; all'angolo le palline e la macchinina a gettoni
     ['gazebo_bruno', -182.4, -224.4, 0], ['gazebo_bruno', -174.9, -224.3, 0], ['vaso_nero_alto', -187, -225.4, 0], ['vaso_nero_alto', -183.9, -226.2, 0], ['vaso_nero_alto', -178.6, -226, 0], ['vaso_nero_alto', -170.4, -225.4, 0], ['sedia_bianca', -185, -222.6, 0], ['sedia_bianca', -184.2, -222.5, 20], ['lampione_tre_lanterne', -188.2, -225.2, 0], ['lampione_tre_lanterne', -185.8, -235.2, 0], ['lampione_tre_lanterne', -173.4, -235.2, 0],
     ['distributore_palline', -190.9, -236.9, 180], ['distributore_palline', -190.3, -236.9, 180], ['macchinina_gettoni', -188.2, -236.6, 95],
-    // Fashion Cafe': la veranda sull'angolo (origine nello spigolo della casa); i tavoli bianchi con l'ombrellone e il prato finto stanno di fronte, sulla piazza lastricata dall'altra parte di Via Roma (l'ha detto il titolare: la foto col prato finto accanto alla veranda e' vecchia)
-    ['veranda_fashion', -89.74, -234.55, 182.6], ...[['tappeto_verde', -93.4, -228.5, 0], ['ombrellone_grande', -93.4, -228.5, 0], ...lungo(-94.6, -228.5, 'tavolo_tondo', 'sedia_bianca'), ...lungo(-92.2, -228.5, 'tavolo_tondo', 'sedia_bianca')].map(o => [...o, { sopra: 1 }]), // sopra il lastricato chiaro della vecchia stazione
+    // Fashion Cafe': la veranda sull'angolo con Via Pisanelli (origine nello spigolo della casa). I suoi tavoli bianchi con gli ombrelloni stanno di fronte, nel giardino dall'altra parte di Via Roma (zona-mf, foto 68 e 69)
+    ['veranda_fashion', -63.34, -233.96, 183],
     ['veranda_nami', 20, -232.02, 183.3],
   ],
   alberi: [['banano', -218.2, -245.8, 1], ['banano', -218.1, -258.6, .7], ['cespuglio2', -219.4, -245, .55], ['leccio', -222.6, -260.6, 1.3], ['leccio2', -223.4, -267.5, 1.35]],

@@ -1,7 +1,7 @@
 // La regia: tutto cio che una scena della storia puo chiedere (vai, parla, porta, insegui, pedina, semina, gareggia, picchia, fotografa...).
 // Ogni richiesta e' una promessa che si scioglie col tempo del gioco: se il gioco e' in pausa, la storia aspetta. Se qualcosa va storto si lancia Fallita.
 import * as THREE from 'three'; import { modello } from '../motore/caricatore.js'; import { Attore } from './attore.js'; import { Autista, linea, lunga, indice, spazio, allarga } from './mezzi.js'; import { inviti } from './inviti.js';
-import { posto, strada, parcheggio, puntoLibero, percorsoPiedi, casaMia } from './luoghi.js'; import { alBuio, attesa, barra, buio, cl, giro, nome, parla, scegli, testo } from './aiuti.js'; import { AZZURRO, ROSSO, TINTA, VERDE } from './segnali.js'; import { fatto } from './cose-fatte.js';
+import { posto, strada, parcheggio, puntoLibero, percorsoPiedi, casaMia } from './luoghi.js'; import { alBuio, attesa, barra, buio, cl, giro, nome, parla, scegli, testo } from './aiuti.js'; import { AZZURRO, ROSSO, TINTA, VERDE } from './segnali.js'; import { fatto, MAZZI } from './cose-fatte.js'; import { regge } from '../attori/mani.js';
 export class Fallita extends Error { } export class Annullata extends Error { }
 const dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 export class Regia {
@@ -92,7 +92,7 @@ export class Regia {
     const G = this.G, P = this.P, d0 = dist(G.fuoco, q), via = []; if (d0 < 450 || this.prova) return () => { };
     if (!o.auto && P.stato === 'piedi') (async () => {
       const libere = G.veicoli.tutti.filter(v => !v.morta && !v.occupante && v.danni < .7 && v.nome !== 'gazzella' && (v.mia || v.idStoria) && dist(v.pos, P.pos) < 140).sort((a, b) => dist(a.pos, P.pos) - dist(b.pos, P.pos)), v = libere[0] || await this.auto('passaggio', 'cinquecento', { x: P.pos.x, z: P.pos.z }, { tinta: '#8fb0b5' });
-      if (this.chiusa || via.finita) return; this.voluta = v; const s = this.segna('passaggio', v, { icona: 'auto', nome: 'Auto' }); via.push(s); this.aiuto('È lontano: prendi l’auto qui vicino, ha le chiavi dentro. Oppure paga un taxi: telefono, app Mappa.', 8); this.finche(() => via.finita || P.auto).then(() => { s(); if (this.voluta === v) this.voluta = null; }).catch(() => { });
+      if (this.chiusa || via.finita) return; this.voluta = v; const s = this.segna('passaggio', v, { icona: 'auto', nome: 'Auto' }); via.push(s); this.aiuto('È lontano: prendi l’auto qui vicino, ha le chiavi dentro. Oppure paga un taxi: telefono, app Taxi.', 8); this.finche(() => via.finita || P.auto).then(() => { s(); if (this.voluta === v) this.voluta = null; }).catch(() => { });
     })().catch(() => { });
     return () => { via.finita = true; via.forEach(f => f()); };
   }
@@ -108,8 +108,13 @@ export class Regia {
   }
   /** seguire qualcuno a piedi: cammina davanti e ti aspetta. parole = quello che dice per strada */
   async accompagna(a, l, o = {}) {
-    const P = this.P, G = this.G, q = o.punto || this.accanto(l, o.lato); this.obiettivo(o.testo || `Segui ${a.nome}`, { ...posto(G, l) }); const s = this.segna('guida', a, { icona: 'persona', nome: a.nome }); a.vai(q, { aspetta: true, passo: 1.8, via: o.via }); if (o.parole) this.pausa(2.5).then(() => this.strada(o.parole, 8)).catch(() => { });
-    let solo = 0, prima = 0; try { await this.finche(dt => { const d = a.distanza(), fine = dist(P.pos, q); /* il giocatore e' arrivato da solo: chi guida smette di aspettarlo, taglia dritto e lo raggiunge */ if (fine < 9 && dist(a.pos, q) > 5) { if (prima >= 0 && (prima += dt) > 3) { prima = -1; this.zitti(); a.vai(q, { passo: 3.6 }); } if (prima < 0 && (prima -= dt) < -9 && d > 14 && !G.vede(a.pos.x, a.pos.z) || prima < -40) { a.metti(q.x, q.z, q.r); a.arrivato = true; } } else if (prima > 0) prima = 0; if (d > 24) { if ((solo += dt) > 6) { solo = -14; this.aiuto(`${a.nome} ti aspetta: torna indietro.`); } } else solo = Math.max(0, solo); return a.arrivato && d < 5 || (dist(a.pos, q) < 2.5 && d < 4); }, { risolvi: () => { if (P.auto) return this.giu(); if (P.stato !== 'piedi') return; a.metti(q.x, q.z, q.r); this.porta(q.x + Math.sin(q.r) * 1.4, q.z + Math.cos(q.r) * 1.4, q.r + Math.PI); } }); } finally { s(); } return a;
+    /* a piedi con qualcuno: sulla mappa c'e' solo lui, niente strada gialla (e' quella delle macchine e porta da un'altra parte). E non lo si perde mai: se si resta indietro o si cambia strada torna a prendere chi gioca, e poi si riparte da li' */
+    const P = this.P, G = this.G, q = o.punto || this.accanto(l, o.lato), via = (o.via || []).map(v => ({ x: v.x, z: v.z })), parti = () => { while (via.length && dist(via[0], q) > dist(a.pos, q) - 4) via.shift(); a.vai(q, { aspetta: true, passo: 1.8, via: [...via] }); }; this.obiettivo(o.testo || `Segui ${a.nome}`); this.seguito = a; const s = this.segna('guida', a, { icona: 'persona', nome: a.nome }), basta = this.tieni(() => { if (this.seguito === a) this.seguito = null; G.radar?.aPiediCon?.(null); }); G.radar?.aPiediCon?.(a); a.vai(q, { aspetta: true, passo: 1.8, via: o.via }); if (o.parole) this.pausa(2.5).then(() => this.strada(o.parole, 8)).catch(() => { });
+    let solo = 0, prima = 0, torna = false, detto = false; try { await this.finche(dt => {
+      const d = a.distanza(), fine = dist(P.pos, q); while (via.length && dist(a.pos, via[0]) < 3) via.shift();
+      /* il giocatore e' arrivato da solo: chi guida smette di aspettarlo, taglia dritto e lo raggiunge */ if (fine < 9 && dist(a.pos, q) > 5) { torna = false; if (prima >= 0 && (prima += dt) > 3) { prima = -1; this.zitti(); a.vai(q, { passo: 3.6 }); } if (prima < 0 && (prima -= dt) < -9 && d > 14 && !G.vede(a.pos.x, a.pos.z) || prima < -40) { a.metti(q.x, q.z, q.r); a.arrivato = true; } } else if (prima > 0) prima = 0;
+      if (prima >= 0) { if (!torna) { if (d > 17 && (solo += dt) > 2.5) { torna = true; solo = 0; a.segui(1.8); if (!detto) { detto = true; this.aiuto(P.auto ? `Con ${a.nome} si va a piedi: scendi.` : `${a.nome} ti sta raggiungendo.`, 4); } } else if (d <= 17) solo = Math.max(0, solo - dt); } else if (d < 3.4 && !P.auto) { torna = false; parti(); } }
+      return a.arrivato && d < 5 || (dist(a.pos, q) < 2.5 && d < 4); }, { risolvi: () => { if (P.auto) return this.giu(); if (P.stato !== 'piedi') return; a.metti(q.x, q.z, q.r); this.porta(q.x + Math.sin(q.r) * 1.4, q.z + Math.cos(q.r) * 1.4, q.r + Math.PI); } }); } finally { s(); basta(); } return a;
   }
   /** il giocatore sale su v, e con lui chi viene */
   async sali(v, o = {}) {
@@ -130,7 +135,7 @@ export class Regia {
     const inv = this.tieni(this.inviti.metti({ get x() { return ora?.pos.x ?? 1e9; }, get z() { return ora?.pos.z ?? 1e9; }, r: 1.7, dopo: -1, testo: o.invito || 'Prendi', fa: () => ora && prendi(ora) }));
     try { await this.finche(() => { ora = null; if (P.stato === 'piedi') for (const c of tutte) if (!c.presa && dist(c.pos, P.pos) < 1.7) ora = c; return tutte.every(c => c.presa); }, { risolvi: () => { if (P.auto) return this.giu(); const c = tutte.find(c => !c.presa); if (!c || P.stato !== 'piedi') return; if (dist(c.pos, P.pos) > 1.6) this.porta(c.pos.x + .8, c.pos.z); else prendi(c); } }); } finally { inv(); } }
   /** il giocatore tiene qualcosa in mano fino a quando non si chiama la funzione che torna */
-  async inMano(n) { const o = await this.oggetto(n); this.viva(); const via = this.P.persona.inMano?.(o, 'r') || (() => { }); return this.tieni(via, () => { o.visible = !this.P.auto && !this.P.legato && !this.P.guardia; }); }
+  async inMano(n) { const o = await this.oggetto(n); this.viva(); const via = (MAZZI.has(n) ? regge(this.P.persona, o) : this.P.persona.inMano?.(o, 'r')) || (() => { }); return this.tieni(via, () => { o.visible = !this.P.auto && !this.P.legato && !this.P.guardia; }); }
   /** la cosa trasportata si rovina con gli urti dell'auto */
   fragile(v, titolo, rotta = `${titolo}: è andata distrutta`) {
     let vita = 1, r0 = v.r, v0 = v.v, y0 = v.pos.y, vy0 = 0, x0 = v.pos.x, z0 = v.pos.z, lato = 0, lungo = 0, salto = 0, zitto = 3, presa = 0, conta = 0; const G = this.G, b = barra(G, titolo, '#f3a6c0'), colore = () => (presa > 0 ? '#ff9d3c' : vita < .4 ? ROSSO : '#f3a6c0'), via = G.bus.su('urtoAuto', d => { if (d.v === v) { vita -= cl((d.dv - 1) * .055, 0, .5); lato = lungo = salto = 0; conta = .6; /* la botta conta una volta sola */ b.metti(vita, null, colore()); } });
