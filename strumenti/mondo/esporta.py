@@ -116,6 +116,15 @@ def discesa(): # la strada che scende all'anfiteatro si ferma in cima, sotto si 
     for a in R['archi']: a[2]=fuori(a[2])
     R['nodi']=[[-122.4-(.8 if z<-712 else 0),-701.6] if D(x,z) else [x,z] for x,z in R['nodi']]; n0=len(R['pe']); R['pe']=[e for e in R['pe'] if not (D(*pn[e[0]]) or D(*pn[e[1]]))]; R['posti']=[q for q in R['posti'] if not D(q[0],q[1])]
     json.dump(R,open(OUT+'rete.json','w'),ensure_ascii=False,separators=(',',':')); print('discesa: marciapiedi tolti',n0-len(R['pe']))
+def salvemini(): # Via Salvemini ha lo spartitraffico (zona-sa.js): una carreggiata per lato, larga 4 m. Si corregge rete.json gia' scritto
+    R=json.load(open(OUT+'rete.json')); M=[(-120,185.5),(-108,182.9),(-96,180.4),(-84,177.7),(-75,175.5),(-60,171.95),(-48,169.4),(-36,166.75),(-24,164.15),(-18,162.9)]
+    for a in R['archi']:
+        if a[8]!='Via Gaetano Salvemini' or a[3]<9: continue
+        A,B=R['nodi'][a[0]],R['nodi'][a[1]]; ov=B[0]<A[0]; s=-1 if ov else 1; x0,x1=sorted((A[0],B[0])); q=[[round(x+.21*2.7*s,2),round(z+.978*2.7*s,2)] for x,z in M if x0+4<x<x1-4]; q=q[::-1] if ov else q
+        a[2]=[c for p in q for c in p]; a[3]=4; a[6]=0
+    for a in R['archi']: # Via Salvo D'Acquisto: si passa a est dei posti auto e delle due aiuole
+        if a[8].startswith('Via Salvo D'): a[2]=[203,45,203.2,65.6,203.5,95.7,204.8,124]; a[3]=5.2; a[6]=0
+    json.dump(R,open(OUT+'rete.json','w'),ensure_ascii=False,separators=(',',':')); print('salvemini: corsie separate')
 def rete():
     R=pickle.load(open(LAV+'rete.pkl','rb')); r=lambda v:round(float(v),2)
     json.dump(dict(nodi=R['nodi'],archi=[[a['a'],a['b'],[c for p in a['p'][1:-1] for c in p],a['c'],a['m'],a['ow'],a['so'],r(a['v']),a['n'],int(a['ponte']),a['k'][:3],a['cl'][:3]] for a in R['archi']],pn=[c for p in R['pn'] for c in p],pe=[[a,b,[c for p in (q[1:-1] if len(q)>2 else []) for c in p],t,i] for a,b,q,t,i in R['pe']],zebre=[[*a,*b,an,c] for a,b,an,c in R['zebre']],posti=R['posti']),open(OUT+'rete.json','w'),ensure_ascii=False,default=lambda o:o.item(),separators=(',',':')); print('rete',os.path.getsize(OUT+'rete.json')//1000,'KB')

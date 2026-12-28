@@ -1,6 +1,6 @@
 // Costruisce le case dai dati veri: muri con i fori delle finestre, zoccoli, cornicioni, tetti, e l'elenco dei pezzi da montare.
 // Funzioni pure: nessuna scena, cosi si provano anche fuori dal browser.
-import * as THREE from 'three';
+import { tettoVero } from './tetti.js'; import * as THREE from 'three';
 import { pacco, vettori } from '../motore/caricatore.js';
 import { S as ST, LONTANO } from './strati.js'; import { localeDi, montaggio } from './locali.js';
 import { attivitaDi, bottega } from './attivita.js'; import { abito, tinta as colora, descrivi, balcone, cornice, vano, piatta, cella, civico, INSEGNE, APERTO, MURI } from './vera.js'; // le case descritte guardando le foto vere
@@ -53,6 +53,7 @@ export function progetta(u, M, T, pronti = {}) {
     pareti.push({ x: a[0], z: a[1], dx, dz, nx: -dz, nz: dx, L, y0: u.yb[j], y1: alto, k: u.k[j], fori: [], j, ga: T.suolo(a[0] - dz * .3, a[1] + dx * .3), gb: T.suolo(b[0] - dz * .3, b[1] + dx * .3), D: V?.muri?.[j] });
   }
   const casa = { u, pareti, pezzi, strato, col, gronda, alto, tetto: u.tetto, stile: st, zoccolo: 0, marca: false, cornice: 0, cantonali: false, sporco, tinte: { persiana, tapp, porta }, porta: null, r: r(), pluviale: -1, manto: scegli([ST.guaina, ST.cemento, ST.cotto, ST.cemento]) };
+  { const c = tettoVero(u.id); if (c === 'r') { casa.manto = ST.cotto; casa.colTetto = TETTI[ST.cotto]; } else if (c) { const g = GRIGI[+c]; casa.manto = ST.cemento; casa.colTetto = [g * 1.02, g, g * .96]; if (casa.tetto === 'coppi' && !V?.tetto) casa.tetto = 'piano'; } } // com'e' visto dall'alto
   if ((povera && !V) || !pareti.length) { if (st === 'capannone' || st === 'baracca') { const w = pareti.filter(w => w.k > 1).sort((a, b) => b.k - a.k || b.L - a.L)[0]; if (w && w.L > 3.2 && u.pt > 2.75) { const m = st === 'capannone' ? 'saracinesca' : 'garage'; foro(w, m, w.L / 2, base(w, w.L / 2, 1), porta); } } return casa; }
   function base(w, x, stradale) { const g = T.suolo(w.x + w.dx * x + w.nx * .35, w.z + w.dz * x + w.nz * .35); return stradale || g > u.y ? g + .015 : u.y - g < .07 ? g + .015 : u.y; }
   function foro(w, m, x, y, t, o = {}) { const [l, h] = M[m].foro; w.fori.push({ x, y, l, h }); pezzi.push({ m, w, x, y, z: 0, t: t || UNO, foro: true, ...o }); return y; }
@@ -97,6 +98,7 @@ export function progetta(u, M, T, pronti = {}) {
   if (prin && !prin.D && r() < .7 && prin.L > 3) casa.pluviale = prin.j; if (V?.torrino !== undefined) casa.torrino = V.torrino;
   for (const a of attivitaDi(u) || []) { const w = pareti.find(w => w.j === a.muro); if (!w || !bottega(w, a, { u, M, casa, pezzi, base })) console.warn('attivita\' senza posto: ' + a.n); } return casa;
 }
+/** quanto e' chiaro il tetto, da 0 (scuro) a 9 (bianco) */ const GRIGI = [.3, .38, .47, .57, .68, .8, .93, 1.07, 1.2, 1.34];
 const TETTI = { [ST.guaina]: [.95, .94, .92], [ST.cemento]: [1.15, 1.12, 1.04], [ST.cotto]: [1, .97, .92] };
 const cod = v => (v + 4) / 8 * 255; // altezza del muro sul suolo, per lo sporco in basso
 /** muro con i buchi. w.tratti = rettangoli dello stesso muro con un altro materiale o colore: la griglia e' una sola, cosi' non restano fessure */
@@ -137,7 +139,7 @@ function tetto(t, c, ox, oz, vicino) {
     for (const [a, f] of [[a0, -1], [a1, 1]]) { const n = [w.dx * f, 0, w.dz * f], K = (b, yy) => P(a, b, yy, n, b, -(yy - u.y), c.strato, c.col); const i = K(m + D * f, y - .02), j = K(m - D * f, y - .02), k = K(m, colmo - .03); t.tri(i, j, k); }
     return;
   }
-  const s = c.stile === 'baracca' || c.stile === 'tettoia' || c.stile === 'capannone' ? ST.lamiera : c.tetto === 'coppi' ? ST.coppi : c.manto, col = TETTI[s] || [1, 1, 1], pt = u.p.map(p => new THREE.Vector2(p[0], p[1])), tr = THREE.ShapeUtils.triangulateShape(pt, []), id = u.p.map(p => t.punto(p[0] - ox, y, p[1] - oz, 0, 1, 0, p[0] % 60, p[1] % 60, s, col, 220));
+  const s = c.stile === 'baracca' || c.stile === 'tettoia' || c.stile === 'capannone' ? ST.lamiera : c.tetto === 'coppi' ? ST.coppi : c.manto, col = (s === c.manto && c.colTetto) || TETTI[s] || [1, 1, 1], pt = u.p.map(p => new THREE.Vector2(p[0], p[1])), tr = THREE.ShapeUtils.triangulateShape(pt, []), id = u.p.map(p => t.punto(p[0] - ox, y, p[1] - oz, 0, 1, 0, p[0] % 60, p[1] % 60, s, col, 220));
   for (const [a, b, d] of tr) { const A = u.p[a], B = u.p[b], C = u.p[d]; if ((B[1] - A[1]) * (C[0] - A[0]) - (B[0] - A[0]) * (C[1] - A[1]) > 0) t.tri(id[a], id[b], id[d]); else t.tri(id[a], id[d], id[b]); }
   if (c.alto - y < .2) return; const n = u.p.length, g = u.giro, sp = vicino ? .2 : 0, IN = []; // parapetto: faccia interna e cappello
   for (let j = 0; j < n; j++) { const p = u.p[(j + n - 1) % n], q = u.p[j], r = u.p[(j + 1) % n], l1 = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, l2 = Math.hypot(r[0] - q[0], r[1] - q[1]) || 1, n1 = [-(q[1] - p[1]) / l1 * g, (q[0] - p[0]) / l1 * g], n2 = [-(r[1] - q[1]) / l2 * g, (r[0] - q[0]) / l2 * g], d = Math.max(.35, 1 + n1[0] * n2[0] + n1[1] * n2[1]); IN.push([q[0] + (n1[0] + n2[0]) / d * sp, q[1] + (n1[1] + n2[1]) / d * sp]); }
