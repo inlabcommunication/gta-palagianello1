@@ -2,11 +2,14 @@
 import { interfaccia, el, icona, bollo, metri, sicuro, scrivi, scriviH, classe } from './base.js'; import { COLORI, sfoltisci, rivale, apri } from './radar.js';
 let grasso = ''; // il carattere dei nomi, scelto a ogni disegno
 const cl = (a, b, x) => Math.max(a, Math.min(b, x));
+/** nome della via -> tratti dritti dove scriverlo, dal piu' lungo */ export function nomiVie(R) {
+  const vie = new Map();
+  for (const a of R.strade) { const n = a.A.n; if (!n) continue; const l = vie.get(n) || vie.set(n, []).get(n), P = a.A.p; let i = 0; while (i < P.length - 1) { let j = i + 1; const r = Math.atan2(P[j][1] - P[i][1], P[j][0] - P[i][0]); while (j < P.length - 1 && Math.abs(Math.sin(Math.atan2(P[j + 1][1] - P[j][1], P[j + 1][0] - P[j][0]) - r)) < .16) j++; const [x0, z0] = P[i], [x1, z1] = P[j], L = Math.hypot(x1 - x0, z1 - z0); if (L > 12) l.push({ x: (x0 + x1) / 2, z: (z0 + z1) / 2, r: Math.atan2(z1 - z0, x1 - x0), L, grande: a.l > 7 }); i = j; } }
+  for (const l of vie.values()) l.sort((a, b) => b.L - a.L); return vie;
+}
 export function creaMappa(G, R) {
   const I = interfaccia(G), M = { aperta: false }, V = { x: 0, z: 0, s: 1.2 }; let box = null, tela, k, W = 0, H = 0, dpr = 1, sporco = false, giro = 0, mirino = false, posti = [], stacca = null;
-  const vie = new Map(); // nome -> tratti dritti dove scriverlo, dal piu lungo
-  for (const a of R.strade) { const n = a.A.n; if (!n) continue; const l = vie.get(n) || vie.set(n, []).get(n), P = a.A.p; let i = 0; while (i < P.length - 1) { let j = i + 1; const r = Math.atan2(P[j][1] - P[i][1], P[j][0] - P[i][0]); while (j < P.length - 1 && Math.abs(Math.sin(Math.atan2(P[j + 1][1] - P[j][1], P[j + 1][0] - P[j][0]) - r)) < .16) j++; const [x0, z0] = P[i], [x1, z1] = P[j], L = Math.hypot(x1 - x0, z1 - z0); if (L > 12) l.push({ x: (x0 + x1) / 2, z: (z0 + z1) / 2, r: Math.atan2(z1 - z0, x1 - x0), L, grande: a.l > 7 }); i = j; } }
-  for (const l of vie.values()) l.sort((a, b) => b.L - a.L);
+  const vie = nomiVie(R);
   const sx = x => W / 2 + (x - V.x) * V.s, sy = z => H / 2 + (z - V.z) * V.s, limiti = () => { const T = R.carte.M.tutto; V.s = cl(Math.max(.16, H / (T.z1 - T.z0) * .9), 7, V.s); V.x = cl(T.x0, T.x1, V.x); V.z = cl(T.z0, T.z1, V.z); };
   function disegna() {
     sporco = false; if (!M.aperta || !W) return; const s = V.s, hx = W / 2 / s, hz = H / 2 / s, em = parseFloat(getComputedStyle(box).fontSize); k.setTransform(dpr, 0, 0, dpr, 0, 0); k.fillStyle = '#1b201d'; k.fillRect(0, 0, W, H); k.save(); k.translate(W / 2, H / 2); k.scale(s, s); k.translate(-V.x, -V.z); R.carta(k, [V.x - hx, V.z - hz, V.x + hx, V.z + hz], s * dpr); k.restore();

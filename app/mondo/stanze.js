@@ -73,9 +73,16 @@ export class Stanza {
   }
   /** scritta su tela -> texture */
   scritta(w, h, f) { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; this.proprie.push(t); return t; }
+  /** una rete sola per ogni materiale */
+  #cuci(sacchi, dove) {
+    for (const s of sacchi.values()) { if (!s.i.length) continue; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(s.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(s.n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(s.u, 2)); if (s.mat.vertexColors) g.setAttribute('color', new THREE.Float32BufferAttribute(s.c, 3)); g.setIndex(s.p.length / 3 > 65535 ? new THREE.Uint32BufferAttribute(s.i, 1) : new THREE.Uint16BufferAttribute(s.i, 1)); const m = new THREE.Mesh(g, s.mat); m.castShadow = s.ombra; m.receiveShadow = true; m.renderOrder = s.mat.transparent ? 2 : 0; dove.add(m); }
+  }
+  /** un mobile che si puo' cambiare mentre lo si guarda: sta in un gruppo suo e rifaParte lo ridisegna da capo (i solidi e le luci vere si aggiornano quando si rifa' la stanza) */
+  parte(k, f) { const era = this.sacchi, p = { f, g: new THREE.Group(), sacchi: this.sacchi = new Map() }; try { f(this); } finally { this.sacchi = era; } this.g.add(p.g); (this.fatte ||= new Map()).set(k, p); return this; }
+  rifaParte(k) { const p = this.fatte?.get(k); if (!p) return; const L = ['solidi', 'piedi', 'luci', 'sedute', 'vivi'], era = L.map(n => this[n]), s = this.sacchi; for (const n of L) this[n] = []; this.sacchi = new Map(); try { p.f(this); for (const m of p.g.children) m.geometry.dispose(); p.g.clear(); this.#cuci(this.sacchi, p.g); } finally { this.sacchi = s; L.forEach((n, i) => { this[n] = era[i]; }); } p.g.traverse(o => o.layers.set(DENTRO)); p.g.updateMatrixWorld(true); }
   /** unisce tutto e mette i solidi nel mondo */
   fine() {
-    for (const s of this.sacchi.values()) { if (!s.i.length) continue; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(s.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(s.n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(s.u, 2)); if (s.mat.vertexColors) g.setAttribute('color', new THREE.Float32BufferAttribute(s.c, 3)); g.setIndex(s.p.length / 3 > 65535 ? new THREE.Uint32BufferAttribute(s.i, 1) : new THREE.Uint16BufferAttribute(s.i, 1)); const m = new THREE.Mesh(g, s.mat); m.castShadow = s.ombra; m.receiveShadow = true; m.renderOrder = s.mat.transparent ? 2 : 0; this.g.add(m); } this.sacchi.clear();
+    this.#cuci(this.sacchi, this.g); for (const p of this.fatte?.values() || []) { this.#cuci(p.sacchi, p.g); p.sacchi = null; } this.sacchi.clear();
     const U = this.G.citta.urti, y = this.g.position.y; this.messi = this.solidi.map(s => { if (s.s) { const [x1, z1] = this.W(s.x1, s.z1), [x2, z2] = this.W(s.x2, s.z2); return U.metti({ k: 's', x1, z1, x2, z2, r: .1, y0: y - .2, y1: y + s.h, senzaFisica: true }, this.pezzo); } const [x, z] = this.W(s.x, s.z); return U.metti({ k: 'b', x, z, ux: Math.cos(s.r), uz: -Math.sin(s.r), a: s.a, b: s.b, y0: y + s.y0 - .01, y1: y + s.h, cavo: true, senzaFisica: true }, this.pezzo); });
     this.g.traverse(o => o.layers.set(DENTRO)); this.G.scena.add(this.g); this.g.updateMatrixWorld(true); return this;
   }

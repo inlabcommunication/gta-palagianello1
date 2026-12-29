@@ -7,7 +7,7 @@ export const VUOTA = { fase: -1, muri: 'mattoni', tinta: '#f3ead9', infissi: '#2
 const LATI = { coppi: 2.5, conci: 2.2, mattoni: 1.8, erba: 2, ghiaia: 2, lastre: 3.2, terra: 2, tufo: 2 };
 const MURI = { mattoni: ['mattoni', '#ffffff'], mattoncini: ['mattoncini', '#f3c3a4'], tufo: ['conci', '#fff4dc'], pietra: ['pietra_secco', '#fbf4e6'], intonaco: ['intonaco', null] }, SUOLI = { ghiaia: ['ghiaia', '#f4ead8'], lastre: ['lastre', '#efe4cf'], cotto: ['cotto', '#f0d9c4'], terra: ['terra', '#e7d3b6'] };
 export async function creaCasaMia(G) {
-  const T = G.T, U = G.citta.urti, g = new THREE.Group(), PEZZO = 'casa-mia', stato = () => ({ ...VUOTA, ...(G.stato?.cantiere || {}), ...(C.prova || {}) }); await caratteriInsegne();
+  const T = G.T, U = G.citta.urti, g = new THREE.Group(), PEZZO = 'casa-mia', stato = () => ({ ...VUOTA, ...(G.stato?.cantiere?.lotto === false ? {} /* casa comprata in paese: qui il terreno e' ancora in vendita */ : G.stato?.cantiere || {}), ...(C.prova || {}) }); await caratteriInsegne();
   g.name = PEZZO; g.position.set(LOTTO.x, 0, LOTTO.z); g.rotation.y = LOTTO.r; G.scena.add(g);
   const quota = (x, z) => T.suolo(...nelMondo(x, z)); let Y = -1e9; for (let x = -6; x <= 6; x += 1.5) for (let z = -5; z <= 1.8; z += 1.1) Y = Math.max(Y, quota(x, z)); Y += .06; const DECK = Y + .52;
   let S = null, chiave = '', t = 0, onda = null, luci = [], ponti = [], vasca = null, visto = true;
