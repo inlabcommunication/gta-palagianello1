@@ -136,6 +136,8 @@ export const terrazza = {
     return sca(L / 2, 2.2, .74); },
   villetta_cotto(f) { return davanti(f, { cot: '#d9a07a', mat: '#a26a56' }); }, villetta_pietra(f) { return davanti(f, { cot: '#d39a74', mat: '#bfa78e', lume: true }); },
   /** blocco di pietra chiara sul bordo del marciapiede (Via Sansonetti alta) */
+  /** lamierato verde a costole sopra il muro della ferrovia (Vico Ferrovia) */
+  lamiera_verde(f) { const c = '#2f6a4e', s = '#3b7a5b'; f.scatola(2, .74, .015, 'liscio', { at: [0, .37, 0], c: '#295f45', r: 0 }); for (let i = 0; i < 16; i++) f.scatola(.06, .74, .04, 'liscio', { at: [-.9375 + i * .125, .37, 0], c: i % 2 ? c : s, r: 0 }); f.scatola(2, .035, .055, 'liscio', { at: [0, .755, 0], c: s, r: 0 }); f.scatola(.05, .95, .05, 'liscio', { at: [-1, .4, 0], c: '#57605b', r: 0 }); return sca(1, .4, .04); },
   blocco_pietra(f) { f.scatola(.78, .56, .5, 'liscio', { at: [0, .24, 0], c: '#e6dac3', r: .03 }); f.scatola(.7, .02, .42, 'liscio', { at: [0, .53, 0], c: '#efe5d1', r: 0 }); return sca(.39, .27, .25); },
   /** Circolo Number One (foto 6719): cassonetto e guide marroni, telaio di alluminio dorato, vetri opachi, cartellone bianco coi pezzi di puzzle colorati (la scritta la mette la scheda della casa) */
   porta_number(f) { const b = (l, h, d, x, y, z, c) => f.scatola(l, h, d, 'liscio', { at: [x, y, z], c, r: 0 }), O = '#a9702c', M = '#3a2119', V = '#74868a';
