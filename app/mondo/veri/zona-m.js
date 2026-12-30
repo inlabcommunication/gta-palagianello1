@@ -18,12 +18,13 @@ export default {
     { tipo: 'erba_secca', su: ['marciapiede'], p: Array.from({ length: 28 }, (_, i) => [188 + 125 * Math.cos(i * Math.PI / 14), 1851 + 118 * Math.sin(i * Math.PI / 14)]) },
     { base: 'prato', tipo: 'terra', tinta: '#f0dfcb', p: striscia(STAT, 5.1, 7.5) }, { base: 'prato', tipo: 'erba_secca', p: striscia(COMPL, 3.9, 8.4) },
     { base: 'prato', tipo: 'terra', tinta: '#ead6c2', p: striscia(VIALE, -13, 34) }, { base: 'vialetto', tipo: 'cemento', tinta: '#ffe4ba', p: striscia([[603, 2011], ...VIALE.slice(1)], -2.9, 2.9) },
+    { base: 'vialetto', tipo: 'sterrato', p: striscia([[612.8, 2103.3], [569.5, 2105.8]], -2, 2) }, // il passaggio dal viale alla stradina dei cipressi, dove stanno i terreni da comprare (lotto-mio.js)
   ],
   recinti: [
     ...[[[147, 1547.2], [100.3, 1558.4]], [[100.3, 1558.4], [87.8, 1483.4]], [[87.8, 1483.4], [137.2, 1474.1]]].flatMap(p => [{ tipo: 'intonaco', h: .55, p, tinta: '#f3efe4' }, { tipo: 'griglia', sopra: .4, p }]), { tipo: 'intonaco', h: .4, tinta: '#ece6d8', p: [[147.2, 1493], [153.4, 1527]] },
     { tipo: 'filo', p: lati(taglia(PAESE, 1756, 1660), 8.8) }, { tipo: 'filo', p: lati(taglia(PAESE, 1648, 1300), 8.8) },
     { tipo: 'guardrail', p: lati(STAT, 5.3).reverse() }, { tipo: 'guardrail', p: lati(STAT, 7.2) }, { tipo: 'guardrail', p: lati(COMPL.slice(1, 4), -4.6) }, { tipo: 'guardrail', p: lati(CURVA, -4.9).slice(1) }, { tipo: 'guardrail', p: lati([[540, 1965.7], [560, 1971.6], [583, 1978.4]], 4.7).reverse() },
-    { tipo: 'siepe', h: 2.5, p: SIEPE_O }, { tipo: 'siepe', h: 2.5, p: SIEPE_E }, { tipo: 'steccato', p: lati(VIALE, 4.7) },
+    { tipo: 'siepe', h: 2.5, p: SIEPE_O }, { tipo: 'siepe', h: 2.5, p: SIEPE_E }, ...[[VIALE[0], [614.6, 2099.4]], [[615.9, 2109.2], ...VIALE.slice(1)]].map(p => ({ tipo: 'steccato', p: lati(p, 4.7) })) /* col varco per la stradina dei cipressi */,
   ],
   tendoni: TELI,
   campi: [{ i: 245, c: 'ulivo', p1: 6, p2: 5.2 }],

@@ -1,9 +1,14 @@
-// Il terreno in Via Mottola dove chi gioca si costruisce la casa: dove sta, come e' girato, dov'e' la porta. Il terreno e il luogo sono inventati (li' c'e' un campo vuoto). Niente import: lo leggono sia la citta sia la storia.
-/** il centro della casa, quanto e' girata (il lato della porta guarda la strada) e le mezze misure del terreno: x lungo la strada (verso nord), z verso la strada */
-export const LOTTO = { x: -116.4, z: -835, r: 1.6645, a: 21.5, dietro: -5.35, davanti: 6.15 };
-export const CO = Math.cos(LOTTO.r), SI = Math.sin(LOTTO.r);
-/** dal terreno al mondo e ritorno */
-export const nelMondo = (x, z) => [LOTTO.x + x * CO + z * SI, LOTTO.z - x * SI + z * CO], nelLotto = (X, Z) => { const a = X - LOTTO.x, b = Z - LOTTO.z; return [a * CO - b * SI, a * SI + b * CO]; };
-/** qui non crescono erbacce e cespugli */ export const sulLotto = (X, Z) => { const [x, z] = nelLotto(X, Z); return Math.abs(x) < LOTTO.a && z > LOTTO.dietro - .3 && z < LOTTO.davanti + .4; };
-/** la porta di casa, buona anche quando la casa ancora non c'e' */ const [PX, PZ] = nelMondo(0, 1.62); export const PORTA = { x: PX, z: PZ, r: LOTTO.r };
-/** dove si lascia l'auto: nel vialetto, col muso verso la strada */ export const SOSTA = l => { const [x, z] = nelMondo(-9 * l, 2.6); return [x, z, LOTTO.r]; };
+// I terreni dove chi gioca si costruisce la casa: dove stanno, come sono girati, dov'e' la porta. Quello in Via Mottola (la prima casa) e i tre in campagna, sulla stradina dei cipressi accanto alla Masseria Sacramento. Terreni e luoghi sono inventati (li' c'e' un campo vuoto). Niente import: lo leggono sia la citta sia la storia.
+/** L: il centro della casa, quanto e' girata (il lato della porta guarda la strada) e le mezze misure del terreno: x lungo la strada, z verso la strada */
+function lotto(L) {
+  const CO = Math.cos(L.r), SI = Math.sin(L.r), nelMondo = (x, z) => [L.x + x * CO + z * SI, L.z - x * SI + z * CO], nelLotto = (X, Z) => { const a = X - L.x, b = Z - L.z; return [a * CO - b * SI, a * SI + b * CO]; }, [PX, PZ] = nelMondo(0, 1.62);
+  return { ...L, CO, SI, /** dal terreno al mondo e ritorno */ nelMondo, nelLotto, sopra: (X, Z) => { const [x, z] = nelLotto(X, Z); return Math.abs(x) < L.a && z > L.dietro - .3 && z < L.davanti + .4; }, /** la porta di casa, buona anche quando la casa ancora non c'e' */ PORTA: { x: PX, z: PZ, r: L.r }, /** dove si lascia l'auto: nel vialetto, col muso verso la strada */ SOSTA: l => { const [x, z] = nelMondo(-9 * l, 2.6); return [x, z, L.r]; } };
+}
+export const LOTTO = lotto({ x: -116.4, z: -835, r: 1.6645, a: 21.5, dietro: -5.35, davanti: 6.15 }); export const { CO, SI, nelMondo, nelLotto, PORTA, SOSTA } = LOTTO;
+/** la stradina dei cipressi: dal viale della Masseria (est) alla cascina (ovest) */ const E = [571, 2105.7], V = [-.997, .0775], FILA = m => [E[0] + V[0] * m + .0775 * 14.6, E[1] + V[1] * m + .997 * 14.6];
+const inCampagna = (id, nome, metri, prezzo) => { const [x, z] = FILA(metri); return lotto({ id, nome, prezzo, via: 'Contrada Sacramento', x, z, r: Math.atan2(-.0775, -.997), a: 21.5, dietro: -15, davanti: 11.5 }); };
+/** i tre terreni in campagna: nome, prezzo, a quanti metri dall'inizio della stradina */ export const TERRENI = { c1: inCampagna('c1', 'I Cipressi', 30, 300), c2: inCampagna('c2', 'Il Grano', 80, 280), c3: inCampagna('c3', 'Il Tramonto', 130, 260) };
+/** qui non crescono erbacce, cespugli e ulivi: i terreni e il passaggio dal viale alla stradina */ const VARCO = [[611, 2103.4], [568, 2105.9]], TUTTI = [LOTTO, ...Object.values(TERRENI)];
+export const sulLotto = (X, Z) => TUTTI.some(L => L.sopra(X, Z)) || X > VARCO[1][0] && X < VARCO[0][0] && Math.abs(Z - (VARCO[0][1] + (VARCO[1][1] - VARCO[0][1]) * (VARCO[0][0] - X) / (VARCO[0][0] - VARCO[1][0]))) < 3.6;
+/** il terreno in campagna dove si abita adesso; '' = la prima casa (quella in Via Mottola o quella comprata in paese) */ export const abitoIn = s => (s?.abito && s.terreni?.[s.abito]?.fase >= 3 ? s.abito : '');
+/** com'e' la casa dove si abita: fuori e dentro */ export const casaDi = s => (abitoIn(s) ? s.terreni[abitoIn(s)] : s?.cantiere) || {};
