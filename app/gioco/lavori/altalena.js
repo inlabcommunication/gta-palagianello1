@@ -2,7 +2,7 @@
 import { banco, catena, pende } from './banco.js'; import { MEZZA, PASSO, TRAVE } from '../../mondo/altalena.js'; import { Persona } from '../../attori/persona.js'; import { cl } from '../giochi/fuori-comuni.js'; import * as THREE from 'three';
 const BASSA = .36, ALTA = .6, X = .7;
 export async function altalena(S) {
-  const G = S.G, A = G.altalena, mem = S.mem; if (S.prova || !A) { mem.altalena_fatta = true; return; } for (let i = 0; i < 20 && !A.pronta(); i++) await S.pausa(.2); if (!A.g) return; A.lavoro = true; const fuori = [S.tieni(() => { A.lavoro = false; })], su = n => G.suono?.suona?.(n, { p: { x: A.g.position.x, y: A.g.position.y + 1, z: A.g.position.z } }), dritto = innerWidth < innerHeight; if (G.suono) G.suono.fatti.ferro ||= [.16, t => (Math.sin(6.2832 * 2350 * t) * .35 + Math.sin(6.2832 * 3710 * t) * .3 + Math.sin(6.2832 * 5200 * t) * .15) * Math.exp(-t * 32)];
+  const G = S.G, A = G.altalena, mem = S.mem; if (S.prova || !A) { mem.altalena_fatta = true; return; } for (let i = 0; i < 20 && !A.pronta(); i++) await S.pausa(.2); if (!A.g) return; A.lavoro = true; const fuori = [S.tieni(() => { A.lavoro = false; })], su = n => G.suono?.suona?.(n, { p: { x: A.g.position.x, y: A.g.position.y + 1, z: A.g.position.z } }), dritto = innerWidth < innerHeight;
   const VIC = dritto ? { da: [X + .1, 1.35, 3.9], a: [X, 1.2, 0], fov: 62 } : { da: [X + .6, 1.4, 3.7], a: [X + .1, 1.2, 0], fov: 46 }, LARGA = dritto ? { da: [.1, 1.5, 4.7], a: [0, 1.15, 0], fov: 84 } : { da: [.6, 1.6, 4.6], a: [0, 1.2, 0], fov: 52 }, K = banco(S, { g: A.g, ...VIC }); fuori.push(K.via); let bimbo = null; fuori.push(S.tieni(() => bimbo?.via())); K.corpo(X + .05, -.95, 0);
   try {
     // ---------- 1: via la tavola marcia
