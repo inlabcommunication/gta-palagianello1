@@ -17,7 +17,7 @@ void main(){ float s = vD.x * 17., t = ora * (1.1 + .3 * fract(vD.x * 7.)); vec2
 #include <colorspace_fragment>
  gl_FragColor = vec4(gl_FragColor.rgb * a, a * .8); }` }); this.m = new THREE.Mesh(g, this.mat); this.m.frustumCulled = false; this.m.renderOrder = 4; scena.add(this.m);
   }
-  scrivi(L) { const n = Math.min(this.max, L.length); for (let i = 0; i < n; i++) { this.a.array.set(L[i], i * 4); this.b.array.set([L[i][4], L[i][5]], i * 2); } this.geo.instanceCount = n; this.a.needsUpdate = this.b.needsUpdate = true; }
+  scrivi(L) { const n = Math.min(this.max, L.length); for (let i = 0; i < n; i++) { const q = L[i], A = this.a.array; A[i * 4] = q[0]; A[i * 4 + 1] = q[1]; A[i * 4 + 2] = q[2]; A[i * 4 + 3] = q[3]; this.b.array[i * 2] = q[4]; this.b.array[i * 2 + 1] = q[5]; /* uno per uno: coi sei numeri insieme, a fiamme tutte accese si usciva dal vettore e l'incendio si fermava */ } this.geo.instanceCount = n; this.a.needsUpdate = this.b.needsUpdate = true; }
   via() { this.m.removeFromParent(); this.geo.dispose(); this.mat.dispose(); }
 }
 /**

@@ -23,7 +23,7 @@ export class Regia {
     for (const v of this.auto_.values()) if (v.morta) this.auto_.delete(v.idStoria);
     for (const a of this.attori.values()) if (a.congedo > 0 && (a.congedo -= dt) <= 0) a.siRialza(() => { a.occhi = false; a.vai(posto(this.G, 'stazione'), { passo: 1.7 }); });
     const lott = [...this.attori.values()].filter(a => a.stato === 'lotta' && !a.ko).sort((a, b) => a.distanza() - b.distanza()); for (const a of this.attori.values()) a.aggiorna(dt, a === lott[0] || (a === lott[1] && lott.length > 2));
-    for (const r of this.roba) try { r.agg?.(dt); } catch { r.agg = null; } let male = null; for (const [k, f] of this.guardie) try { if ((male = f(dt))) break; } catch (e) { console.warn('guardia', k, e.message); this.guardie.delete(k); } if (male) { this.fallisci(male); return; }
+    for (const r of this.roba) try { r.agg?.(dt); } catch (e) { console.warn('roba', e.message); r.agg = null; } let male = null; for (const [k, f] of this.guardie) try { if ((male = f(dt))) break; } catch (e) { console.warn('guardia', k, e.message); this.guardie.delete(k); } if (male) { this.fallisci(male); return; }
     if (this.prova && !this.prova.vero && (this.tProva -= dt) < 0) { this.tProva = .25; for (const a of [...this.attese]) a.risolvi?.(); }
     for (const a of [...this.attese]) { let r; try { r = a.f(dt); } catch (e) { this.attese.delete(a); a.no(e); continue; } if (r) { this.attese.delete(a); a.ok(r); } }
   }
