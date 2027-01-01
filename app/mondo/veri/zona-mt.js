@@ -1,6 +1,6 @@
 // Zona MT, Via Giacomo Matteotti da Corso Gramsci alla scuola D'Annunzio, col fondo di Via Manzoni: undici foto a piedi piu' le 100, 101 e 105. Vedi indice.js e PROGETTO.md
 // x si legge da sinistra guardando la casa dalla strada: a nord (sinistra andando a est) parte da ovest, a sud parte da est.
-import { palazzo, pf, bal, pieno, fascia, T } from './mani.js';
+import { LATO964 } from './zona-fv.js'; import { palazzo, pf, bal, pieno, fascia, T } from './mani.js';
 const BRUNO = '#7a4a34', ROSA = '#eeb9ab', ROSAC = '#f1cfc2', CORALLO = '#d27f73', SOL = '#edc0b3', PIANI = [1, 2, 3, 4], CENERE = '#b7a9ac';
 const GRANITO = { muro: 'piastre', tinta: '#8b8e97', sporco: .1 }, CEM = '#dedcd8', FASCIA = '#f4f2ee', SUP = (x, y) => ['insegna_piatta', x, y, { l: 3.1, h: .5, testo: 'SUPERMERCATI', f: FASCIA, k: '#3b3a3c', c: 'dritto', z: .08 }];
 const rosa = { piani: 5, tinta: ROSAC, sporco: .18, cornicione: [1, SOL], soletta: SOL, ringhiera: '#54504f', tapp: '#efe6dc', torrino: false }, dok = { piani: 3, pi: 3.1, tinta: CEM, sporco: .3, zoccolo: 0, cornicione: .35, soletta: '#d3d1cd', tapp: '#e9e8e4', persiana: '#8a5a48', auto: false, torrino: false };
@@ -13,7 +13,7 @@ export default {
       pezzi: [['condizionatore', 1.3, 2.95, {}], ['condizionatore', 5.2, 2.75, {}], ['pensilina', 5.85, 2.75, { l: 1.5 }], ['contatore', .5, 1.2, {}], ['contatore', 4.9, 1.1, {}]], pluviali: [[.95, '#f3f1ea'], [4.85, '#f3f1ea'], [7.3, '#b2483a']] } }, { piani: 1, pt: 4, par: .4, tinta: '#fbf9f4', sporco: .45, tetto: 'piano', cornicione: .35, zoccolo: 0 }),
     966: { piani: 1, muro: 'intonaco', tinta: '#fbf9f4', sporco: .3 }, 967: { piani: 2, pt: 3.6, pi: 3.1, muro: 'intonaco', tinta: '#f8f6f1', sporco: .2 },
     // dietro il muro dell'orto si vede solo il bianco delle case di Vico Ferrovia
-    964: palazzo({ 7: { fori: [['fin_vetro', [2, 5.4], 1, { l: .7, h: .7 }]] }, 8: {}, 9: { fori: [['porta_pannelli', 1.6, 0, {}], ['fin_persiane', [1.6, 4.4], 1, {}]] } }, { piani: 2, tinta: '#fbf9f4', sporco: .2, cornicione: 1, auto: true }),
+    964: palazzo({ 7: { fori: [['fin_vetro', [2, 5.4], 1, { l: .7, h: .7 }]] }, 8: {}, 9: { fori: [['porta_pannelli', 1.6, 0, {}], ['fin_persiane', [1.6, 4.4], 1, {}]] }, 10: LATO964 }, { piani: 2, par: .32, tinta: '#fbf9f4', sporco: .2, cornicione: 1, auto: true }),
     // --- l'incrocio con Via Manzoni: la casa beige col cornicione e la cantonata di pietra, dietro quella bianca col balcone verde
     958: palazzo({ 2: { fasce: [fascia(0, 11, 4.05, 4.25, '#cdb08c', .07), fascia(9.9, 10.98, 0, 7.6, '#efe7d8', .05)] }, 3: { fasce: [fascia(0, 7.9, 4.05, 4.25, '#cdb08c', .07), fascia(.02, 1.1, 0, 7.6, '#efe7d8', .05)], fori: [pf([2.6, 5.9], 1, 'pf_persiane')], balconi: [bal(1.6, 7.4, 1, { ring: 'dritta', mensole: true, d: 1 })], pezzi: [['condizionatore', 4.25, 5.6, {}]] } }, { piani: 2, tinta: '#e3c4a2', sporco: .3, cornicione: [2, '#cdb08c'], persiana: '#6d5743', ringhiera: '#4a4542', zoccolo: 0, par: 1 }),
     957: palazzo({ 0: { fasce: [fascia(0, 7.6, 4.05, 4.25, '#cdb08c', .07)], fori: [['fin_persiane', [1.6, 6], 0, { l: .95, h: 1.7 }], ['portone_legno', 3.8, 0, { l: 1.3, tinta: '#6d4630' }], pf([1.8, 5.8], 1, 'pf_persiane')], balconi: [bal(.7, 6.9, 1, { mensole: true, d: 1 })], pezzi: [['condizionatore', 3.8, 5.8, {}]] }, 1: { fori: [['fin_persiane', [2.4, 7.6], [0, 1], {}]], fasce: [fascia(0, 10.6, 4.05, 4.25, '#cdb08c', .07)] } }, { piani: 2, tinta: '#e3c4a2', sporco: .3, cornicione: [2, '#cdb08c'], persiana: '#6d5743', ringhiera: '#4a4542', zoccolo: T(.8, '#d6b894'), par: 1 }),
@@ -59,9 +59,8 @@ export default {
   nuove: { 9950: { p: [[-135.44, -155.6], [-137.13, -162.35], [-129.4, -164.3], [-127.7, -157.5]], k: [3, 2, 0, 1], pt: 3.6, pi: 3.4, piani: 2 } }, // il pezzo alto della casa bianca su Via Manzoni
   recinti: [
     // l'orto: intonaco vecchio e manifesti su Via Matteotti, tufo nudo su Via Manzoni
-    { tipo: 'intonaco', h: 3.1, p: [[-163.6, -138.2], [-143.1, -142.7]], tinta: '#efdfbe', sporco: .95 }, { tipo: 'affissioni', p: [[-156.2, -139.6], [-152.3, -140.45]] }, { tipo: 'tufo', h: 3.1, p: [[-143.1, -142.7], [-148.2, -166.6]], tinta: '#b9c4d6', sporco: .5 }, { tipo: 'tufo', h: 2.6, p: [[-148.2, -166.6], [-155, -164.3]], tinta: '#e6e0d4', sporco: .8 },
-    // in fondo a Via Manzoni il muro di pietra chiara della vecchia ferrovia, con la ringhiera sopra
-    { tipo: 'secco', h: 3.3, p: [[-178, -174.2], [-164, -176.3], [-150, -177.7], [-133.2, -178.6]], tinta: '#fff2d6', cappello: 'pietra' }, { tipo: 'griglia', sopra: 3.2, p: [[-178, -174.2], [-164, -176.3], [-150, -177.7], [-133.2, -178.6]] },
+    { tipo: 'intonaco', h: 3.1, p: [[-163.6, -138.2], [-143.1, -142.7]], tinta: '#efdfbe', sporco: .95 }, { tipo: 'affissioni', p: [[-156.2, -139.6], [-152.3, -140.45]] }, { tipo: 'tufo', h: 3.1, p: [[-143.1, -142.7], [-148.2, -166.6]], tinta: '#b9c4d6', sporco: .5 },
+    // in fondo a Via Manzoni c'e' il muro di pietra chiara della vecchia ferrovia: zona-fv.js
     // la scuola: muretto di pietra e inferriata arrugginita lungo tutta la strada
     ...[[[-78.4, -145], [-58.7, -149.6]], [[-58.7, -149.6], [-38.7, -154.2]], [[-38.7, -154.2], [-31.5, -157]], [[-31.5, -157], [-15.8, -159.1]]].flatMap(p => [{ tipo: 'secco', h: 1.25, p, tinta: '#f1ecee', cappello: 'pietra' }, { tipo: 'ruggine', sopra: 1.25, p }]),
     // dopo l'inferriata, davanti alla D'Annunzio, i pannelli grecati bianchi

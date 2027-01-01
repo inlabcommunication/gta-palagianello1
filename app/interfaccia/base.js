@@ -45,3 +45,6 @@ export function interfaccia(G) {
   I.ascolta(a => a === 'muto' && (I.audio(!!I.opz.muto), true), 100);
   I.applica({}, false); return I;
 }
+/** quanti volti ha la striscia dei personaggi (strumenti/ritratti.mjs) */ export const VOLTI = 16;
+/** mette nel riquadro il volto numero n dei personaggi del paese */
+export const volto = (e, n) => { figura('interfaccia/amici.webp').then(i => { e.style.backgroundImage = `url(${i.src})`; e.style.backgroundSize = VOLTI * 100 + '% 100%'; e.style.backgroundPosition = `${n / (VOLTI - 1) * 100}% 0`; }).catch(() => { e.hidden = true; }); return e; };

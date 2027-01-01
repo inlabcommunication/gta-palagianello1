@@ -1,6 +1,6 @@
 # Modalità condivisa "In paese" (in attesa)
 
-Progetto deciso ma fermo: si riprende quando c'è il `firebaseConfig`. Niente di questo esiste ancora nel gioco.
+La prima parte (account con Google, copia della partita, classifica di tutti gli iscritti) è fatta: sta in `app/online/`, descritta in `PROGETTO.md`. Quello che segue, cioè vedersi e parlarsi in paese, è deciso ma fermo: niente di questo esiste ancora nel gioco.
 
 OBIETTIVO
 Aggiungi a New Life la modalità condivisa "In paese": i giocatori veri si vedono, si trovano, si parlano e si sfidano nella stessa Palagianello. Usa Firebase (Authentication con Google + Realtime Database, europe-west1). Non rifare i sistemi che già funzionano: storia, missioni, telefono, minimappa, salvataggi, character creator. La storia deve funzionare anche senza internet o con Firebase spento.

@@ -1,7 +1,7 @@
 // Il terreno vero: quote, tipi di suolo, pezzi di strada e marciapiede. Tutto (disegno, ruote, piedi, urti) usa la stessa funzione di quota.
 import * as THREE from 'three';
 import { pacco, vettori } from '../motore/caricatore.js';
-import { S as ST } from './strati.js'; import { tinta } from './vera.js';
+import { S as ST } from './strati.js'; import { tinta } from './vera.js'; import { QUOTE } from './veri/indice.js';
 export const LATO = 120; // lato di un pezzo di mondo
 const PX = .25, NR = LATO / PX; // mappa dei tipi di suolo: un punto ogni 25 cm
 // strato e tinta di ogni tipo di suolo
@@ -17,6 +17,7 @@ export async function creaTerreno() {
   const [pt, ps] = await Promise.all([pacco('mondo/terreno'), pacco('mondo/suolo')]), [vt, vs] = await Promise.all([vettori(pt), vettori(ps)]);
   const { x0: X0, z0: Z0, passo: S, nx: NX, nz: NZ } = pt.meta, H = new Float32Array(NX * NZ);
   for (let j = 0, c0 = 0; j < NZ; j++) { c0 += vt.H[j * NX]; let h = c0; H[j * NX] = h / 100; for (let i = 1; i < NX; i++) { h += vt.H[j * NX + i]; H[j * NX + i] = h / 100; } }
+  for (const q of QUOTE) q.righe.forEach((R, j) => R.forEach((h, i) => { if (h !== null) H[((q.z - Z0) / S + j) * NX + (q.x - X0) / S + i] = h; })); // dislivelli visti nelle foto
   const natura = vt.natura, M = ps.meta, NC = M.nc, tab = new Map(M.pezzi.map(p => [p[0], p])), CL = M.classi, NU = CL.map(nudo), VE = CL.map(veste), RIAL = new Set(NU.map((c, i) => ['cordolo', 'marciapiede', 'piazza'].includes(c) ? i : -1)), RI = M.rialzo;
   const T = {
     H, X0, Z0, S, NX, NZ, NC, classi: CL, rialzo: RI, ponti: [],

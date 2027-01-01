@@ -9,7 +9,7 @@ function schermo(S, x, y, z, r, w, h, f, px = 512) { const m = A.MATERIALI(S); S
 function totem(S, x, z, r, f, c = VERDE) { const m = A.MATERIALI(S), B = S.M(null, { c, r: .35, m: .1 }); S.qui(x, z, r, S => { S.box(m.nero, 0, 0, 0, .62, .05, .5); S.box(B, 0, .05, -.06, .54, .95, .3, { sm: .03 }); S.box(m.nero, 0, .98, .02, .6, .42, .07, { rx: -.5, sm: .012 }); S.piano(disegno(S, 384, 256, f), 0, 1.205, .062, .54, .36, { rx: -.5 }); S.box(m.cromo, 0, .62, .1, .2, .02, .02); S.box(m.nero, 0, .42, .1, .26, .1, .02); S.solido(0, 0, .31, .27, 1.4); }); }
 export const SCOMMESSE = {
   l: 9.4, p: 8.6, h: 3.15, porta: 1.7, luce: [0, .2], esp: 1.12, amb: .62, aperture: [{ lato: 'f', x: 1.7, w: 1.5, y: 0, h: 2.35, passa: 1 }, { lato: 'f', x: -1.8, w: 3.0, y: .7, h: 1.6 }],
-  gente: [['T', 'uomo09', 2.55, -3.6, 0, 'fermo'], ['c1', 'uomo05', -3.0, 1.62, PI, 'braccia_conserte'], ['c2', 'uomo04', .15, -.55, PI - .3, 'braccia_conserte']],
+  gente: [['T', 'uomo09', 2.55, -3.6, 0, 'fermo'], ['c1', 'uomo11' /* Michele, quello della rossa: lo si conosce nella missione 6 */, -3.0, 1.62, PI, 'braccia_conserte'], ['c2', 'uomo04', .15, -.55, PI - .3, 'braccia_conserte']],
   punti: { titolare: [2.55, -3.6, 0], banco: [2.55, -2.05, PI], schedina: [-1.3, -2.18, PI, [.1, 1.95, -.6], [-1.5, 1.75, -4.2], 52], cavalli: [-3.5, -.6, -D, [-1.9, 1.85, .8], [-4.6, 1.7, -.9], 52], slot: [3.7, .7, D, [2.3, 1.85, 2.1], [4.2, 1.2, .5], 46] },
   giochi: [['schedina', 'schedina', 'Gioca la schedina'], ['cavalli', 'cavalli', 'Punta sui cavalli'], ['slot', 'slot_scommesse', 'Gioca alla slot']],
   fa(S) {

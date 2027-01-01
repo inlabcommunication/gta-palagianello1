@@ -1,0 +1,15 @@
+// Le regole del salvataggio online e della classifica, senza Firebase: si provano da sole (strumenti/prove/online-logica.mjs).
+/** in classifica conta prima il livello, poi le missioni, poi i soldi (in tasca + in banca). Gli stessi limiti stanno in firestore.rules */
+export function numeri(v) { const n = (x, a, b) => Math.max(a, Math.min(b, Math.floor(+x || 0))); return { livello: n(1 + Math.floor(Math.sqrt(Math.max(0, +v?.esperienza || 0) / 60)), 1, 500), missioni: n((+v?.missione || 0) + (+v?.traguardi?.n?.favori || 0), 0, 999), soldi: n((+v?.soldi || 0) + (+v?.conto || 0), 0, 999999999) }; }
+/** un numero solo per metterli in fila: livello, poi missioni, poi soldi */ export const ordine = n => n.livello * 1e12 + n.missioni * 1e9 + n.soldi;
+const BRUTTE = ['cazz', 'merd', 'stronz', 'puttan', 'frocio', 'froci', 'hitler', 'nazist', 'fascist', 'porcodio', 'diocane', 'dioporco', 'porcamadonn', 'bastard', 'minchi', 'ricchion', 'vaffancul', 'cogl', 'pompin', 'mongoloid', 'fuck', 'bitch', 'porno', 'stupro'], INTERE = new Set(['culo', 'troia', 'figa', 'fica', 'negro', 'negra', 'zoccola', 'sesso', 'duce', 'mafia']);
+/** il nome che vedono tutti: quello scelto nel gioco, senza parolacce e senza numeri di telefono */
+export function nomePulito(t) { const s = String(t ?? '').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16).trim(), base = s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[013457@$]/g, c => ({ 0: 'o', 1: 'i', 3: 'e', 4: 'a', 5: 's', 7: 't', '@': 'a', $: 's' })[c]), unito = base.replace(/[^a-z]/g, ''); return !s || BRUTTE.some(b => unito.includes(b)) || base.split(/[^a-z]+/).some(p => INTERE.has(p)) || INTERE.has(unito) || (s.match(/\d/g) || []).length > 5 ? 'Giocatore' : s; }
+/** due partite, quella del dispositivo e quella online: che si fa? segno = {uid, ultimo}: l'ultima volta che erano uguali.
+ *  niente | pari | manda (e' andata avanti solo questa) | prendi (e' andata avanti solo quella online) | chiedi (tutte e due, o e' di un altro account: decide il giocatore, mai il gioco) */
+export function decide(mia, online, segno, uid) {
+  const altrui = !!(segno?.uid && segno.uid !== uid); if (!mia && !online) return 'niente'; if (!mia) return 'prendi'; if (altrui && online && Math.floor(segno.ultimo || -1) === Math.floor(mia.ultimo || 0)) return 'prendi'; /* quella di qui e' gia' al sicuro sull'altro account */ if (!online) return altrui ? 'chiedi' : 'manda'; const a = Math.floor(mia.ultimo || 0), b = Math.floor(online.ultimo || 0); if (a === b) return 'pari';
+  if (segno?.uid === uid) { if (segno.ultimo === b) return 'manda'; if (segno.ultimo === a) return 'prendi'; } return 'chiedi';
+}
+/** ricominciare da capo non fa perdere il posto: in classifica resta il risultato piu' alto. A pari livello e missioni i soldi sono quelli di adesso */
+export const migliore = (nuovi, vecchi) => !vecchi || nuovi.livello > vecchi.livello || nuovi.livello === vecchi.livello && nuovi.missioni >= vecchi.missioni;

@@ -1,5 +1,5 @@
 // Zona E, tratto nord di Corso Gramsci (foto 42-44 e miniature 08, 10, 11): il palazzo antico a finto bugnato e il palazzo bianco coi setti grigi. Vedi indice.js e PROGETTO.md
-import { bugnato, setto, corrimano, scalini } from './mani-e.js';
+import { LATO963 } from './zona-fv.js'; import { bugnato, setto, corrimano, scalini } from './mani-e.js';
 const GRI = '#9b9891', FAS = '#a5a29a', ROSSO = '#a83a35', NERO = '#232425', MAR = '#5b4238', INT = '#f1e4ca', CORN = '#c9bda4';
 // --- palazzo bianco: F = quota del primo piano; b = balconi [x0, x1, piano]; s = setti [x, piano]
 const PI = 3.05, SOTTO = '#cbc4b8';
@@ -32,7 +32,7 @@ export default { nuove: { 9400: { p: [[-196, -150.2], [-194.5, -142.7], [-190.5,
       fasce: [...scalini(6.25, 1.1, .13, 1.5), ...scalini(7.95, .8, .24, 1.6), ...ossatura(8.69, 5.05, [[.3, 1], [2.6, 1], [5.1, 1], [7.3, 1], [.3, 2], [4.6, 2], [5.4, 2], [8.5, 2]]), [4.5, 4.58, 3.55, 4.75, { tinta: '#2f5a3a', sp: 1.35 }]], pezzi: [['tenda', 6.6, 4.35, { l: 3.3, tinta: '#efede6' }], ...corrimano(5.45, 1, 2, '#6b5a4c'), ...corrimano(7.2, 1.1, 2)] } }, 5.05, { tapp: '#d9d3c6' }),
   // --- lato est
   963: antico({
-    1: { tinta: '#dccfb4', sporco: .8, muro: 'scrostato', fori: [['fin_arco', [2, 5.6, 8.8], 0, { l: 1.05, h: 2, dy: 3.4, tinta: '#4e7a5c' }], ['porta_pannelli', 1, 0, { tinta: '#b0713c', l: 1 }], ['portone_arco', 3.4, 0, { l: 1, h: 2.2, tinta: '#5a4a3c' }], ['porta_pannelli', 6.4, 0, { tinta: '#8fa3b4', l: 1.2 }]], fasce: [...cimasa(11.99, 6.1), ...bugnato(10.6, 11.99, corsi(0))], pezzi: sculte([10.4, 11.8], 6.98) },
+    1: { tinta: '#f6eedd', sporco: .85, muro: 'intonaco', tratti: LATO963.tratti, fori: LATO963.fori, fasce: [...LATO963.fasce, ...cimasa(11.99, 6.1), ...bugnato(10.6, 11.99, corsi(0))], pezzi: sculte([10.4, 11.8], 6.98) },
     2: { fori: [['fin_arco', [2.92, 7.8], 0, { l: 1.02, h: 2, dy: 3 }]], tratti: cadute([0, 10.73, -.6, .5, '#e6d9bd'], [.45, 1.4, 1.5, 1.92], [2.2, 3.6, .9, 1.42, '#cbb994'], [3.6, 4.9, .95, 1.36, '#d3c19c'], [4.9, 6.1, 1, 1.42, '#d8c9a8'], [2.2, 3.4, 1.42, 1.72, '#dccdaf'], [3.9, 5.4, 1.42, 1.66, '#dccdaf'], [7.1, 8.2, .9, 1.35, '#cbb994'], [8.2, 9.4, 1, 1.42, '#d3c19c'], [7.4, 8.7, .5, .72, '#d8c9a8'], [2.6, 3.9, .5, .7, '#d8c9a8']),
       fasce: [...bugnato(0, 10.73, corsi(0), { vuoti: [[2.18, 3.66, 2.85, 5.25], [7.06, 8.54, 2.85, 5.25]] }), ...cimasa(10.73, 6.1), [10.1, 10.73, 0, 6.1, { tinta: INT, sp: .09 }]], pezzi: sculte([.1, 1.4, 2.85, 4.2, 6.35, 7.8, 9.3, 10.55], 6.98) } }),
   9400: antico({ 0: { tratti: cadute([0, 7.65, -.6, .45, '#e6d9bd'], [2.35, 3.05, .3, 1.3, '#cdbb98'], [2.35, 2.75, 1.3, 1.8, '#dccdaf'], [4.15, 5.2, .5, 1.6, '#cbb994'], [4.5, 5.2, 1.6, 2.15, '#d3c19c'], [1.35, 1.95, 1.42, 1.92], [.8, 1.35, .45, .95, '#d3c19c'], [5.6, 7.65, .5, 1.42, '#c9ae88'], [5.25, 5.6, .4, 2.3, '#cfae80']),

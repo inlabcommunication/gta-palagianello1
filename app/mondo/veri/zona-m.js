@@ -3,6 +3,7 @@ const lati = (P, d) => P.map((p, i) => { const a = P[Math.max(0, i - 1)], b = P[
 const striscia = (P, a, b) => [...lati(P, a), ...lati(P, b).reverse()], caso = (i, j) => { const s = Math.sin(i * 12.9898 + j * 78.233) * 43758.5453; return s - Math.floor(s); };
 const lungo = (P, passo, f) => { const o = []; let r = passo / 2; for (let i = 1; i < P.length; i++) { const [ax, az] = P[i - 1], [bx, bz] = P[i], L = Math.hypot(bx - ax, bz - az); for (; r < L; r += passo) o.push(f(ax + (bx - ax) * r / L, az + (bz - az) * r / L, o.length, (bx - ax) / L, (bz - az) / L)); r -= L; } return o; };
 const PAESE = [[209.5, 1768], [191.2, 1672], [187.3, 1653], [131.3, 1392], [106.3, 1281], [97.3, 1236]], COMPL = [[222, 1931.5], [234, 1929], [312, 1907], [336, 1906.5], [351, 1910], [585, 1979]], CURVA = [[560, 1971.6], [585, 1979], [595, 1993], [602, 2008]], VIALE = [[603.6, 2016], [618.7, 2130.4], [623.9, 2175.8], [629.2, 2211]], STAT = [[351, 1898.5], [513, 1947], [560, 1961.2]];
+const LP = 8.8; // larghezza della strada del paese fuori dal paese
 const taglia = (P, z0, z1) => { const o = []; for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]]; for (const z of [Math.min(a[1], z0), Math.max(b[1], z1)]) if (z <= a[1] + .01 && z >= b[1] - .01) { const k = (a[1] - z) / (a[1] - b[1]), q = [a[0] + (b[0] - a[0]) * k, z]; if (!o.length || Math.hypot(o.at(-1)[0] - q[0], o.at(-1)[1] - q[1]) > .5) o.push(q); } } return o; }; // il pezzo della strada del paese fra due z (va verso nord: z cala)
 const W = (x, z) => [122 + x * .9777 + z * .2101, 1516 - x * .2101 + z * .9777]; // distributore: x verso la strada, z verso sud
 const SIEPE_O = [[150, 1951.5], [163, 1954.5], [184, 1954.5], [204, 1948.5], [221, 1941.5], [236, 1937.6], [286, 1923.6]], SIEPE_E = [[297, 1920.4], [312, 1916.4], [335, 1915.7], [349, 1918.8], [561, 1981.2], [566, 1998]];
@@ -11,19 +12,22 @@ const pini = []; for (let z = 1226, j = 0; z < 1380; z += 6.4, j++) for (let k =
 const ORLI = taglia(PAESE, 1762, 1290), campoVia = [[112, 1205], [520, 1205], [520, 1955], [215, 1800], [190, 1660], [128, 1385]];
 export default {
   via_case: [2461, 2462, 2463, 2464, 2465, 2241],
+  strade: { larghe: { 554: LP, 555: LP, 418: 7.2 } }, // dal ponte della ferrovia alla rotonda e dalla rotonda al viale della Masseria: due auto si incrociano comode
   suoli: [
+    { base: 'asfalto', p: striscia([[207.5, 1778], ...PAESE, [95.6, 1229]], -LP / 2, LP / 2) }, { base: 'asfalto', p: striscia([[218.5, 1931.8], ...COMPL.slice(1), [594.5, 1992.5], [602.5, 2010]], -3.6, 3.6) },
     { base: 'asfalto', p: [[88.6, 1484], [140, 1474.4], [146.5, 1470], [150.4, 1487.6], [145.6, 1490], [153, 1529.6], [158, 1526], [161, 1540], [152.5, 1543], [101, 1556]] }, // piazzale del distributore, due uscite
-    { base: 'prato', tipo: 'cemento', tinta: '#ffe2b6', p: striscia(ORLI, 2.6, 8.2) }, // ciglio bianco di terra battuta
-    { base: 'prato', tipo: 'erba_secca', p: striscia(taglia(PAESE, 1762, 1546), -3.4, -6.4) }, { base: 'prato', tipo: 'erba_secca', p: striscia(taglia(PAESE, 1466, 1290), -3.4, -6.4) },
+    { base: 'prato', tipo: 'cemento', tinta: '#ffe2b6', p: striscia(ORLI, 4.3, 8.6) }, // ciglio bianco di terra battuta
+    { base: 'prato', tipo: 'erba_secca', p: striscia(taglia(PAESE, 1762, 1546), -4.3, -7.2) }, { base: 'prato', tipo: 'erba_secca', p: striscia(taglia(PAESE, 1466, 1290), -4.3, -7.2) },
     { tipo: 'erba_secca', su: ['marciapiede'], p: Array.from({ length: 28 }, (_, i) => [188 + 125 * Math.cos(i * Math.PI / 14), 1851 + 118 * Math.sin(i * Math.PI / 14)]) },
     { base: 'prato', tipo: 'terra', tinta: '#f0dfcb', p: striscia(STAT, 5.1, 7.5) }, { base: 'prato', tipo: 'erba_secca', p: striscia(COMPL, 3.9, 8.4) },
     { base: 'prato', tipo: 'terra', tinta: '#ead6c2', p: striscia(VIALE, -13, 34) }, { base: 'vialetto', tipo: 'cemento', tinta: '#ffe4ba', p: striscia([[603, 2011], ...VIALE.slice(1)], -2.9, 2.9) },
+    { base: 'vialetto', tipo: 'sterrato', p: striscia([[612.8, 2103.3], [569.5, 2105.8]], -2, 2) }, // il passaggio dal viale alla stradina dei cipressi, dove stanno i terreni da comprare (lotto-mio.js)
   ],
   recinti: [
     ...[[[147, 1547.2], [100.3, 1558.4]], [[100.3, 1558.4], [87.8, 1483.4]], [[87.8, 1483.4], [137.2, 1474.1]]].flatMap(p => [{ tipo: 'intonaco', h: .55, p, tinta: '#f3efe4' }, { tipo: 'griglia', sopra: .4, p }]), { tipo: 'intonaco', h: .4, tinta: '#ece6d8', p: [[147.2, 1493], [153.4, 1527]] },
     { tipo: 'filo', p: lati(taglia(PAESE, 1756, 1660), 8.8) }, { tipo: 'filo', p: lati(taglia(PAESE, 1648, 1300), 8.8) },
     { tipo: 'guardrail', p: lati(STAT, 5.3).reverse() }, { tipo: 'guardrail', p: lati(STAT, 7.2) }, { tipo: 'guardrail', p: lati(COMPL.slice(1, 4), -4.6) }, { tipo: 'guardrail', p: lati(CURVA, -4.9).slice(1) }, { tipo: 'guardrail', p: lati([[540, 1965.7], [560, 1971.6], [583, 1978.4]], 4.7).reverse() },
-    { tipo: 'siepe', h: 2.5, p: SIEPE_O }, { tipo: 'siepe', h: 2.5, p: SIEPE_E }, { tipo: 'steccato', p: lati(VIALE, 4.7) },
+    { tipo: 'siepe', h: 2.5, p: SIEPE_O }, { tipo: 'siepe', h: 2.5, p: SIEPE_E }, ...[[VIALE[0], [614.6, 2099.4]], [[615.9, 2109.2], ...VIALE.slice(1)]].map(p => ({ tipo: 'steccato', p: lati(p, 4.7) })) /* col varco per la stradina dei cipressi */,
   ],
   tendoni: TELI,
   campi: [{ i: 245, c: 'ulivo', p1: 6, p2: 5.2 }],
@@ -34,7 +38,7 @@ export default {
     guardrail: [striscia(PAESE, -12, 12), striscia([...COMPL, [595, 1993], [602, 2010]], -5.6, 13), striscia([[290, 1880.2], ...STAT, [600, 1973.5]], 3, 9), [[603, 1990], [660, 1990], [660, 2060], [590, 2060]]] },
   alberi: [...pini, ['cipresso', 125.4, 1552.2, .8], ['cipresso', 112.6, 1555.3, .62], ['palma_bassa', 134.4, 1473.6, .8], ['palma_bassa', 130.8, 1474.2, .65],
     ...lungo(lati(VIALE, 8.6), 5.2, (x, z, i) => ['ulivo', x + caso(i, 1), z, 1.12 + .3 * caso(i, 2)]), ...lungo(lati(VIALE, -7.6), 4.6, (x, z, i) => ['ulivo', x + caso(i, 3), z, 1.1 + .3 * caso(i, 4)]).filter(a => a[1] < 626 || a[2] < 2175 || a[2] > 2191), /* non dentro la casetta 9700 */ ['ulivo', 594.5, 2015, 1.35],
-    ...lungo(striscia(ORLI, -5, -5).slice(0, ORLI.length), 5, (x, z, i) => ['erba_alta', x + 1.6 * caso(i, 5), z, .7 + .5 * caso(i, 6)]).filter(a => a[2] < 1466 || a[2] > 1546), ...lungo(lati(ORLI, 8.3), 9, (x, z, i) => ['erba_ciuffo', x, z, 1 + caso(i, 7)]), ...lungo(lati(COMPL, 6), 6, (x, z, i) => ['erba_alta', x, z + caso(i, 8) * 1.5, .5 + .4 * caso(i, 9)])],
+    ...lungo(striscia(ORLI, -7, -7).slice(0, ORLI.length), 5, (x, z, i) => ['erba_alta', x + 1.6 * caso(i, 5), z, .7 + .5 * caso(i, 6)]).filter(a => a[2] < 1466 || a[2] > 1546), ...lungo(lati(ORLI, 8.3), 9, (x, z, i) => ['erba_ciuffo', x, z, 1 + caso(i, 7)]), ...lungo(lati(COMPL, 6), 6, (x, z, i) => ['erba_alta', x, z + caso(i, 8) * 1.5, .5 + .4 * caso(i, 9)])],
   oggetti: [['lampione_alto', 216.8, 1910, 280], ['lampione_alto', 194, 1951, 0], ['lampione_alto', 251, 1929.3, 14], ['lampione_alto', 279, 1921.4, 14], ['lampione_alto', 309, 1913, 14], ['lampione_alto', 219, 1801, 270], ['lampione_alto', 215.4, 1768, 270], ['lampione_alto', 160, 1905, 45],
     ['segnale_curva', 602.8, 1980, 255], ['segnale_curva', 607.4, 1985, 260], ['segnale_curva', 610, 1995, 265], // segnaletica della rotonda: chi arriva dalla strada del paese, dalla statale (Taranto e Matera), dalla complanare
     ['frecce_doppie', 221, 1938.2, 332], ['frecce_servizio', 225.6, 1936, 332], ['segnale_50', 262, 1926, 255],
