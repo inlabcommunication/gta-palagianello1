@@ -1,2 +1,2 @@
-// Il nome del gioco sta solo qui: si cambia in un posto solo. "GTA" e' un marchio di Take-Two/Rockstar: prima di rendere pubblico il gioco o usarlo per pubblicita' va cambiato.
-export const NOME = 'GTA Palagianello', SOTTOTITOLO = 'Un paese vero. Una vita tutta tua.', CREDITO = 'Gioco indipendente di InLab Communication, non affiliato a Rockstar Games o Take-Two Interactive.';
+// Il nome del gioco sta solo qui: si cambia in un posto solo. TITOLO e' il nome; SCRITTA e' lo stesso nome come si vede in grande, con la parola gialla fra <em>. Il paese (Palagianello) non sta nel nome: domani potrebbero essere altri.
+export const TITOLO = 'New Life', NOME = TITOLO, SCRITTA = 'New <em>Life</em>', SOTTOTITOLO = 'Un paese vero. Una vita tutta tua.', CREDITO = 'Gioco indipendente di InLab Communication.';

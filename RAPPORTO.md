@@ -1,4 +1,4 @@
-# GTA Palagianello — resoconto dell'aggiornamento
+# New Life — resoconto dell'aggiornamento
 
 > Questo rapporto descrive la versione consegnata (`e61a526`). I lavori venuti dopo, ancora in corso, sono in [PASSAGGIO.md](PASSAGGIO.md).
 
@@ -140,5 +140,5 @@ Non provato: telefoni veri, schede grafiche vere, persone vere ai comandi. Le pr
 - Memoria video stimata sul telefono: al massimo circa 365 MB. I telefoni vecchi possono faticare. La cura per lo schermo nero va confermata su un telefono vero.
 
 ## 9. Che cosa serve per andare avanti
-- **Nome:** "GTA" è un marchio di Take-Two/Rockstar. Va cambiato prima di pubblicare o fare pubblicità (si cambia in un file solo).
+- **Nome:** dal 28 dicembre 2026 il gioco si chiama New Life (si cambia in un file solo, `app/nome.js`).
 - **Account online, classifiche, statistiche:** non esistono e il gioco non finge di averli. Servono server, dominio, informativa privacy.

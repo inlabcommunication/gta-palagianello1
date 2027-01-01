@@ -116,7 +116,7 @@ def discesa(): # la strada che scende all'anfiteatro si ferma in cima, sotto si 
     for a in R['archi']: a[2]=fuori(a[2])
     R['nodi']=[[-122.4-(.8 if z<-712 else 0),-701.6] if D(x,z) else [x,z] for x,z in R['nodi']]; n0=len(R['pe']); R['pe']=[e for e in R['pe'] if not (D(*pn[e[0]]) or D(*pn[e[1]]))]; R['posti']=[q for q in R['posti'] if not D(q[0],q[1])]
     json.dump(R,open(OUT+'rete.json','w'),ensure_ascii=False,separators=(',',':')); print('discesa: marciapiedi tolti',n0-len(R['pe']))
-def salvemini(): # Via Salvemini ha lo spartitraffico (zona-sa.js): una carreggiata per lato, larga 4 m. Si corregge rete.json gia' scritto
+def salvemini(): # Via Salvemini ha lo spartitraffico (zona-sv.js): una carreggiata per lato, larga 4 m. Si corregge rete.json gia' scritto
     R=json.load(open(OUT+'rete.json')); M=[(-120,185.5),(-108,182.9),(-96,180.4),(-84,177.7),(-75,175.5),(-60,171.95),(-48,169.4),(-36,166.75),(-24,164.15),(-18,162.9)]
     for a in R['archi']:
         if a[8]!='Via Gaetano Salvemini' or a[3]<9: continue

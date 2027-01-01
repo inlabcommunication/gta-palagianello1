@@ -1,0 +1,54 @@
+// La bicicletta che si muove davvero. Il modello e' un pezzo unico: qui si divide in ruote, manubrio con la forcella, pedivelle, pedali e cavalletto,
+// e chi la guida ci pedala sopra: piedi sui pedali, mani sulle manopole, un piede a terra da fermo. Vale per il giocatore, per il traffico e per chi recita nella storia.
+import * as THREE from 'three'; import { arto, stringi } from './mani.js';
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), cl = THREE.MathUtils.clamp, sm = (a, b, x) => { x = cl((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+/** misure prese sul modello: perno delle pedivelle, quanto sono lunghe, asse dello sterzo, dove si stringono le manopole */
+const PERNO = V(0, .267, -.0925), BRACCIO = .178, FERMA = -.785, STERZO = V(0, .785, .288), PENDE = -.372, MANOPOLA = V(.238, .938, .15), RUOTE = { a: [.332, .5784], p: [.332, -.5784] }, RAPPORTO = 2.5;
+const fatte = new Map(), _v = V(), _w = V(), _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _k = new THREE.Quaternion();
+/** a quale pezzo va ogni triangolo: si guardano i gruppi di triangoli attaccati fra loro e dove stanno */
+function dividi(geo, M) {
+  let R = fatte.get(geo); if (R) return R; const P = geo.attributes.position, I = geo.index, N = P.count, X = new Float32Array(N * 3), qui = new Map(), nodo = new Int32Array(N); for (let i = 0; i < N; i++) { _v.fromBufferAttribute(P, i).applyMatrix4(M).toArray(X, i * 3); const k = Math.round(_v.x / .0015) + ',' + Math.round(_v.y / .0015) + ',' + Math.round(_v.z / .0015); let n = qui.get(k); if (n === undefined) qui.set(k, n = qui.size); nodo[i] = n; }
+  const su = Int32Array.from({ length: qui.size }, (_, i) => i), capo = a => { while (su[a] !== a) a = su[a] = su[su[a]]; return a; }, T = I.count / 3; for (let t = 0; t < T; t++) { const a = capo(nodo[I.getX(t * 3)]), b = capo(nodo[I.getX(t * 3 + 1)]), c = capo(nodo[I.getX(t * 3 + 2)]); su[a] = b; su[capo(b)] = c; }
+  const G = new Map(); for (let t = 0; t < T; t++) { const c = capo(nodo[I.getX(t * 3)]); let g = G.get(c); if (!g) G.set(c, g = { t: [], a: [9, 9, 9], b: [-9, -9, -9] }); g.t.push(t); for (let j = 0; j < 3; j++) { const i = I.getX(t * 3 + j) * 3; for (let k = 0; k < 3; k++) { g.a[k] = Math.min(g.a[k], X[i + k]); g.b[k] = Math.max(g.b[k], X[i + k]); } } }
+  const L = { corpo: [], ruota_a: [], ruota_p: [], sterzo: [], pedivelle: [], pedale_s: [], pedale_d: [], cavalletto: [] }, dentro = (g, [y, z], r) => g.a[2] > z - r && g.b[2] < z + r && g.a[1] > y - r && g.b[1] < y + r, metti = (n, t) => L[n].push(I.getX(t * 3), I.getX(t * 3 + 1), I.getX(t * 3 + 2));
+  for (const g of G.values()) {
+    const [ax, ay, az] = g.a, [bx, by, bz] = g.b, stretto = ax > -.036 && bx < .036, larga = bx - ax; let n = 'corpo';
+    if (stretto && ay < .01 && by > .6) n = az > 0 ? 'ruota_a' : 'ruota_p'; /* copertone */ else if (stretto && g.t.length < 9 && (dentro(g, RUOTE.a, .335) || dentro(g, RUOTE.p, .335))) n = az > 0 ? 'ruota_a' : 'ruota_p'; /* raggi */
+    else if (ay < .01 && bx > .15) n = 'cavalletto'; else if (az > .2 && by < .7 || (az > .1 && ay > .77)) n = 'sterzo'; /* forcella, parafango, manubrio e fanale */
+    else if (by < .42 && ay > .12 && az > -.26 && bz < .07 && larga < .1 && (ax > .03 || bx < -.03)) n = 'gamba'; for (const t of g.t) { if (n !== 'gamba') { if (n === 'corpo' && ax < -.03 && bx < .04 && by < .4 && bz < .01) { let r = 0; for (let j = 0; j < 3; j++) { const i = I.getX(t * 3 + j) * 3; r = Math.max(r, Math.hypot(X[i + 1] - PERNO.y, X[i + 2] - PERNO.z)); } metti(r < .099 ? 'pedivelle' : 'corpo', t); /* la corona gira con le pedivelle, la catena no */ } else metti(n, t); continue; } const x = (X[I.getX(t * 3) * 3] + X[I.getX(t * 3 + 1) * 3] + X[I.getX(t * 3 + 2) * 3]) / 3; metti(Math.abs(x) > .064 ? (x > 0 ? 'pedale_s' : 'pedale_d') : 'pedivelle', t); }
+  }
+  R = {}; for (const n in L) { const g = R[n] = new THREE.BufferGeometry(); for (const k in geo.attributes) g.setAttribute(k, geo.attributes[k]); g.setIndex(new THREE.BufferAttribute(new Uint16Array(L[n]), 1)); g.boundingSphere = geo.boundingSphere?.clone() || null; }
+  /* il cavalletto si piega attorno al suo attacco, che si misura dai suoi vertici: i suoi e basta */ { const n = L.cavalletto.length, g = R.cavalletto = new THREE.BufferGeometry(); for (const k in geo.attributes) { const a = geo.attributes[k], q = a.itemSize, v = new Float32Array(n * q); for (let i = 0; i < n; i++) for (let j = 0; j < q; j++) v[i * q + j] = a.getComponent(L.cavalletto[i], j); g.setAttribute(k, new THREE.BufferAttribute(v, q)); } g.setIndex(new THREE.BufferAttribute(Uint16Array.from({ length: n }, (_, i) => i), 1)); }
+  fatte.set(geo, R); return R;
+}
+/** smonta la bici in nodi con gli stessi nomi delle moto (ruota_a, ruota_p, sterzo, cavalletto): il resto del gioco li muove gia' */
+export function smonta(vista, g) {
+  const vic = g.getObjectByName('vicino'); let m = null; vic?.traverse(n => { if (n.isMesh) m = n; }); if (!m || !m.geometry.index) return; vic.updateWorldMatrix(true, true); const M = _m.copy(vic.matrixWorld).invert().multiply(m.matrixWorld).clone(), R = dividi(m.geometry, M), padre = m.parent;
+  const nodo = (nome, su, p, pende = 0) => { let o = vic.getObjectByName(nome); if (!o) { o = new THREE.Group(); o.name = nome; } su.add(o); o.position.copy(p); o.quaternion.identity(); if (pende) o.rotation.x = pende; o.updateMatrix(); return o; }, veste = (o, n, rel) => { if (!R[n].index.count) return; const x = new THREE.Mesh(R[n], m.material); x.name = 'pezzo_' + n; x.applyMatrix4(rel.clone().invert().multiply(M)); o.add(x); };
+  const ma = o => { const r = new THREE.Matrix4(); for (let n = o; n && n !== vic; n = n.parent) { n.updateMatrix(); r.premultiply(n.matrix); } return r; };
+  const st = nodo('sterzo', vic, STERZO, PENDE), giu = V(0, ...RUOTE.a).sub(STERZO).applyAxisAngle(V(1, 0, 0), -PENDE), ra = nodo('ruota_a', st, giu), rp = nodo('ruota_p', vic, V(0, ...RUOTE.p)), ped = nodo('pedivelle', vic, PERNO), cv = nodo('cavalletto', vic, V()); /* la ruota davanti gira sul suo asse, non su quello inclinato dello sterzo: per una ruota tonda e' lo stesso */
+  const pe = {}; for (const [l, u] of [['s', 1], ['d', -1]]) pe[l] = nodo('pedale_' + l, ped, V(u * .09, Math.sin(FERMA) * BRACCIO * u, Math.cos(FERMA) * BRACCIO * u));
+  veste(st, 'sterzo', ma(st)); veste(ra, 'ruota_a', ma(ra)); veste(rp, 'ruota_p', ma(rp)); veste(ped, 'pedivelle', ma(ped)); veste(pe.s, 'pedale_s', ma(pe.s)); veste(pe.d, 'pedale_d', ma(pe.d)); veste(cv, 'cavalletto', ma(cv)); const c = new THREE.Mesh(R.corpo, m.material); c.name = 'pezzo_corpo'; c.position.copy(m.position); c.quaternion.copy(m.quaternion); c.scale.copy(m.scale); padre.add(c); m.removeFromParent();
+  vista.pedali = { nodo: ped, s: pe.s, d: pe.d, sterzo: st, a: 0, w: 0, vel: 0, spinge: false, giro: null, dt: 0 };
+}
+/** quanto girano le pedivelle: spinge = chi guida da' gas. A ruota libera si fermano, all'indietro no */
+export function gira(vista, vel, spinge, dt) { const D = vista.pedali, vuole = spinge && vel > -.2 ? Math.max(2.4, vel / .34 / RAPPORTO) : 0; D.w += (vuole - D.w) * Math.min(1, dt * (vuole > D.w ? 5 : 9)); D.vel = vel; D.spinge = spinge; D.dt += dt; volta(D, D.w * dt); }
+/** nel traffico non c'e' la fisica: si guarda quanto ha girato la ruota */
+export function dietro(vista, giro) { const D = vista.pedali, d = D.giro === null ? 0 : giro - D.giro; D.giro = giro; D.spinge = Math.abs(d) > 1e-4; D.vel = D.spinge ? 3 : 0; D.dt += 1 / 30; D.w = D.spinge ? 5 : 0; volta(D, cl(d, -2, 2) / RAPPORTO); }
+function volta(D, d) { D.a = (D.a + d) % (Math.PI * 2); D.nodo.rotation.x = D.a; D.s.rotation.x = D.d.rotation.x = -D.a; }
+/** chi e' in sella pedala: si chiama dopo averlo messo sul sellino */
+export function pedala(p, vista) {
+  const D = vista.pedali, g = vista.g; if (!D) return; const dt = Math.min(.1, D.dt); D.dt = 0; if (p.suBici !== vista) { p.suBici = vista; p.wPed = 0; p.giuPed = 0; } const w = p.wPed = Math.min(1, p.wPed + dt * 4), fermo = Math.abs(D.vel) < .35 && !D.spinge; p.giuPed = cl(p.giuPed + (fermo ? 1 : -1) * dt * 3.5, 0, 1);
+  /* il bacino segue la gamba che spinge */ const s = Math.sin(D.a), moto = cl(D.w / 5, 0, 1); p.g.position.x += s * .014 * moto; p.g.position.z += .035; p.g.updateWorldMatrix(true, true); g.getWorldQuaternion(_k); const mondo = v => g.localToWorld(v), dir = v => v.applyQuaternion(_k), pos = o => V().setFromMatrixPosition(o.matrixWorld);
+  for (const [l, u] of [['l', 1], ['r', -1]]) {
+    const piede = p.ossa.get('foot_' + l), punta = p.ossa.get('ball_' + l); if (!piede || !punta) continue; const a = D.a + FERMA_ANG + (u > 0 ? 0 : Math.PI), cy = -Math.sin(a), cz = Math.cos(a), lun = pos(piede).distanceTo(pos(punta));
+    /* il tallone scende spingendo e sale tirando su */ const ta = .3 + .26 * Math.cos(a + .9) * -1, d = V(u * .06, -Math.sin(ta) - .35, Math.cos(ta)).normalize(), T = V(u * .098, PERNO.y + cy * BRACCIO + .052, PERNO.z + cz * BRACCIO + .005).addScaledVector(d, -lun);
+    if (u > 0 && p.giuPed > 0) { /* da fermo il piede sinistro sta per terra */ const k = sm(0, 1, p.giuPed), giu = V(.235, .105, -.02); T.lerp(giu, k).add(V(Math.sin(k * Math.PI) * .05, 0, 0)); d.lerp(V(.12, -.5, .87), k).normalize(); }
+    arto(p, 'gamba', l, pos(piede).lerp(mondo(T), w)); const ad = pos(punta).sub(pos(piede)).normalize(); _q.setFromUnitVectors(ad, dir(d).lerp(ad, 1 - w).normalize()); ruota(piede, _q);
+  }
+  /* il manubrio sta basso: la schiena si piega in avanti (di piu' andando forte), la testa resta su a guardare la strada */ const o = n => p.ossa.get(n), schiena = o('spine_01'), collo = o('neck_01'), testa = o('head'), asse = dir(V(1, 0, 0)), piega = (a, b) => { const v = pos(b).sub(pos(a)).applyQuaternion(_k.clone().invert()); return Math.atan2(v.z, v.y); };
+  if (schiena && collo && testa) { const capo = piega(collo, testa), d = (.76 + cl((Math.abs(D.vel) - 3) / 6, 0, 1) * .1 + Math.sin(D.a * 2) * .014 * moto - piega(schiena, collo)) * w; for (const [n, k] of [['spine_01', .5], ['spine_02', .3], ['spine_03', .2]]) if (o(n)) ruota(o(n), _q.setFromAxisAngle(asse, d * k)); ruota(collo, _q.setFromAxisAngle(asse, capo - piega(collo, testa))); }
+  D.sterzo.updateWorldMatrix(true, false); for (const [l, u] of [['l', 1], ['r', -1]]) { const h = p.ossa.get('hand_' + l); if (!h) continue; const T = D.sterzo.localToWorld(_v.copy(MANOPOLA).setX(MANOPOLA.x * u).sub(STERZO).applyAxisAngle(ASSEX, -PENDE)).clone(), qs = D.sterzo.getWorldQuaternion(new THREE.Quaternion()); stringi(p, l, T.lerp(pos(h), 1 - w), V(-u * .5, -.25, .83).applyQuaternion(qs), V(-u * .42, -.9, -.1).applyQuaternion(qs), 0); }
+}
+const FERMA_ANG = Math.PI / 4, ASSEX = V(1, 0, 0);
+function ruota(o, dq) { const q = o.parent.getWorldQuaternion(new THREE.Quaternion()), r = q.clone().invert().multiply(dq).multiply(q); o.quaternion.premultiply(r); o.updateWorldMatrix(false, true); }

@@ -40,7 +40,7 @@ export const ATTIVITA = [
   {"n": "FACILE.IT STORE", "t": "agenzia", "s": "ASSICURAZIONI", "civ": "92/A", "via": "Corso Antonio Gramsci", "casa": 1047, "muro": 1, "x": 7.25, "l": 1.8, "p": [-160.8, 57.5], "r": 1.776},
   {"n": "FARMACIA GRECO", "t": "farmacia", "s": "FARMACIA", "civ": "34", "via": "Corso Antonio Gramsci", "casa": 981, "muro": 1, "x": 8.03, "l": 3.2, "p": [-200.2, -117.2], "r": 1.792},
   {"n": "FARMACIA LOPERFIDO", "t": "farmacia", "s": "FARMACIA", "civ": "6", "via": "Via Giuseppe Tateo", "casa": 1406, "muro": 3, "x": 2.02, "l": 3.2, "p": [-90.0, -255.3], "r": -1.603},
-  {"n": "FASHION CAFÈ", "t": "bar", "s": "CAFFETTERIA", "civ": "16", "via": "Via Roma", "casa": 1418, "muro": 2, "x": 3.48, "l": 4.4, "p": [-86.3, -233.4], "r": -0.05},
+  {"n": "FASHION CAFÈ", "t": "bar", "s": "CAFFETTERIA", "civ": "16", "via": "Via Roma", "casa": 1423, "muro": 3, "x": 2.6, "l": 4.4, "p": [-60.7, -232.9], "r": -0.05},
   {"n": "FEDELE", "t": "fai_da_te", "s": "ELETTRICISTA", "civ": "2", "via": "Via Luigi Settembrini", "casa": 943, "muro": 1, "x": 4.45, "l": 4.6, "p": [-168.3, -239.8], "r": -1.6},
   {"n": "FERRAMENTA DEL CORSO", "t": "fai_da_te", "s": "FERRAMENTA", "civ": "44", "via": "Via Gaetano Salvemini", "casa": 1922, "muro": 10, "x": 2.04, "l": 3.58, "p": [-1.8, 168.8], "r": -2.944},
   {"n": "FERRAMENTA E COLORI D'ALENA", "t": "fai_da_te", "s": "FERRAMENTA", "civ": "26", "via": "Via Cavour", "casa": 596, "muro": 5, "x": 3.2, "l": 4.6, "p": [-246.7, 101.4], "r": -2.894},

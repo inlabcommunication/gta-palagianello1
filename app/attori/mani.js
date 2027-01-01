@@ -79,6 +79,12 @@ export function stringi(p, s, T, d, pal, g = 1) {
   p.g.updateWorldMatrix(true, true); const M = mano(p, s), k = p.g.getWorldScale(V()).y; pal = pal.clone().normalize(); d = d.clone().addScaledVector(pal, -d.dot(pal)).normalize(); const q = verso(p, s, d, pal), W = T.clone().sub(M.centro.clone().multiplyScalar(k).applyQuaternion(q)); arto(p, 'braccio', s, W, q); const curva = V().crossVectors(d, pal).normalize();
   for (const n of DITA) for (const [j, a] of [['01', .75], ['02', .95], ['03', .6]]) { const o = p.ossa.get(`${n}_${j}_${s}`); if (o) gira(o, Qn().setFromAxisAngle(curva, (n === 'thumb' ? a * .3 : a) * g)); }
 }
+/** tiene un mazzo di fiori davanti al petto, dritto, anche mentre cammina. o = l'oggetto: i gambi stanno intorno a y = -.05. Torna la funzione che lo toglie */
+export function regge(p, o) {
+  const h = p.ossa.get('hand_r'), a = p.ossa.get('upperarm_r'); if (!h || !a) return () => { }; const M = mano(p, 'r'), inv = verso(p, 'r', V(0, 0, 1), V(1, 0, 0)).invert(); o.quaternion.copy(inv).multiply(Qn().setFromAxisAngle(V(1, 0, 0), .22)); o.position.copy(M.presa).sub(V(0, -.05, 0).applyQuaternion(o.quaternion)); h.add(o); let w = 0; const mio = dt => {
+    /* mentre parla o cammina il mazzo resta su; se la mano fa altro (telefona, abbraccia, raccoglie) la si lascia fare */ const n = p.azione?.nome || '', va = o.visible && (!n || /^(parla|ascolta|ferm|ride|gira)/.test(n)); w += cl((va ? 1 : 0) - w, -dt * 4, dt * 4); if (w < .02) return; p.g.updateWorldMatrix(true, true); const k = p.g.getWorldScale(V()).y, T = V().setFromMatrixPosition(a.matrixWorld).add(dirCorpo(p, V(.07, -.26, .27)).multiplyScalar(k)), qui = h.localToWorld(M.centro.clone()); stringi(p, 'r', qui.lerp(T, sm(0, 1, w)), dirCorpo(p, V(.25, .1, 1)), dirCorpo(p, V(1, 0, -.2)), w * .8); };
+  p.regge = mio; return () => { o.removeFromParent(); if (p.regge === mio) p.regge = null; };
+}
 /** movimenti in cui le mani si avvicinano al viso: si controlla solo che non lo attraversino */
 const VICINE = new Set(['beve_seduto', 'beve_piedi', 'telefona', 'ride', 'impaurito', 'prova_occhiali', 'foto', 'telefono_guarda', 'guardia', 'parata']);
 /** dopo ogni movimento, per chi sta vicino */

@@ -1,4 +1,4 @@
-# GTA Palagianello — come è fatto e regole per chi ci lavora
+# New Life — come è fatto e regole per chi ci lavora
 
 A che punto è il lavoro e come si riparte: `PASSAGGIO.md`. I percorsi `/opt/lavoro/…` sono dell'officina 3D della prima sessione e servono solo per rifare i modelli.
 
@@ -103,7 +103,7 @@ export default {
         2: {                                 // numero del muro nella pianta (mappina.py … muri; oppure foto_vere.py sopra). Puo' ridire muro, tinta, sporco, zoccolo, cornici… solo per se'
           tratti: [{ da, a, y0, y1, muro, tinta, sporco, zoccolo }],                   // pezzo di muro d'altro colore o materiale (tutto facoltativo: da/a in x, y0/y1 in y)
           fori: [[modulo, x|[x…], piano|[piani], { l, h, dy, tinta, cornice, lc, testo, f, k }]],   // x = centro; piano 0 = terra; dy = base sopra il pavimento di quel piano (se manca: quella del modulo; le porte a terra poggiano sul marciapiede). ['vano', x, piano, { l, h, prof, tinta }] = apertura vuota (loggia, androne)
-          balconi: [[[x0, x1], piano|[piani], { d: 1.1, ring: 'dritta'|'panciuta'|'raggi'|'rombi'|'ricci'|'tubi'|'curva'|0, tinta, soletta, sp, pieno: true|'#…'|{ h, tinta }, mano: '#…' (corrimano e paletti d'un altro colore), tondo: .5, aperto: 'sx'|'dx', mensole: true, tenda: '#…', veranda: '#…', dy }]],   // pieno = parapetto in muratura (con h bassa sta sotto la ringhiera); tondo = raggio degli angoli; aperto = continua oltre quello spigolo
+          balconi: [[[x0, x1], piano|[piani], { d: 1.1, ring: 'dritta'|'panciuta'|'raggi'|'rombi'|'ricci'|'tubi'|'curva'|0, tinta, soletta, sp, pieno: true|'#…'|{ h, tinta }, mano: '#…' (corrimano e paletti d'un altro colore), paletti: false (solo il corrimano), tondo: .5, aperto: 'sx'|'dx', mensole: true, tenda: '#…', veranda: '#…', dy }]],   // pieno = parapetto in muratura (con h bassa sta sotto la ringhiera); tondo = raggio degli angoli; aperto = continua oltre quello spigolo
           fasce: [[x0, x1, y0|'terra', y1, { tinta, mat, sp }]],                       // strisce in rilievo: marcapiani, lesene, pilastri, pensiline (sp grande)
           pezzi: [[modulo, x|[x…], y|'terra'|{ p, dy }, { l, h, tinta, testo, f, k, c, n, r, z }]],   // insegne (testo, f fondo, k scritta, c 'dritto'|'grazie'|'corsivo'), tenda, condizionatore, contatore, lampione_muro, numero_civico (n), vaso_grande, croce_farmacia, pensilina, arco_pietra, mensola, posta…
           pluviali: [x | [x, '#…']],
@@ -113,13 +113,14 @@ export default {
   recinti: [{ tipo: 'intonaco'|'tufo'|'secco'|'siepe'|'ferro'|'verde'|'catena'|'ruggine'|'pannelli'|'affissioni'|'rete_arancio'|… (elenco in citta.js), h, p: [[x, z]…], tinta, cappello: 'coppi'|'pietra', tcappello, sporco }],
   oggetti: [['lampione_due_lanterne', x, z, gradi], ['fila', 'sedia_ocra', x0, z0, x1, z1, quanti, gradi]],   // gradi di bussola verso cui guarda il davanti (0 nord, 90 est, 180 sud)
   alberi: [['arancio', x, z, grandezza], ['fila', 'palla', x0, z0, x1, z1, quanti, grandezza]],
+  strade: { nodi: { numero: [x, z] }, archi: { numero: { p: [[x, z]…], c, so } } },   // dove la carta disegna i due sensi uno sull'altro: incroci spostati e corsie coi punti veri (lo usa rete.js; esempio in zona-sv.js, Via Salvemini)
   via: { oggetti: [[[x, z]…]], alberi: […], muri: […] }     // poligoni dove si tolgono arredo, alberi e muretti messi in automatico
 };
 ```
 Moduli per `fori`: finestre `fin_persiane`, `fin_persiane_aperte`, `fin_vetro`, `fin_arco`, `fin_nastro`, `grata_lunetta`, `finestra_tapparella`, `finestrino`, `finestra_inferriata`; balconi `pf_persiane`, `pf_persiane_aperte`, `pf_avvolgibile`, `pf_vetro`; porte `porta_vetri`, `porta_pannelli`, `porta_arco_vetri`, `portone_arco`, `portone_legno`, `portoncino_verde`, `portone_ferro`, `garage`; negozi `bottega_arco`, `vetrina_nera`, `vetrina_alluminio`, `vetrina`, `vetrina_porta`, `saracinesca`. I vecchi (`finestra_*`, `portafinestra_*`, `portone_*`) hanno gia' la cornice di pietra. Tutti si allargano e si alzano con `l` e `h`.
 **Come si fa una casa**: `sopra` (che case sono), `tara`, `muro` (misure), si scrive la scheda, `muro` di nuovo (i pezzi montati si vedono disegnati sulla foto), `node strumenti/prove/schede.mjs X` (errori in 1 secondo), `confronto.mjs` alla fine. Insegne delle attivita' che non sono clienti: solo il nome scritto (elenco del titolare in `strumenti/mondo/attivita.csv`), mai loghi. Il suolo nuovo si rifa' con `$PY -I strumenti/mondo/suolo.py && $PY -I strumenti/mondo/esporta.py suolo` (2 minuti).
 
-Per scrivere in fretta: `veri/mani.js` (`palazzo`, `facciata`, `pf`, `bal`, `pieno`). Recinti a moduli: `staccionata tubi griglia ferro verde catena forato forato_alto manifesti blu gialla bianca` (i pezzi stanno in `strumenti/blender/arredo_terrazza.mjs`). Un `suolo` puo' vestirsi solo coi nomi scritti in `VESTE` di `terreno.js`: se manca, resta erba. Prova dei pali in strada: `node strumenti/prove/pali.mjs`. Ancora piu' in fretta: `veri/frasi.js` (`muro(porta(2), box(6), balcone([2, 5], 1))`, pezzi di facciata che si sommano; lo usano le zone XN, XS, XO = le 18 vie delle foto a piedi di dicembre). Una parete messa davanti a un luogo in 3D (tribuna dello stadio) e' un corpo di `nuove` con `davanti: true`.
+Per scrivere in fretta: `veri/mani.js` (`palazzo`, `facciata`, `pf`, `bal`, `pieno`). Recinti a moduli: `diagonale trafori staccionata tubi griglia ferro verde catena forato forato_alto manifesti blu gialla bianca` (i pezzi stanno in `strumenti/blender/arredo_terrazza.mjs`). Un `suolo` puo' vestirsi solo coi nomi scritti in `VESTE` di `terreno.js`: se manca, resta erba. Prova dei pali in strada: `node strumenti/prove/pali.mjs`. Ancora piu' in fretta: `veri/frasi.js` (`muro(porta(2), box(6), balcone([2, 5], 1))`, pezzi di facciata che si sommano; lo usano le zone XN, XS, XO = le 18 vie delle foto a piedi di dicembre). Una parete messa davanti a un luogo in 3D (tribuna dello stadio) e' un corpo di `nuove` con `davanti: true`.
 
 **Nessuno resta nei muri**: le case hanno solo i muri sulla strada e dentro sono vuote. `G.citta.casaIn(x, z, y)` dice se un punto e' dentro una casa: `puntoLibero`, il passo del giocatore e lo scavalco la usano; se succede lo stesso, `salvagente.js` riporta in strada dopo un secondo e in pausa c'e' «Sono incastrato». Prova: `node strumenti/prove/muri.mjs [posti] [seme] [senza]`.
 
@@ -155,6 +156,8 @@ Padel: padel_attesa, padel_dritto, padel_rovescio, padel_volee, padel_servizio, 
 - Python con numpy, scipy, shapely, rasterio, PIL: `/tmp/gta/ov/bin/python`.
 - **Attenzione (corretto dopo l'avvio dei lavori):** le foto dall'alto scaricate prima erano schiacciate in verticale (z ridotta a 0,76). Ora `orto.py` e i file in `sit/` sono giusti: `centro_nord.jpg` copre x −460…40, z −760…−160 (0,5 m a punto); `centro_sud.jpg` x −460…40, z −260…340; `est.jpg` x 40…640, z −560…40; `masseria.jpg` x 380…880, z 1990…2490; `o23.jpg` x −700…1100, z −1300…900 (1,2 m). Se avevi preso posizioni o misure dalle vecchie foto, ricontrollale. Posizioni e contorni sicuri: `src/mappa.json`.
 ## Motore nuovo (app/) — contratto fra i moduli
+Se il browser nega la grafica 3D (`app/motore/grafica3d.js`) non ci si arrende: dopo una caduta Chrome la nega al sito per un paio di minuti, dopo tre cadute vicine la spegne del tutto finche' non lo si riapre. Il gioco riprova da solo, dice la verita' col codice (`3D-bloccata`, `3D-spenta`, `3D-manca`) e riparte piu' leggero. Prova vera, fermando il processo grafico: `strumenti/prove/grafica3d.mjs`.
+
 Il gioco si chiama col nome che sta in un posto solo: `app/nome.js` (`NOME`). Tutto in italiano, anche i nomi nel codice. Righe dense ma leggibili, un commento dove serve capire il perche'.
 Coordinate: metri, x est, z sud, y su. `rotation.y=r` guarda verso `(sin r, cos r)`; sinistra = `(cos r, -sin r)`; destra di chi va in direzione (dx,dz) = `(-dz, dx)` (in Italia si guida a destra).
 
@@ -196,7 +199,7 @@ Coordinate: metri, x est, z sud, y su. `rotation.y=r` guarda verso `(sin r, cos 
 - Auto per livello: in `garage.js` ogni voce del LISTINO ha il livello da cui si vende. La Toro non si compra: gira col padrone, chiusa (`v.chiusa`), e dal livello 5 si vince con la sfida `EXTRA.toro` in `capitoli.js` (`G.missioni.sfida/avviaSfida`; `stato.memoria.toro`).
 - Prova con foto di tutto questo: `node strumenti/prove/novita.mjs casa|furgone|polizia|anello|telefono|toro cartella [ora|alto]`.
 
-## Gare, sfida di Rocco e rotonda
+## Gare, sfida di Falco e rotonda
 - `M.pista(lungo, giro)` in `app/gioco/missioni.js` da' i punti di passaggio: Via Roma, piazza, Corso Gramsci (col giro anche Via Matteotti e Via Cairoli), distributore, rettilineo. La linea la fa `linea()` in `mezzi.js`; `allarga()` la sposta dove c'e' un palo, `spazio()` tiene i rivali lontani dagli ostacoli.
 - Tappe ogni 100 m: prossima verde, le altre gialle, traguardo a scacchi. `R.gara()` in `radar.js` le disegna su radar e mappa.
 - Chi aggiusta la Stoccarda con Gianmarco: `SQUADRA` in `capitoli.js` (nomi, mestieri, battute). `v.scarico = true` = scarico sportivo, rombo piu' basso e forte (`suono.js`).

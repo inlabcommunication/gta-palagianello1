@@ -1,4 +1,4 @@
-# Passaggio di consegne — GTA Palagianello
+# Passaggio di consegne — New Life
 
 Per chi riprende il lavoro in un'altra chat. Leggi questo file per primo, poi `PROGETTO.md` (come è fatto il gioco, regole, formato delle schede) e `RAPPORTO.md` (cosa c'è, cosa è provato, cosa è provvisorio). Situazione al 24 dicembre 2026.
 
@@ -90,7 +90,7 @@ Le prove passate con la versione consegnata sono elencate in `RAPPORTO.md`.
 
 ## 9. Regole che non si toccano
 - Le foto di Street View si guardano e si misurano, non si copiano mai nelle texture. Mai persone vere, targhe, marchi. Negozi non clienti: insegne generiche.
-- Mai loghi, caratteri, musica o materiali di Rockstar. Il nome "GTA Palagianello" l'ha scelto l'utente (sta solo in `app/nome.js`): **va avvisato che "GTA" è un marchio Take-Two/Rockstar e che prima di renderlo pubblico o usarlo come pubblicità conviene cambiarlo.** Questo avviso non gli è ancora stato dato.
+- Mai loghi, caratteri, musica o materiali di Rockstar. Dal 28 dicembre 2026 il gioco si chiama **New Life** (sta solo in `app/nome.js`): il nome di prima non va più usato in nessun testo.
 - Non cambiare le chiavi dei salvataggi nel browser. Non modificare il gioco vecchio (`src/*.js`, `src/pagina.html`).
 - Niente armi da fuoco, sangue o morti.
 - Case della pianta: mai toglierne.
