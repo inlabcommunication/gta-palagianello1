@@ -1,4 +1,4 @@
-# New Life — come è fatto e regole per chi ci lavora
+# UPais — come è fatto e regole per chi ci lavora
 
 A che punto è il lavoro e come si riparte: `PASSAGGIO.md`. I percorsi `/opt/lavoro/…` sono dell'officina 3D della prima sessione e servono solo per rifare i modelli.
 

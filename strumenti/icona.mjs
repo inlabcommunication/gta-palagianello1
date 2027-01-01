@@ -1,7 +1,7 @@
-// L'icona del gioco (quella di chi lo salva sul telefono): una foto del paese e il nome su due righe. node strumenti/icona.mjs
-import { readFileSync, writeFileSync } from 'node:fs'; import sharp from 'sharp'; import { apri } from './browser.mjs'; import { TITOLO } from '../app/nome.js';
-const dati = (f, t) => `data:${t};base64,${readFileSync(f).toString('base64')}`, [a, ...b] = TITOLO.toUpperCase().split(' '), B = await apri({ w: 512, h: 512 }), P = B.pagina;
+// L'icona del gioco (quella di chi lo salva sul telefono): una foto del paese e il nome su una riga. node strumenti/icona.mjs
+import { readFileSync, writeFileSync } from 'node:fs'; import sharp from 'sharp'; import { apri } from './browser.mjs'; import { SCRITTA } from '../app/nome.js';
+const dati = (f, t) => `data:${t};base64,${readFileSync(f).toString('base64')}`, B = await apri({ w: 512, h: 512 }), P = B.pagina;
 await P.setContent(`<style>@font-face{font-family:Titoli;src:url(${dati('risorse/caratteri/titoli.woff2', 'font/woff2')})}*{margin:0}body{width:512px;height:512px;overflow:hidden;background:url(${dati('risorse/interfaccia/carica-1.webp', 'image/webp')}) 38% 40%/auto 125%}
-.v{position:absolute;inset:0;background:linear-gradient(#0b0d1026,#0b0d1066 38%,#0b0d10d9 78%,#0b0d10f2)}h1{position:absolute;left:0;right:0;bottom:34px;text-align:center;font:400 212px/.86 Titoli,sans-serif;letter-spacing:.005em;color:#fff;text-shadow:0 6px 22px #000a}h1 em{display:block;font-style:normal;color:#ffc53d}</style><div class="v"></div><h1>${a}<em>${b.join(' ')}</em></h1>`);
+.v{position:absolute;inset:0;background:linear-gradient(#0b0d1026,#0b0d1066 38%,#0b0d10d9 78%,#0b0d10f2)}h1{position:absolute;left:0;right:0;bottom:44px;text-align:center;text-transform:uppercase;white-space:nowrap;font:400 224px/.9 Titoli,sans-serif;letter-spacing:.005em;color:#fff;text-shadow:0 6px 22px #000a}h1 em{font-style:normal;color:#ffc53d}</style><div class="v"></div><h1>${SCRITTA}</h1>`);
 await P.evaluate(() => document.fonts.load('100px Titoli').then(() => document.fonts.ready)); await P.waitForTimeout(300); const png = await P.screenshot({ type: 'png' }); await B.chiudi();
 for (const n of [512, 192]) writeFileSync(`risorse/interfaccia/icona-${n}.png`, await sharp(png).resize(n, n).png({ compressionLevel: 9, palette: true, quality: 92 }).toBuffer()); process.exit(0);

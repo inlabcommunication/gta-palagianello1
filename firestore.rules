@@ -1,5 +1,5 @@
 rules_version = '2';
-// New Life: chi puo' leggere e scrivere che cosa. Ognuno scrive solo il suo, con numeri credibili.
+// UPais: chi puo' leggere e scrivere che cosa. Ognuno scrive solo il suo, con numeri credibili.
 service cloud.firestore {
   match /databases/{database}/documents {
     function io(uid) { return request.auth != null && request.auth.uid == uid; }

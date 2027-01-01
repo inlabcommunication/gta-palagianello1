@@ -3,14 +3,14 @@
 // S e' la regia (regia.js). S.di(a, b): a = giochi il tuo personaggio e Nico ti guida; b = giochi Nico e con te c'e' Vito, appena arrivato in paese.
 // 'amico' = Nico oppure Vito. 'io' = chi gioca. {o|a} = maschile o femminile secondo chi gioca.
 import { PACCHETTO } from './debito.js'; import { Vector3 } from 'three'; import { posto, puntoLibero, strada } from './luoghi.js'; import * as Spiega from './spiega.js'; import { autoNico, autoBlu, speciale, lei, presso, cerchio, davanti } from './compagnia.js'; import { ASPETTO } from './attore.js'; import { coppia } from './padel-persone.js'; import { VITA } from './capitoli-vita.js'; import { lascia, pieno } from './missioni-gente.js';
-/** chi c'e' dietro al banco: i nomi si cambiano solo qui */ export const PIZZE_A_CASA = 'Mlon', CIRCOLO = 'Peppino', COMMESSA = 'Mariagrazia';
+/** chi c'e' dietro al banco: i nomi si cambiano solo qui */ export const PIZZE_A_CASA = 'Mloon', CIRCOLO = 'Peppino', COMMESSA = 'Mariagrazia';
 /** i quattro della foto del 1962: il nonno (detto il Lampo), zio Cataldo, Mest’Antonio e nonna Rachele. Erano una squadra di ciclisti: ogni tanto se ne trova uno */
 const VECCHI = { cataldo: ['Zio Cataldo', 'uomo04'], mastro: ['Mest’Antonio', 'uomo01'], nunzia: ['Nonna Rachele', 'rachele'] }, vecchio = (S, k, l, o = {}) => S.persona(VECCHI[k][0], l, { modello: VECCHI[k][1], ...o });
-/** le pizze di Mlon: [chi, dove, aspetto, pizza, se e' giusta, se e' sbagliata] */
+/** le pizze di Mloon: [chi, dove, aspetto, pizza, se e' giusta, se e' sbagliata] */
 const PIZZE = [
   ['La maestra Pina', 'casa_b', 'donna09', 'Margherita senza basilico', 'Senza basilico! Dopo trent’anni di scuola, finalmente qualcuno che sta attento.', 'Questa non è la mia. Vabbè, la mangio lo stesso. Ma ti metto un cinque.'],
   ['I bambini del parco', 'parco', 'bimbo01', 'Würstel e patatine', 'Evviva! Sei {il nostro eroe|la nostra eroina}! Queste sono le mance: due euro e una biglia.', 'Bleah! Verdura! …Va bene, togliamo i pezzi verdi e la mangiamo.'],
-  ['Il capostazione', 'stazione', 'uomo10', 'Diavola, doppio piccante', 'Piccante come si deve. Qui non passa più un treno, ma io la fame ce l’ho sempre in orario.', 'E il piccante dov’è? Così mi addormento. Tieni, su: la gamba di Mlon non è colpa tua.']
+  ['Il capostazione', 'stazione', 'uomo10', 'Diavola, doppio piccante', 'Piccante come si deve. Qui non passa più un treno, ma io la fame ce l’ho sempre in orario.', 'E il piccante dov’è? Così mi addormento. Tieni, su: la gamba di Mloon non è colpa tua.']
 ];
 export const CAPITOLI = [
   // ------------------------------------------------------------------ 1
@@ -110,7 +110,7 @@ export const CAPITOLI = [
     tappe: [
       async S => {
         const m = await S.persona(PIZZE_A_CASA, 'pizzeria', { lato: 1.6 }); await S.incontra(m, { testo: `Vai al Quadrifoglio, la pizzeria dove lavora ${PIZZE_A_CASA}` });
-        await S.parla([[PIZZE_A_CASA, 'All’anagrafe sono Domenico. Ma se chiedi di Domenico non ti risponde nessuno: qui sono Mlon, e porto le pizze del Quadrifoglio.'], ['io', 'E quella gamba?'], [PIZZE_A_CASA, 'Non mi guardare così. Ero primo! Poi una buca, un volo, e un cactus.'], ['io', 'Un cactus?'], [PIZZE_A_CASA, 'Lascia stare. La gamba mi fa un male cane, il motorino non lo reggo e ho tre pizze da portare. Ci vai tu? La Vespa è lì fuori.', 'indica'], [PIZZE_A_CASA, 'Però ascoltami bene, che non ho scritto niente: mi si è bagnato il foglietto.'], [PIZZE_A_CASA, 'La maestra Pina vuole la margherita, ma senza basilico: guai a te se c’è il basilico.'], [PIZZE_A_CASA, 'I bambini del parco: würstel e patatine. E il capostazione vuole la diavola, col doppio piccante.'], ['io', 'Maestra senza basilico, bambini patatine, capostazione piccante. Tutto chiaro.']]); S.relazione(PIZZE_A_CASA, 8, { numero: true });
+        await S.parla([[PIZZE_A_CASA, 'All’anagrafe sono Domenico. Ma se chiedi di Domenico non ti risponde nessuno: qui sono Mloon, e porto le pizze del Quadrifoglio.'], ['io', 'E quella gamba?'], [PIZZE_A_CASA, 'Non mi guardare così. Ero primo! Poi una buca, un volo, e un cactus.'], ['io', 'Un cactus?'], [PIZZE_A_CASA, 'Lascia stare. La gamba mi fa un male cane, il motorino non lo reggo e ho tre pizze da portare. Ci vai tu? La Vespa è lì fuori.', 'indica'], [PIZZE_A_CASA, 'Però ascoltami bene, che non ho scritto niente: mi si è bagnato il foglietto.'], [PIZZE_A_CASA, 'La maestra Pina vuole la margherita, ma senza basilico: guai a te se c’è il basilico.'], [PIZZE_A_CASA, 'I bambini del parco: würstel e patatine. E il capostazione vuole la diavola, col doppio piccante.'], ['io', 'Maestra senza basilico, bambini patatine, capostazione piccante. Tutto chiaro.']]); S.relazione(PIZZE_A_CASA, 8, { numero: true });
       },
       async S => {
         const v = await S.auto('pizze', 'vespa', 'pizzeria', { tinta: '#c9302c' }); let bene = 0; await S.sali(v, { testo: `Sali sulla Vespa di ${PIZZE_A_CASA}` }); const T = S.tempo(480, 'Le pizze sono fredde');

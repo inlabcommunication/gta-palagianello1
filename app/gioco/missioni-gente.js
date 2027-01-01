@@ -18,7 +18,7 @@ export async function pieno(S, v, dove, o) {
 }
 /** quanto carburante ha un mezzo prestato */ export const lascia = (v, n) => { v.carburante = n; if (v.telaio) v.telaio.carburante = n; };
 export const GENTE = {
-  /** Mlon sta sempre fuori dal Quadrifoglio: si puo' fare il suo giro tutte le volte che si vuole (pizze.js) */ pizze: GIRO_PIZZE,
+  /** Mloon sta sempre fuori dal Quadrifoglio: si puo' fare il suo giro tutte le volte che si vuole (pizze.js) */ pizze: GIRO_PIZZE,
   bar: {
     titolo: 'Il re del Mixò', sotto: 'Carte, freccette e biliardo: tutto in una sera', premio: 15, dopo: 1, da: 'Mimmo', dove: 'mixo', lato: 3.4, modello: 'uomo01',
     invito: [['Mimmo', 'Ehi, {nome}! Lo sai che al Mixò il re dei giochi sono io?', 'indica'], ['Mimmo', 'Briscola, freccette e biliardo. Se mi batti a tutti e tre, ti cedo la corona.']],

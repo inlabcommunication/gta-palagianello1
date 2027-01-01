@@ -1,4 +1,4 @@
-# New Life
+# UPais
 
 > **Riprendi il lavoro da qui: [PASSAGGIO.md](PASSAGGIO.md)** (a che punto siamo, cosa manca, come ripartire).
 
@@ -6,7 +6,7 @@
 Si gioca nel paese vero di Palagianello (TA): strade, case, colline, gravina e campagna fino alla Masseria Sacramento, in scala 1:1.
 Gioco indipendente di InLab Communication, non affiliato a Rockstar Games o Take-Two Interactive.
 
-> **Nome.** Il gioco si chiama **New Life** (il paese è Palagianello). Il nome di prima non si usa più da nessuna parte.
+> **Nome.** Il gioco si chiama **UPais** (il paese è Palagianello). Il nome di prima non si usa più da nessuna parte.
 > Si cambia in un posto solo: `app/nome.js`.
 
 ## Provarlo

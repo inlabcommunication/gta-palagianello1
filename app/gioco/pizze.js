@@ -1,6 +1,6 @@
-// Il giro delle pizze di Mlon: finita la sua missione sta sempre fuori dal Quadrifoglio. Quando vuoi porti tu le pizze al posto suo, e lui se ne va un po' al mare. Si rifa' quante volte si vuole: ogni volta clienti e pizze diversi, sempre qualcuna in piu'.
+// Il giro delle pizze di Mloon: finita la sua missione sta sempre fuori dal Quadrifoglio. Quando vuoi porti tu le pizze al posto suo, e lui se ne va un po' al mare. Si rifa' quante volte si vuole: ogni volta clienti e pizze diversi, sempre qualcuna in piu'.
 import { barra } from './aiuti.js'; import { posto } from './luoghi.js';
-const CHI = 'Mlon', caso = L => L[Math.random() * L.length | 0], mischia = L => { const a = [...L]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const CHI = 'Mloon', caso = L => L[Math.random() * L.length | 0], mischia = L => { const a = [...L]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 /** [chi, dove, aspetto, se la pizza e' giusta, se e' sbagliata]. Gente inventata */
 const CLIENTI = [
   ['La maestra Pina', 'casa_b', 'donna09', 'Precisa e calda. Ti segno un nove sul registro.', 'Questa non è la mia. Rimandat{o|a} a settembre.'],
@@ -21,7 +21,7 @@ const lontano = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 function ordini(S, n) { const da = posto(S.G, 'pizzeria'), L = mischia(CLIENTI).slice(0, n), G = mischia(GUSTI), O = []; let q = da, m = 0; while (L.length) { L.sort((a, b) => lontano(posto(S.G, a[1]), q) - lontano(posto(S.G, b[1]), q)); const c = L.shift(), p = posto(S.G, c[1]); m += lontano(p, q); q = p; O.push({ chi: c[0], dove: c[1], modello: c[2], si: c[3], no: c[4], pizza: G[O.length] }); } return { O, metri: m }; }
 const basso = t => t[0].toLowerCase() + t.slice(1);
 export const GIRO_PIZZE = {
-  titolo: 'Le pizze di Mlon', sotto: 'Lui va al mare, tu porti le pizze', premio: 12, dopo: 4, sempre: true, da: CHI, dove: 'pizzeria', lato: 1.6, domanda: 'Mlon: «Vuoi lavorare per me?»  (paga e mance)',
+  titolo: 'Le pizze di Mloon', sotto: 'Lui va al mare, tu porti le pizze', premio: 12, dopo: 4, sempre: true, da: CHI, dove: 'pizzeria', lato: 1.6, domanda: 'Mloon: «Vuoi lavorare per me?»  (paga e mance)',
   invito: (G, volte) => (volte ? [[CHI, caso(SALUTI), 'saluta'], [CHI, 'Le porti tu le pizze al posto mio?']] : [[CHI, 'Oh, eccoti! La gamba è tornata nuova. Però ti dico la verità: ci ho preso gusto a farmi aiutare.', 'saluta'], [CHI, 'Facciamo così: quando vuoi, consegni le pizze al posto mio, così io sono libero di andarmene un po’ al mare. Paga e mance sono tue. Io sto sempre qua.']]),
   tappe: [
     async S => {

@@ -9,7 +9,7 @@ export const PERSONE = [
   { id: 'mariangela', nome: 'Mariangela', volto: 3, dove: 'VisionOttica', cap: 1, tappa: 2, luoghi: ['capone'], ora: 'Adesso puoi entrare da VisionOttica: provi gli occhiali, fai le visite o chiedi se c’è lavoro.' },
   { id: 'gianmarco', nome: 'Gianmarco', volto: 4, dove: 'DIRAM Ricambi', cap: 2, tappa: 1, luoghi: ['diram'], ora: 'Adesso puoi entrare da DIRAM: ti sistema le auto e, se vuoi guadagnare, i ricambi da mettere a posto non mancano.' },
   { id: 'cassiera', nome: 'La cassiera', volto: 5, dove: 'Banca', cap: 2, tappa: 3, luoghi: ['banca'], ora: 'Hai un conto: in banca e alle Poste versi e prelevi quando vuoi. I soldi sul conto non si perdono mai.' },
-  { id: 'mlon', nome: 'Mlon', volto: 6, dove: 'Pizzeria Quadrifoglio', cap: 3, tappa: 2, luoghi: ['pizzeria'], ora: 'Finita questa missione lo trovi davanti al Quadrifoglio: se vuoi lavorare, porti le pizze al posto suo.' },
+  { id: 'mlon', nome: 'Mloon', volto: 6, dove: 'Pizzeria Quadrifoglio', cap: 3, tappa: 2, luoghi: ['pizzeria'], ora: 'Finita questa missione lo trovi davanti al Quadrifoglio: se vuoi lavorare, porti le pizze al posto suo.' },
   { id: 'domenico', nome: 'Domenico', volto: 7, dove: 'Sala Giochi', cap: 3, tappa: 3, luoghi: ['salagiochi'], ora: 'Adesso puoi entrare in sala giochi: biliardino, biliardo, flipper, slot e roulette.' },
   { id: 'stefano', nome: 'Stefano', volto: 8, dove: 'Arte Oro', cap: 4, tappa: 0, luoghi: ['arteoro'], ora: 'Adesso puoi entrare ad Arte Oro: impari a lavorare i gioielli e ti pagano.' },
   { id: 'mariagrazia', nome: 'Mariagrazia', volto: 9, dove: 'Paresteta', cap: 4, tappa: 1, luoghi: ['paresteta'], ora: 'Adesso puoi entrare da Paresteta: prepari gli ordini, consigli i clienti e stai alla cassa.' },
