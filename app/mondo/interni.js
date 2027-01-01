@@ -28,7 +28,7 @@ export async function creaInterni(G) {
   // ---------- da dentro il paese resta fermo al suo posto: il centro del mondo e' la porta
   const copia = THREE.Vector3.prototype.copy; G.fuoco.copy = function (v) { return copia.call(this, I.dentro ? pf : v); }; const tipo0 = T.tipo; T.tipo = (x, z) => (x > FUORI ? 'piazza' : tipo0(x, z));
   const agg0 = G.citta.aggiorna; G.citta.aggiorna = function (...a) { return I.dentro ? 0 : agg0.apply(this, a); }; const imp0 = G.cielo.imposta; G.cielo.imposta = function (...a) { const r = imp0.apply(this, a); if (I.dentro) aria(); return r; };
-  function aria() { G.scena.environment = env?.texture || null; G.scena.environmentIntensity = (S.d.amb ?? .6) * 1.35; G.renderer.toneMappingExposure = S.d.esp ?? .9; }
+  function aria() { G.scena.environment = env?.texture || null; G.scena.environmentIntensity = (S.d.amb ?? .6) * 1.35 * (S.notte ? .07 : 1); G.renderer.toneMappingExposure = S.d.esp ?? .9; }
   const strato = o => o.traverse(n => n.layers.enable(DENTRO));
   /** la strada vera vista dalla porta, fotografata un attimo prima di entrare: si vede dalle vetrine */
   function fotoStrada(id, d) { const q = posti[id], w = G.q.nome === 'bassa' ? 768 : 1280, D = d.p / 2 + 1.5, W = Math.max(d.l + 7, D * 2.1), c = new THREE.PerspectiveCamera(2 * Math.atan(W / 4 / D) * 180 / PI, 2, .3, 3000), g = P().persona.g, era = g.visible; c.position.set(q.x + Math.sin(q.r) * .9, q.y + 1.62, q.z + Math.cos(q.r) * .9); c.rotation.set(0, q.r + PI, 0); c.updateMatrixWorld(); g.visible = false; const R = G.renderer, m = R.getRenderTarget(), v = R.getViewport(new THREE.Vector4()); let rt, foto = false; try {
@@ -85,27 +85,27 @@ export async function creaInterni(G) {
     G.scena.environmentIntensity = 1; G.cielo.imposta((G.stato.ora + 12) % 24, G.nuvole ?? .42); G.cielo.imposta(G.stato.ora % 24, G.nuvole ?? .42); G.renderer.shadowMap.needsUpdate = true; if (id) G.bus.di('interno', { id, dentro: false });
   }
   /** costruisce la stanza e ci mette il giocatore: sulla porta, o in dove = [x, z, giro] */
-  async function monta(id, dove) {
+  async function monta(id, dove, chiuso) {
     const d = STANZE[id], q = posti[id], p = P();
     const t0 = performance.now(), t = I.tempi = { id }, tempo = () => Math.round(performance.now() - t0); await caratteriInsegne(); const f = fotoStrada(id, d); t.strada = tempo(); pf.set(q.x + Math.sin(q.r) * 1.3, q.y, q.z + Math.cos(q.r) * 1.3); costruisci(id); I.dentro = id; I.soffitto = CY + d.h - .22; vista = { rt: f.rt, m: new THREE.Mesh(new THREE.PlaneGeometry(f.W, f.W / 2), f.mat) }; vista.m.position.set(CX, CY + 1.62, CZ + f.D); vista.m.rotation.y = PI; vista.m.layers.set(DENTRO); G.scena.add(vista.m);
-    const [x, z] = S.W(dove?.[0] ?? d.porta, dove?.[1] ?? d.p / 2 - 1.75), gr = dove?.[2] ?? PI; p.metti(x, z, gr, CY); p.persona.smetti?.(.01); strato(p.persona.g); G.camera.dietro(gr, .1); G.cam.layers.set(DENTRO); t.costruita = tempo(); await Promise.all([immagini(), popola(id, d)]); t.gente = tempo(); await compila(); t.pronti = tempo(); riflessi(); t.riflessi = tempo(); aria(); G.renderer.shadowMap.needsUpdate = true; interne(id, d); conta++; G.bus.di('interno', { id, dentro: true });
+    const [x, z] = S.W(dove?.[0] ?? d.porta, dove?.[1] ?? d.p / 2 - 1.75), gr = dove?.[2] ?? PI; p.metti(x, z, gr, CY); p.persona.smetti?.(.01); strato(p.persona.g); G.camera.dietro(gr, .1); G.cam.layers.set(DENTRO); t.costruita = tempo(); await Promise.all([immagini(), chiuso ? null : popola(id, d)]); t.gente = tempo(); await compila(); t.pronti = tempo(); riflessi(); t.riflessi = tempo(); S.notte = !!chiuso; aria(); G.renderer.shadowMap.needsUpdate = true; if (!chiuso) interne(id, d); conta++; G.bus.di('interno', { id, dentro: true });
   }
   const I = {
     dentro: null, get occupato() { return occupato; }, casa: true,
     /** riflessi e vista dalla vetrina stanno solo nella scheda video: dopo una caduta si rifanno */
     riaccendi() { if (!S || !I.dentro) return; vuoto = pmr = env = null; if (vista) { const v = vista; v.m.visible = false; try { const f = fotoStrada(I.dentro, S.d); v.m.material = f.mat; v.rt = f.rt; } finally { v.m.visible = true; } } riflessi(); aria(); G.renderer.shadowMap.needsUpdate = true; }, soffitto: 1e9, get elenco() { return Object.keys(STANZE).filter(esiste); }, aperta, nome, titolare: chi, porte: posti,
-    prepara, /** porta in strada: {x,z,y,r} con r verso la strada */
+    prepara, /** le luci della stanza: chi la fa buia o lampeggiante le comanda da qui */ lampade: () => ({ luci, amb, faro: ombra, vetrina: vista?.m }), stanza0: () => ({ x: CX, y: CY, z: CZ, l: S?.d.l, p: S?.d.p, h: S?.d.h, porta: S?.d.porta }), /** porta in strada: {x,z,y,r} con r verso la strada */
     posto: id => posti[id] || null,
     punti: id => { const d = STANZE[id]; if (!d) return null; const W = (x, z) => [CX + x, CZ + z], s = S; S = S || { W }; const o = {}; for (const k in d.punti) o[k] = mondo(d.punti[k]); S = s; o.gioco ||= o.banco; for (const k of ['cena', 'tavolo']) if (o[k]) o[k].sede = CY + SEDE; o.porta = { x: CX + d.porta, z: CZ + d.p / 2 - 1.6, y: CY, r: PI }; return o; },
     /** la stanza in cui si e' e un suo pezzo mobile per nome (bilie, stecca) */ stanza: () => S, oggetto: n => S?.g.getObjectByName(n) || null,
     /** chi lavora qui adesso (il personaggio di G.gente) */ addetto: () => gente.find(p => p.titolare) || null, gente: () => gente,
     /** un oggetto messo nella scena da un altro modulo si vede dentro entro un quarto di secondo; con mostra() subito */ mostra: o => (strato(o), o),
     /** questo punto sta nella zona delle stanze? */ nellaZona: p => Math.abs(p.x - CX) + Math.abs(p.z - CZ) < 60,
-    async entra(id) {
+    /** o.chiuso: il locale e' chiuso, di notte: nessuno dentro, luci spente, niente inviti (ci pensa chi chiama: lavori/antifurto.js) */ async entra(id, o = {}) {
       if (occupato || I.dentro === id) return I.dentro === id; const d = STANZE[id], q = posti[id], p = P(); if (!d || !q || !esiste(id)) return false; if (I.dentro) await I.esci({ svelto: true }); if (p.stato !== 'piedi' || arresto()) return false; occupato = true; const era = p.bloccato; p.bloccato = true; G.bus.di('porta', { id, apre: true }); let luce = null, ok = false;
       try {
         luce = await buio(G, .35, 25 /* la prima volta la stanza va costruita */);
-        await monta(id); ok = true;
+        await monta(id, null, o.chiuso); ok = true;
       } catch (e) { console.error('interni ' + id, e); pulisci(); const v = davanti(id); p.metti(v.x, v.z, q.r); G.camera.dietro(q.r); } finally { p.bloccato = era; occupato = false; await luce?.(); } return ok;
     },
     /** la stessa stanza da capo (sono cambiati i mobili) */ async rifai(dove) { const id = I.dentro; if (!id || occupato) return false; occupato = true; const p = P(), era = p.bloccato; p.bloccato = true; let luce = null; try { luce = await buio(G, .3, 25); pulisci(); await monta(id, dove); return true; } catch (e) { console.error('rifai ' + id, e); if (I.dentro) pulisci(); const v = davanti(id); p.metti(v.x, v.z, posti[id].r); return false; } finally { p.bloccato = era; occupato = false; await luce?.(); } },

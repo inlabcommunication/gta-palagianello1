@@ -1,6 +1,6 @@
 // Le missioni della gente del paese: extra, per ridere, fuori dalla storia. Chi le chiede sta in strada al suo posto (incarichi.js) e si fanno una volta sola.
 // Stesse regole dei capitoli (S = regia). In piu': da = chi la chiede, dove = dove sta, dopo = missioni della storia finite prima che compaia, invito = che cosa dice per convincerti.
-import { Vector3 } from 'three'; import { posto, puntoLibero } from './luoghi.js'; import { orecchiette, batti, ballo } from './lavori/feste.js'; import { GIRO_PIZZE } from './pizze.js'; import { vestiDiram } from './furgone-diram.js'; import { PALO } from '../mondo/cocchiere.js';
+import { antifurto } from './lavori/antifurto.js'; import { Vector3 } from 'three'; import { posto, puntoLibero } from './luoghi.js'; import { orecchiette, batti, ballo } from './lavori/feste.js'; import { GIRO_PIZZE } from './pizze.js'; import { vestiDiram } from './furgone-diram.js'; import { PALO } from '../mondo/cocchiere.js';
 const lontano = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), caso = l => l[Math.random() * l.length | 0];
 /** chi si lamenta a ogni botta mentre si guida */
 const brontola = (S, v, chi, frasi) => { let u = -9, t = 0; return S.tieni(S.G.bus.su('urtoAuto', d => { if (d.v !== v || d.dv < 2 || t - u < 4) return; u = t; S.zitti(); S.strada([[chi, caso(frasi)]], 3).catch(() => { }); }), dt => { t += dt; }); };
@@ -176,6 +176,22 @@ export const GENTE = {
     tappe: [
       async S => { await S.parla([['io', 'Che cosa ti serve?'], ['Loredana', 'Tutto quello che c’è sulla lista! L’ultima volta mancava il balsamo, e il matrimonio era il suo.']]); await S.attivita('salone', { testo: 'Dai una mano da Paresteta' }); },
       async S => { const giu = await S.inMano('scatola'), l = await S.persona('Loredana', 'paresteta', { lato: 2.4, modello: 'donna03' }); await S.incontra(l, { testo: 'Dai il pacco a Loredana', invito: 'Dai il pacco' }); giu(); await S.parla([['Loredana', 'C’è tutto, pure il balsamo! Mi hai salvato tre pieghe e un matrimonio.', 'abbraccia'], ['Loredana', 'In paese gira voce che sei svelt{o|a}: la prossima volta chiamo direttamente te.']]); S.relazione('Loredana', 15, { numero: true }); }
+    ]
+  },
+  /* le stesse chiavi, un altro negozio: la stanza e' diversa e i sensori sono di piu' */ anello_cassetto: {
+    titolo: 'Le chiavi di bottega', sotto: 'Stefano ha dimenticato un anello in laboratorio', premio: 20, dopo: 13, da: 'Stefano', dove: 'mixo', lato: 2.2,
+    invito: [['Stefano', 'Sono un disastro. Domani c’è un matrimonio, e la scatolina con le fedi mi è caduta in bottega.'], ['Stefano', 'Ho già chiuso, e l’antifurto si è inserito. Ci andresti tu? Ecco le chiavi.']],
+    tappe: [
+      async S => { await S.parla([['io', 'E il codice?'], ['Stefano', 'Quello me lo ricordo solo quando suona.']]); const r = await antifurto(S, { id: 'arteoro', luogo: 'arteoro', chi: 'Stefano', cosa: 'scatolina', nome: 'la scatolina con le fedi', nomeLuogo: 'Arte Oro', sensori: 3 }); S.mem.sirena = r.carabinieri ? 2 : r.allarmi ? 1 : 0; },
+      async S => { const a = await S.persona('Stefano', 'mixo', { lato: 2.2 }); await S.incontra(a, { testo: 'Porta le fedi a Stefano, al Mixò', invito: 'Dai la scatolina' }); await S.parla([['Stefano', S.mem.sirena === 2 ? 'I carabinieri mi hanno chiesto se ti conosco. Ho detto: purtroppo sì.' : S.mem.sirena ? 'Il codice l’ho azzeccato alla seconda: sto migliorando!' : 'Nemmeno un suono. Ma sei sicur{o|a} di esserci andat{o|a}?'], ['Stefano', 'Due sposi ti ringraziano. Non lo sapranno mai, ma ti ringraziano.', 'stretta_mano']]); S.relazione('Stefano', S.mem.sirena === 2 ? 8 : 14, { numero: true }); }
+    ]
+  },
+  chiavi_furgone: {
+    titolo: 'Il furgone non parte', sotto: 'Le chiavi sono rimaste dentro da DIRAM', premio: 22, dopo: 15, da: 'Gianmarco', dove: 'arrivo', lato: 2.4,
+    invito: [['Gianmarco', 'Ho chiuso il negozio, ho messo l’antifurto e sono venuto a piedi. Sai perché a piedi?'], ['Gianmarco', 'Perché le chiavi del furgone sono rimaste dentro. Per terra, in fondo. Mi dai una mano?']],
+    tappe: [
+      async S => { await S.parla([['io', 'Dammi quelle del negozio, va’.'], ['Gianmarco', 'Attenzione: ho messo un sensore in più. L’ultima volta mi è entrato un gatto.']]); const r = await antifurto(S, { id: 'diram', luogo: 'diram', chi: 'Gianmarco', cosa: 'chiavi', nome: 'le chiavi del furgone', nomeLuogo: 'DIRAM', sensori: 4 }); S.mem.sirena = r.carabinieri ? 2 : r.allarmi ? 1 : 0; },
+      async S => { const a = await S.persona('Gianmarco', 'arrivo', { lato: 2.4 }); await S.incontra(a, { testo: 'Porta le chiavi a Gianmarco, in piazza', invito: 'Dai le chiavi' }); await S.parla([['Gianmarco', S.mem.sirena === 2 ? 'Mi ha chiamato la caserma. Adesso sanno tutti che lascio le chiavi in giro.' : S.mem.sirena ? 'Ho sentito suonare. Pensavo al gatto.' : 'Già fatto? Il gatto al confronto è un elefante.'], ['Gianmarco', 'Domattina le consegne partono. Grazie a te.']]); S.relazione('Gianmarco', S.mem.sirena === 2 ? 8 : 14, { numero: true }); }
     ]
   },
   mister: {

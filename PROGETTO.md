@@ -281,6 +281,11 @@ Niente piu' barre da fermare nel verde: i pezzi si trascinano dentro al paese, i
 - Quello che chi gioca monta resta: `memoria.luci`, `memoria.scaffale` ([[posto, merce]…], merce in `mondo/merce-mia.js`, disegnata anche dentro al negozio).
 - Ogni lavoro torna subito se `S.prova`. Prove: `altalena`, `luci`, `motore`, `mobili`, `feste` in `strumenti/prove` (attrezzi comuni in `lavori-comuni.mjs`; `G.missioni.lavoro(nome)` ne apre uno da solo). Un lavoro nuovo va aggiunto in `lavori/tutti.js`.
 
+## Antifurto: «ho dimenticato una cosa in negozio»
+
+`app/gioco/lavori/antifurto.js`: il titolare dà le chiavi, il negozio è chiuso e l'antifurto inserito. `G.interni.entra(id, { chiuso: true })` apre la stanza di notte: nessuno dentro, luci spente, niente inviti; la torcia è il faretto della stanza (`G.interni.lampade()`). La strada dalla porta alla cosa da prendere si calcola sui mobili veri, e i sensori si mettono lungo quella strada: funziona in qualunque stanza. Il sensore vede solo chi si muove. Se scatta: 30 secondi per digitare il codice alla porta (il titolare lo dice al telefono, prima sbagliato); oltre, arrivano un carabiniere e la vicina e si spiega. Mai un furto: le chiavi le dà il titolare.
+Dove: missione 12 (VisionOttica, 2 sensori), missioni della gente `anello_cassetto` (Arte Oro, 3) e `chiavi_furgone` (DIRAM, 4). Prova: `node strumenti/prove/antifurto.mjs attento|codice|carabinieri capone|arteoro|diram [cartella] [telefono]`.
+
 ## Crossodromo della gravina
 - **Dove:** sul fondo della gravina, a cavallo del viadotto (`app/mondo/pista-cross.js`). La radura e il sentiero sono veri, la pista e' inventata. `ASSE` = punti del giro, `SALTI` = [metri dalla partenza, forma], `FORME` = altezze dei salti. `preparaCross(T)` spiana il terreno prima di disegnare il paese; `disegnaCross` mette nastro, gomme, balle, striscioni e arco. Sta lontana apposta dal sentiero dell'antico santuario.
 - **Gioco:** `app/gioco/giochi/cross.js` (velocita', acrobazie, resistenza) e `cross-moto.js` (fisica della moto, corpo del pilota, avversari). Gli avversari sono soprannomi inventati. Si entra dal belvedere in fondo a Vico II Precipizio (`LUOGHI.belvedere`) e a fine gara si torna li'.
