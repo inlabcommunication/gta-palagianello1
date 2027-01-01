@@ -262,3 +262,14 @@ Firebase, solo piano gratuito (Spark): Authentication con Google + Cloud Firesto
 - **Centro scommesse** (`app/mondo/scommesse.js`, `app/gioco/giochi/scommesse.js`): schedina con quote e risultati, cavalli, slot. Solo soldi del gioco, squadre e cavalli inventati.
 - Prove della storia: `storia.mjs creata 0 30` (veloce, tutti i pezzi), `storia-gioca.mjs <capitolo>` (un giocatore automatico, dal vero; i capitoli si contano da 0).
 - **Rivali in gara** (`mezzi.js`): accanto ai muri guardano piu' vicino e rallentano, danno la fisica alle auto ferme che incontrano (senza, ci passavano dentro e poi si rompevano) e reggono gli urti (`telaio.tenace`).
+
+## Comandi, spiegazione, zoom, visita, accompagnare (gennaio 2027)
+- **Guida col dito**: il tasto GAS non c'e'. Levetta in avanti = si va, indietro = frena e poi retromarcia; tasti FRENA (ferma e basta), RETRO, DERAPA (`interfaccia/tocco.js`, conti in `gioco/giocatore.js guida`).
+- **Spiegazione** (`interfaccia/lezione.js`): la prima volta a piedi e la prima volta su un mezzo, un comando per volta con il cerchio giallo sul tasto; si va avanti facendolo o con «Avanti». Ricordata in `palagianello-lezioni`; si rivede da Comandi. Testi corti: dire cosa fare, non cosa manca.
+- **Zoom** (`interfaccia/zoom.js`, `camera.js V.LIMITI`): tasti + e −, due dita, rotella; la distanza scelta resta nelle opzioni (`lontano`).
+- **Visita il paese** (`gioco/visita.js`, modo `visita`): prima persona, si trascina, si tocca la strada o le frecce, elenco dei posti. Ferma missioni, salvataggi, ripresa e traffico in movimento (`G.visita?.attiva`).
+- **Niente piu' ospite nel menu**: «Gioca come ospite» compare solo con `globalThis.PROVA_OSPITE`, che `strumenti/browser.mjs` mette da solo nelle prove (con `vero: true` no). Stessa cosa per `PROVA_SENZA_LEZIONE`.
+- **In missione i passanti non si propongono** (`chiacchiere.js inMissione`), tranne quando la missione chiede di parlare con la gente (`regia.vuoleGente`) o aspetta con calma (`regia.libera`).
+- **`S.conMe(chi, luogo, {testo, parole})`**: per portare qualcuno da qualche parte. Viene dietro, sale su qualunque mezzo del giocatore (in due: uno davanti e uno dietro), se lo si lascia indietro la missione dice di tornare a prenderlo. `S.accompagna` resta per quando e' lui a fare strada a piedi. Mai far comparire la stessa persona gia' all'arrivo.
+- **`S.impila(casse, pila, {testo, posa})`**: casse da prendere in braccio una alla volta (`persona.porta`) e posare una sull'altra; la pila resta li' finche' ci si allontana. `S.raccogli` e' per le cose piccole che si mettono in tasca.
+- Prove: `lezione.mjs [cartella] [sdraiato]`, `visita.mjs [cartella] [telefono|pc]`, `con-me.mjs auto|lascia|casse|tre`, `pollici.mjs`.

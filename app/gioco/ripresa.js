@@ -20,7 +20,7 @@ export function sorveglia(G) {
   const S = {
     /** fotografa adesso; false se non e' il momento (menu, k.o., arresto) */
     ora() {
-      const s = G.stato; if (!s || G.missioni?.prova || G.menu?.ora === 'inizio') return false; const dentro = G.interni?.dentro, q = dentro && G.interni.porte?.[dentro];
+      const s = G.stato; if (!s || G.visita?.attiva || G.missioni?.prova || G.menu?.ora === 'inizio') return false; const dentro = G.interni?.dentro, q = dentro && G.interni.porte?.[dentro];
       if (G.menu?.ora || P.ko || !isFinite(P.pos.x) || dentro && !q) { if (salva && !detto) { const c = dove || (({ x, z, r }) => ({ x, z, r }))(posto(G, 'casa')); scriviOra(foto(c.x, c.z, c.r, false), false); } return false; } /* chi e' in un negozio ricomincia davanti alla porta */
       const p = P.auto ? P.auto.pos : q ? { x: q.x + Math.sin(q.r) * 1.2, z: q.z + Math.cos(q.r) * 1.2 } : P.pos, d = foto(p.x, p.z, P.auto ? P.auto.r : P.r, !!P.auto), k = JSON.stringify([d.x, d.z, s.soldi, s.missione, s.tappa]); dove = { x: d.x, z: d.z, r: d.r }; if (salva) scriviOra(d, true); if (k === ultima) return true; ultima = k; return scrive(CHIAVE, d) || (d.stato.album = [], scrive(CHIAVE, d));
     }, aggiorna(dt) { if ((t -= dt) > 0) return; t = 5; S.ora(); } };

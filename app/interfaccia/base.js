@@ -21,7 +21,7 @@ export function bollo(k, x, y, r, ic, colore = '#fff', fondo = '#14171b') { k.be
 const CARATTERI = [['Barlow C', 500, 'barlow-500'], ['Barlow C', 600, 'barlow-600'], ['Barlow C', 700, 'barlow-700'], ['Barlow C', 700, 'barlow-700-italic', 'italic'], ['Titoli', 400, 'titoli']]; let vestita = null;
 /** stile e caratteri, una volta sola */
 export function vesti() { if (vestita) return vestita; const s = document.createElement('style'); s.id = 'stile-gioco'; s.textContent = STILE; document.head.append(s); return vestita = Promise.allSettled(CARATTERI.map(async ([f, w, n, st]) => { const c = new FontFace(f, await suono(`caratteri/${n}.woff2`), { weight: String(w), style: st || 'normal' }); await c.load(); document.fonts.add(c); })); }
-export const OPZIONI = { qualita: '', musica: .6, effetti: .9, voci: 1, muto: false, sensibilita: 1, inverti: false, testi: 'normali' };
+export const OPZIONI = { qualita: '', musica: .6, effetti: .9, voci: 1, muto: false, sensibilita: 1, inverti: false, testi: 'normali', /** metri in piu' o in meno della telecamera (zoom.js) */ lontano: 0 };
 /** le due facce del pulsante dell'audio: quale si vede lo decide la classe 'muto' su #gui */ export const DUE_AUDIO = `<i class="a1">${icona('volume')}</i><i class="a0">${icona('volume_no')}</i>`;
 /** il punto di incontro dei moduli a schermo: G.interfaccia */
 export function interfaccia(G) {

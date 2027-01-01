@@ -21,7 +21,7 @@ Vuole: realismo, persone vere, movimenti alla GTA, guida libera, auto da rubare,
 3. **Interni dei negozi**: manderà foto dell'interno; quando arrivano, rifare `app/mondo/stanze-locali.js` (oggi le stanze sono più larghe delle facciate nuove).
 4. **Schermo nero** mentre si cammina, **retromarcia**, **telefono in gioco troppo piccolo**: corretti e consegnati in `e61a526`, aspettano la sua conferma su un telefono vero. Se lo schermo nero torna: texture compresse per la GPU e qualità di partenza più bassa sui telefoni (la causa era la memoria video dell'iPhone).
 
-Chiesto prima e ancora valido: storia con salvataggi vecchi che si aprono ancora; menù con crea personaggio, continua, "Gioca come ospite" (l'ospite è Nico, niente progressi permanenti), impostazioni, crediti; si salva solo dormendo alla Masseria Sacramento; 10 capitoli; attività ripetibili con puntata di 1 € finto; bisogni, abilità, relazioni; acquisto, garage, benzina, danni, riparazioni; tre livelli di qualità. Mai password in chiaro, mai finti accessi presentati come veri.
+Chiesto prima e ancora valido: storia con salvataggi vecchi che si aprono ancora; menù con crea personaggio, continua, "Visita il paese" (tipo Street View; l'ospite è stato tolto a gennaio 2027), impostazioni, crediti; si salva solo dormendo alla Masseria Sacramento; 10 capitoli; attività ripetibili con puntata di 1 € finto; bisogni, abilità, relazioni; acquisto, garage, benzina, danni, riparazioni; tre livelli di qualità. Mai password in chiaro, mai finti accessi presentati come veri.
 
 ## 4. Ripartire
 ```
