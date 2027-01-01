@@ -280,3 +280,10 @@ Niente piu' barre da fermare nel verde: i pezzi si trascinano dentro al paese, i
 - `altalena.js` (missione 18), `luci.js` (10), `motore.js` + `cofano.js` (14: batteria e pompa), `mobili.js` (28: libreria; 29: scaffali e insegna), `feste.js` (orecchiette, tempo della serenata, ballo: in `missioni-gente.js`). I bulloni di `giochi/ricambi.js` si stringono in tondo e a croce.
 - Quello che chi gioca monta resta: `memoria.luci`, `memoria.scaffale` ([[posto, merce]…], merce in `mondo/merce-mia.js`, disegnata anche dentro al negozio).
 - Ogni lavoro torna subito se `S.prova`. Prove: `altalena`, `luci`, `motore`, `mobili`, `feste` in `strumenti/prove` (attrezzi comuni in `lavori-comuni.mjs`; `G.missioni.lavoro(nome)` ne apre uno da solo). Un lavoro nuovo va aggiunto in `lavori/tutti.js`.
+
+## Crossodromo della gravina
+- **Dove:** sul fondo della gravina, a cavallo del viadotto (`app/mondo/pista-cross.js`). La radura e il sentiero sono veri, la pista e' inventata. `ASSE` = punti del giro, `SALTI` = [metri dalla partenza, forma], `FORME` = altezze dei salti. `preparaCross(T)` spiana il terreno prima di disegnare il paese; `disegnaCross` mette nastro, gomme, balle, striscioni e arco. Sta lontana apposta dal sentiero dell'antico santuario.
+- **Gioco:** `app/gioco/giochi/cross.js` (velocita', acrobazie, resistenza) e `cross-moto.js` (fisica della moto, corpo del pilota, avversari). Gli avversari sono soprannomi inventati. Si entra dal belvedere in fondo a Vico II Precipizio (`LUOGHI.belvedere`) e a fine gara si torna li'.
+- **Storia:** missione 9, al posto dell'inseguimento dei carabinieri. Poi e' rigiocabile quando si vuole.
+- **Moto:** `risorse/auto/cross.json`, si rifa' con `strumenti/blender/mezzi.sh cross`.
+- **Prova:** `node strumenti/prove/cross.mjs [velocita acrobazie resistenza] [--foto cartella] [--mano]`.

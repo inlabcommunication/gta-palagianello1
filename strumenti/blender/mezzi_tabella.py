@@ -312,4 +312,29 @@ def ape(nome):
     dor=lambda e:((e*.40,-.74,.7),)
     A=Atlante(1024,256,{'extra':(15,(.10,.105,.10),0,.6,.12),'bianco':(10,(.42,.27,.13),0,.8,.3),'arancio':(13,(.82,.21,.015),0,.42,.10),'pelle':(2,(.03,.03,.032),0,.6,.1)})
     finisci(nome,p,C,A,{'sterzo':((0,-.98,.45),np.array(Matrix.Rotation(-rk,3,'X'))),'ruota_a':(ca,),'ruota':(y(1),),'ruota_ps':(y(1),),'ruota_pd':(y(-1),),'porta_as':dor(1),'porta_ad':dor(-1),'volante':((0,-.72,.86),np.array(Matrix.Rotation(-rk,3,'X')))},dict(a=ca,p=b_,r=r,w=.09,car=round(2*xw,3),rake=17))
-DUE={'moto':moto,'vespa':vespa,'bicicletta':bicicletta,'ape':ape}
+DEST_CROSS={'bianco':'bianco','alluminio':'cerchio','oro':'pelle','acciaio':'scuro'}
+def salda(p,tol):
+    """cuce i vertici vicini (tol in metri per materiale) e butta i triangoli schiacciati: i modelli CAD hanno ogni faccia per conto suo"""
+    L=[]
+    for d,t in tol.items():
+        k=p.d==d
+        if not k.any(): continue
+        z=p.prendi(k); q=np.round(z.v/t).astype(np.int64)*8+0; q=np.concatenate([q],1); u,ix,inv=np.unique(q,axis=0,return_index=True,return_inverse=True); inv=inv.ravel(); n=np.bincount(inv); v=np.stack([np.bincount(inv,z.v[:,i])/n for i in range(3)],1); f=inv[z.f]; ok=(f[:,0]!=f[:,1])&(f[:,1]!=f[:,2])&(f[:,0]!=f[:,2]); _,pr=np.unique(np.sort(f,1),axis=0,return_index=True); un=np.zeros(len(f),bool); un[pr]=True; ok&=un
+        z.v=v; z.f=f; z=z.prendi(ok); z.nn=normali(z.v,z.f,38); L.append(z)
+    return unisci(L+[p.prendi(~np.isin(p.d,list(tol)))])
+def cross(nome):
+    """moto da cross senza marca: blu, sella alta, tassellate"""
+    C=dict(uid='703c',giro=-90,L=2.16,nome='Gravina 250',tipo='moto',rarita='non comune',tinte=['#1d4fb8','#c81e1e','#1f8a3b','#e07a10','#e9c40f'],massa=112,W=.38,lonttri=900,lontmin=.16,cuci=.012,guid=(0,.16,1.02),mani=[(.33,-.24,1.165),(-.33,-.24,1.165)],piedi=[(.15,.10,.42),(-.15,.10,.42)],vol=(0,-.25,1.15),fari=[(0,-.42,1.0)],stop=[(0,.93,.92)],scar=(.09,.70,.74),scatole=[{'c':[0,.62,0],'m':[.22,.42,.98]}])
+    C['pass']=(0,.52,1.0); p=base2(nome,C)
+    M=dict(color_4634441='vernice',color_2828838='gomma',color_15277357='cerchio',color_16448250='bianco',color_0='scuro',color_2829873='plastica',color_10988977='alluminio',color_12561038='oro',color_6383466='acciaio',color_14077624='alluminio'); p=regole(p,[(DEST_CROSS.get(d,d),'corpo',dict(ma='^'+m+'$')) for m,d in M.items()])
+    n=p.cp.max()+1; q=p.v[p.f]; lo=np.full((n,3),1e9); hi=-lo
+    for k in range(3): np.minimum.at(lo,p.cp,q[:,k]); np.maximum.at(hi,p.cp,q[:,k])
+    e=(lo+hi)/2; ma=np.array(p.nma)[p.ma]; go=[ (c,np.where(p.cp==c)[0].size) for c in np.unique(p.cp[ma=='color_2828838'])]; gr=sorted([c for c,_ in go],key=lambda c:-np.ptp([lo[c],hi[c]],axis=0)[1])[:2]; av,di=sorted(gr,key=lambda c:e[c][1]); ca,cb=e[av].copy(),e[di].copy(); ra,rb=(hi[av]-lo[av])[2]/2,(hi[di]-lo[di])[2]/2; ca[0]=cb[0]=0
+    sterza=e[:,1]<-(2.1-.57*(e[:,2]/.3557-.85)-.42)*.3557
+    for c,r,nd in((ca,ra,'ruota_a'),(cb,rb,'ruota_p')):
+        d=np.hypot(e[:,1]-c[1],e[:,2]-c[2]); g=np.maximum(np.hypot(np.maximum(abs(lo[:,1]-c[1]),abs(hi[:,1]-c[1])),0),np.maximum(abs(lo[:,2]-c[2]),abs(hi[:,2]-c[2]))); gir=(g<r*1.03)&((d<.02)|((d<r*.9)&((hi-lo).max(1)<.03))); p=cambia(p,gir[p.cp],nd=nd)
+    p=cambia(p,sterza[p.cp]&(p.nd=='corpo'),nd='sterzo'); z0=min(ca[2]-ra,cb[2]-rb); p.v=p.v.copy(); p.v[:,2]-=z0; ca[2]-=z0; cb[2]-=z0; rk=math.atan(.57); can=np.array([0,-.36,.95-z0])
+    p=salda(p,dict(pelle=.006,scuro=.003,gomma=.002,cerchio=.0035,plastica=.0035,vernice=.0015,bianco=.0015))
+    for d,n in(('pelle',1500),('scuro',3200),('gomma',5200),('cerchio',7000),('plastica',3600),('vernice',4200)): k=p.d==d; print('saldati',d,k.sum()); p=semplifica(p,k,min(1,n/max(1,k.sum())),40)
+    A=Atlante(1024,256,{'pelle':(2,(.50,.30,.07),.9,.3,.04)}); print('ruote',ca,cb,ra,rb); finisci(nome,p,C,A,{'sterzo':(can,np.array(Matrix.Rotation(-rk,3,'X'))),'ruota_a':(ca,),'ruota_p':(cb,)},dict(a=ca,p=cb,r=rb,w=.1,rake=math.degrees(rk)))
+DUE={'moto':moto,'cross':cross,'vespa':vespa,'bicicletta':bicicletta,'ape':ape}

@@ -6,7 +6,7 @@ const cl = THREE.MathUtils.clamp, CEM = [1.02, 1, .95], CEM2 = [.86, .84, .8], F
 const lunghezze = p => { const s = [0]; for (let i = 1; i < p.length; i++) s.push(s[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); return s; };
 const vicinoA = (P, s, x, z) => { let m = 1e9, r = null; for (let i = 1; i < P.length; i++) { const [ax, az] = P[i - 1], [bx, bz] = P[i], L = s[i] - s[i - 1] || 1e-6, t = cl(((x - ax) * (bx - ax) + (z - az) * (bz - az)) / L / L, 0, 1), X = ax + (bx - ax) * t, Z = az + (bz - az) * t, d = Math.hypot(X - x, Z - z); if (d < m) { m = d; r = { d, s: s[i - 1] + L * t, t }; } } return r; };
 /** abbassa o alza il terreno sotto una linea: quote y(s), piano fino a 'piatto' metri dal centro, poi raccorda fino a 'fine' */
-function modella(T, P, y, piatto, fine) {
+export function modella(T, P, y, piatto, fine) {
   const s = lunghezze(P), x0 = Math.min(...P.map(p => p[0])) - fine, x1 = Math.max(...P.map(p => p[0])) + fine, z0 = Math.min(...P.map(p => p[1])) - fine, z1 = Math.max(...P.map(p => p[1])) + fine;
   for (let j = Math.max(0, Math.floor((z0 - T.Z0) / T.S)); j <= Math.min(T.NZ - 1, (z1 - T.Z0) / T.S); j++) for (let i = Math.max(0, Math.floor((x0 - T.X0) / T.S)); i <= Math.min(T.NX - 1, (x1 - T.X0) / T.S); i++) { const q = vicinoA(P, s, T.X0 + i * T.S, T.Z0 + j * T.S); if (!q || q.d >= fine) continue; const w = q.d <= piatto ? 1 : 1 - liscio((q.d - piatto) / (fine - piatto)), n = j * T.NX + i; T.H[n] += (y(q.s) - T.H[n]) * w; }
 }
