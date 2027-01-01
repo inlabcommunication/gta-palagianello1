@@ -281,6 +281,11 @@ Niente piu' barre da fermare nel verde: i pezzi si trascinano dentro al paese, i
 - Quello che chi gioca monta resta: `memoria.luci`, `memoria.scaffale` ([[posto, merce]…], merce in `mondo/merce-mia.js`, disegnata anche dentro al negozio).
 - Ogni lavoro torna subito se `S.prova`. Prove: `altalena`, `luci`, `motore`, `mobili`, `feste` in `strumenti/prove` (attrezzi comuni in `lavori-comuni.mjs`; `G.missioni.lavoro(nome)` ne apre uno da solo). Un lavoro nuovo va aggiunto in `lavori/tutti.js`.
 
+## Paintball al campo sportivo
+
+`app/gioco/giochi/paintball.js` (partita) e `paintball-campo.js` (gonfiabili, rete, bandiere, palline, macchie, maschera, marcatore). Il campo si monta quando si gioca e si smonta dopo: i solidi stanno nel pezzo `paint`. Tre modi: bandiera (a 2), difesa (90 s), tutti contro tutti (a 7). Si mira con `mira.js` (`raffica: true` = tenendo premuto). Chi gioca col computer va di riparo in riparo, si sporge, spara a raffiche corte; chi porta la bandiera torna a casa, i difensori inseguono. Chi è colpito alza le mani e riparte dalla base. `ctx.squadre`, `ctx.missione` (più facile), `ctx.auto` e `ctx.imbranato` (prove).
+Missione 17 «Pittura fresca» (al posto del ladro): banca → Carabinieri → campo → chi perde paga le pizze. Poi si rigioca dal campo sportivo. Prove: `strumenti/prove/paintball.mjs`, `paintball-missione.mjs`.
+
 ## Antifurto: «ho dimenticato una cosa in negozio»
 
 `app/gioco/lavori/antifurto.js`: il titolare dà le chiavi, il negozio è chiuso e l'antifurto inserito. `G.interni.entra(id, { chiuso: true })` apre la stanza di notte: nessuno dentro, luci spente, niente inviti; la torcia è il faretto della stanza (`G.interni.lampade()`). La strada dalla porta alla cosa da prendere si calcola sui mobili veri, e i sensori si mettono lungo quella strada: funziona in qualunque stanza. Il sensore vede solo chi si muove. Se scatta: 30 secondi per digitare il codice alla porta (il titolare lo dice al telefono, prima sbagliato); oltre, arrivano un carabiniere e la vicina e si spiega. Mai un furto: le chiavi le dà il titolare.

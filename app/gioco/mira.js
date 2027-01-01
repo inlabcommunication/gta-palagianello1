@@ -14,7 +14,7 @@ export function lancia() {
   add(cil(.030, .030, .16), n, 0, 0, -.02); add(cil(.036, .036, .03), o, 0, 0, .07); add(cil(.026, .034, .24), r, 0, 0, .20); add(cil(.040, .030, .07), n, 0, 0, .345); add(cil(.030, .034, .05), o, 0, 0, -.12); add(new THREE.BoxGeometry(.03, .10, .035), n, 0, -.075, .02); const q = add(new THREE.TorusGeometry(.038, .006, 8, 18, Math.PI).rotateY(Math.PI / 2), o, 0, .012, .05); q.rotation.x = .3; g.userData = { bocca: .39, avanti: .21, presa: -.07 }; return g;
 }
 /**
- * comincia a mirare. o: { arma: Group, tipo: 'spalla' | 'fianco', cadenza: secondi fra un colpo e l'altro (0 = getto continuo), spara(bocca, verso, dt), icona: testo del pulsante, tiene(): false quando non si puo' mirare }
+ * comincia a mirare. o: { arma: Group, tipo: 'spalla' | 'fianco', cadenza: secondi fra un colpo e l'altro (0 = getto continuo), spara(bocca, verso, dt), icona: testo del pulsante, tiene(): false quando non si puo' mirare, raffica: true = a tenere premuto spara di continuo }
  * torna { via(), bocca, verso, punto, attiva }
  */
 export function creaMira(G, o) {
@@ -35,7 +35,7 @@ export function creaMira(G, o) {
     bocca, verso, punto, get attiva() { return su; }, /** solo per le prove: guarda un punto e spara */ prova: null,
     aggiorna(dt) {
       const vuole = puo(); if (vuole !== su) { su = vuole; P.armato = su; P.guardia = su; P.persona.guardia = false; P.bersaglio = su ? lontano : null; K.mira = su ? (spalla ? 1 : .6) : 0; croce.style.display = su ? '' : 'none'; if (!su) o.lascia?.(); } if (!su) return; if (R.prova) { const q = R.prova(); if (q) { const dx = q.x - K.cam.position.x, dz = q.z - K.cam.position.z; K.yaw = Math.atan2(dx, dz); K.pitch = Math.atan2(K.cam.position.y - q.y, Math.hypot(dx, dz)); } }
-      mira(); lontano.pos.copy(P.pos).addScaledVector(D.set(Math.sin(K.yaw), 0, Math.cos(K.yaw)), 30); P.guardia = true; t -= dt; const dita = o.cadenza ? C.colpo('pugno') : C.tenuto('pugno'), tiro = dita || R.prova?.fuoco; if (tiro && t <= 0 && peso > .8) { t = o.cadenza || 0; if (o.cadenza) colpo = 1; o.spara(bocca, verso, dt); } else if (!o.cadenza) o.lascia?.();
+      mira(); lontano.pos.copy(P.pos).addScaledVector(D.set(Math.sin(K.yaw), 0, Math.cos(K.yaw)), 30); P.guardia = true; t -= dt; const dita = o.cadenza && !o.raffica ? C.colpo('pugno') : C.tenuto('pugno'), tiro = dita || R.prova?.fuoco; if (tiro && t <= 0 && peso > .8) { t = o.cadenza || 0; if (o.cadenza) colpo = 1; o.spara(bocca, verso, dt); } else if (!o.cadenza) o.lascia?.();
     },
     via() { if (morto) return; morto = true; P.persona.arma = null; P.armato = P.guardia = false; P.bersaglio = null; K.mira = 0; arma.removeFromParent(); arma.traverse(n => { if (n.isMesh) { n.geometry.dispose(); n.material.dispose(); } }); croce.remove(); o.lascia?.(); }
   }; return R;
