@@ -297,3 +297,10 @@ Dove: missione 12 (VisionOttica, 2 sensori), missioni della gente `anello_casset
 - **Storia:** missione 9, al posto dell'inseguimento dei carabinieri. Poi e' rigiocabile quando si vuole.
 - **Moto:** `risorse/auto/cross.json`, si rifa' con `strumenti/blender/mezzi.sh cross`.
 - **Prova:** `node strumenti/prove/cross.mjs [velocita acrobazie resistenza] [--foto cartella] [--mano]`.
+
+## Il locale tuo (missioni 29 e 30)
+- `app/gioco/locale.js`: menù e prezzi, personale, arredi, colori, ampliamento, incasso di una giornata (`incassoGiorno`, usato da `conti.js`). `app/mondo/locale-mio.js`: la stanza in tre misure (4, 6, 10 tavoli), muri, pavimenti, tavoli, arredi e chi si può assumere (`CHI`, nomi inventati).
+- `app/gioco/lavori/servizio.js`: il servizio ai tavoli. La gente entra dalla porta, si siede, ordina; si prepara al banco o in cucina, si porta col vassoio (tre cose), si sparecchia. Chi aspetta troppo se ne va; chi corre addosso a qualcuno rovescia tutto. Barista, cuoco e cameriere assunti fanno la loro parte da soli.
+- `app/gioco/stradine.js`: le strade a caselle dentro uno spazio piccolo (le usano il paintball e il servizio).
+- Missione 29: si sceglie il mestiere (il bar è il primo), si scrive il nome, si compra il locale (250 €, quello che manca va sul mutuo), permesso, insegna a mano, colori. Missione 30: prima serata vera e prima persona assunta. Chi aveva già un'attività di un altro tipo può trasformarla dal banco.
+- Prove: `node strumenti/prove/locale.mjs [0|1|2] [solo|staff|pigro] [cartella] [telefono]`, `node strumenti/prove/locale-missione.mjs [cartella]`.
