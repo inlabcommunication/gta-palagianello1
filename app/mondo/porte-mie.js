@@ -1,4 +1,4 @@
-// La porta del locale che diventa del giocatore: prima VENDESI, dal capitolo 29 l'insegna col nome dell'attivita' e, salendo di livello, le piante e la lavagna. (La casa ha la sua facciata: vedi casa-mia.js.)
+// La porta del locale che diventa del giocatore: prima VENDESI, dal capitolo 31 l'insegna col nome dell'attivita' e, salendo di livello, le piante e la lavagna. (La casa ha la sua facciata: vedi casa-mia.js.)
 import * as THREE from 'three'; import { caratteriInsegne } from './stanze-locali.js'; import { tela, riga } from './porte-masseria.js';
 const SANS = '"Insegna M",Inter,system-ui,sans-serif', PI = Math.PI; export const TINTE = { locale: ['#8f3526', '#fff3df'], sapori: ['#a8442c', '#fff3df'], studio: ['#2b6a94', '#f2f8fc'], officina: ['#c9731f', '#fff6ea'] };
 export async function porteMie(G, bottega) {

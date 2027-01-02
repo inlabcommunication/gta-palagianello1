@@ -1,5 +1,5 @@
 // Prova della storia: tutti i capitoli in modo accelerato (teletrasporto, dialoghi saltati), da ospite e col personaggio creato, piu un salvataggio vecchio; «paese» = come creata, ma la casa si compra in paese invece di costruirla in Via Mottola.
-// node strumenti/prove/storia.mjs [ospite|creata|amici|vecchio|paese|tutto] [capitolo iniziale 0..29] [capitolo finale]
+// node strumenti/prove/storia.mjs [ospite|creata|amici|vecchio|paese|tutto] [capitolo iniziale 0..31] [capitolo finale]
 import { pagina } from './pagina.mjs'; const [, , che = 'tutto', da = '0', a = '30'] = process.argv, giri = che === 'tutto' ? ['ospite', 'creata', 'amici', 'vecchio', 'paese'] : [che]; let male = 0;
 const p = await pagina('strumenti/prove/storia-pagina.js', { w: 320, h: 180, attesa: 115000 }), P = p.P; P.on('console', m => { if (m.type() === 'error' || /^(storia|modulo|sbloccato)/.test(m.text())) console.log('avviso', m.text().slice(0, 300)); });
 const vecchio = { soldi: 73, energia: 60, ora: 1010, giorno: 6, missione: 4, amica: 'Luca', nome: 'Marta', look: { sesso: 'd' }, relazioni: { Antonio: 40, Luca: 30 }, xp: { cucina: 20 }, auto: [{ x: 656, z: 2246, r: 0, mia: true, t: 0x0d3f8f }], tintaMia: 0x0d3f8f, carburante: 60, danni: 10, album: [], messaggi: [] };

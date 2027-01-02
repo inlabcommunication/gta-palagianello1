@@ -1,8 +1,8 @@
-// La prima parte della storia: trenta missioni, scritte come una sceneggiatura che si legge dall'alto in basso. Qui le prime dieci (si conosce la gente e il paese); le altre venti stanno in capitoli-vita.js.
+// La prima parte della storia: trentadue missioni, scritte come una sceneggiatura che si legge dall'alto in basso. Qui le prime dieci (si conosce la gente e il paese); poi «Al fuoco!» (emergenze.js); le altre ventuno stanno in capitoli-vita.js.
 // Ogni capitolo ha delle tappe; ogni tappa e' un punto di controllo (si salva e si riprova da li), quindi deve poter ricominciare da sola.
 // S e' la regia (regia.js). S.di(a, b): a = giochi il tuo personaggio e Nico ti guida; b = giochi Nico e con te c'e' Vito, appena arrivato in paese.
 // 'amico' = Nico oppure Vito. 'io' = chi gioca. {o|a} = maschile o femminile secondo chi gioca.
-import { luci } from './lavori/luci.js'; import { calore, gesso, inMacchina, insegnaPizze } from './gesso.js'; import { PACCHETTO } from './debito.js'; import { Vector3 } from 'three'; import { posto, puntoLibero, strada } from './luoghi.js'; import * as Spiega from './spiega.js'; import { autoNico, autoBlu, speciale, lei, presso, cerchio, davanti } from './compagnia.js'; import { ASPETTO } from './attore.js'; import { coppia } from './padel-persone.js'; import { VITA } from './capitoli-vita.js'; import { lascia, pieno } from './missioni-gente.js';
+import { luci } from './lavori/luci.js'; import { calore, gesso, inMacchina, insegnaPizze } from './gesso.js'; import { PACCHETTO } from './debito.js'; import { Vector3 } from 'three'; import { posto, puntoLibero, strada } from './luoghi.js'; import * as Spiega from './spiega.js'; import { autoNico, autoBlu, speciale, lei, presso, cerchio, davanti } from './compagnia.js'; import { ASPETTO } from './attore.js'; import { coppia } from './padel-persone.js'; import { VITA } from './capitoli-vita.js'; import { lascia, pieno } from './missioni-gente.js'; import { POMPIERI } from './emergenze.js';
 /** chi c'e' dietro al banco: i nomi si cambiano solo qui */ export const PIZZE_A_CASA = 'Mloon', CIRCOLO = 'Peppino', COMMESSA = 'Mariagrazia';
 /** i quattro della foto del 1962: il nonno (detto il Lampo), zio Cataldo, Mest’Antonio e nonna Rachele. Erano una squadra di ciclisti: ogni tanto se ne trova uno */
 const VECCHI = { cataldo: ['Zio Cataldo', 'uomo04'], mastro: ['Mest’Antonio', 'uomo01'], nunzia: ['Nonna Rachele', 'rachele'] }, vecchio = (S, k, l, o = {}) => S.persona(VECCHI[k][0], l, { modello: VECCHI[k][1], ...o });
@@ -296,7 +296,9 @@ export const CAPITOLI = [
         await S.parla([['Chef Enrico', 'C’è tutto il paese! Brindiamo: ormai sei un{o|a} di noi.'], [q, S.G.stato.amica ? 'E quest{o|a} balla con me, sia chiaro.' : 'E adesso tutti a ballare!'], ['Nico', 'Sei arrivat{o|a} con una valigia e una foto. Adesso conosci tutti e tutti i posti. Però si comincia da qui: un lavoro vero, qualcuno accanto, un giorno una casa… Un passo alla volta.']]); giu();
         if (!S.prova) { S.P.persona.fai('balla_1', { ciclo: true, fade: .3 }); await S.pausa(6); S.P.persona.smetti(.3); } S.G.vita?.effetti?.({ divertimento: 100, socialita: 100 });
       }]
-  }, ...VITA];
+  },
+  // ------------------------------------------------------------------ 11
+  POMPIERI, ...VITA];
 
 /** chi rimette a posto la vecchia Stoccarda insieme a Gianmarco: due amici di Palagiano. Nomi, mestieri e battute si cambiano solo qui */
 export const SQUADRA = [

@@ -1,4 +1,4 @@
-// La stanza in affitto sopra il Mixò: un letto in paese, per non rifare ogni sera la strada fino alla Masseria. Arriva al capitolo 11, costa pochi euro al giorno (li prende conti.js) e finisce quando si compra casa.
+// La stanza in affitto sopra il Mixò: un letto in paese, per non rifare ogni sera la strada fino alla Masseria. Arriva al capitolo 12, costa pochi euro al giorno (li prende conti.js) e finisce quando si compra casa.
 import * as THREE from 'three'; import { alBuio, euro, parla, scegli } from './aiuti.js'; import { posto } from './luoghi.js'; import { inviti } from './inviti.js'; import { porteAperte } from '../mondo/porte-aperte.js'; import { caratteriInsegne } from '../mondo/stanze-locali.js'; import { riga, tela } from '../mondo/porte-masseria.js';
 export async function creaAffitto(G) {
   const L = G.citta.locali?.mixo2; if (!L) return null; const s = () => G.stato, ho = () => !!s().affitto && !s().memoria?.casa_mia, q = posto(G, 'stanza'), D = q.porta, y = G.T.altezza(q.x, q.z), via = []; await caratteriInsegne();

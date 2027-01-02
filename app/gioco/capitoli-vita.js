@@ -1,6 +1,6 @@
 // Le missioni dalla 11 alla 30: la vita vera. Residenza, lavoro, amore, imprevisti; e solo dalla 25 in poi la popolarita', la casa, il mutuo e l'attivita' propria.
 // Stesse regole di capitoli.js: ogni tappa deve poter ricominciare da sola. Le persone inventate hanno un ruolo, non un cognome: i negozi veri non hanno titolari inventati.
-import { libreria, scaffali, insegna } from './lavori/mobili.js'; import { cambiaBatteria, pompaAcqua } from './lavori/motore.js'; import { antifurto } from './lavori/antifurto.js'; import { altalena } from './lavori/altalena.js'; import { posto, puntoLibero } from './luoghi.js'; import { autoNico, speciale, lei, oa, davanti, gesto, giro, cerchio, sentiero, autoBlu } from './compagnia.js'; import { MESTIERI, CASA } from './conti.js'; import { chiediNome, nuovoLocale } from './locale.js'; /** i tre mazzi della fioraia, nell'ordine in cui li propone */ const MAZZI = ['girasoli', 'rose', 'fiori']; import { testo } from './aiuti.js';
+import { CINGHIALI } from './emergenze.js'; import { libreria, scaffali, insegna } from './lavori/mobili.js'; import { cambiaBatteria, pompaAcqua } from './lavori/motore.js'; import { antifurto } from './lavori/antifurto.js'; import { altalena } from './lavori/altalena.js'; import { posto, puntoLibero } from './luoghi.js'; import { autoNico, speciale, lei, oa, davanti, gesto, giro, cerchio, sentiero, autoBlu } from './compagnia.js'; import { MESTIERI, CASA } from './conti.js'; import { chiediNome, nuovoLocale } from './locale.js'; /** i tre mazzi della fioraia, nell'ordine in cui li propone */ const MAZZI = ['girasoli', 'rose', 'fiori']; import { testo } from './aiuti.js';
 /** aspetto delle comparse */
 /** nel cortile della Masseria, col muso verso il cancello: il parcheggio e' a 250 metri */ const CORTILE = { x: 631, z: 2239, r: Math.PI };
 const CAST = { 'L’impiegata': 'donna07', 'Il vigile': 'uomo08', 'La fioraia': 'donna08', 'La signora Carmela': 'donna01', 'Il ladro': 'uomo09', Maresciallo: 'ruolo-carabiniere', 'Nonna Rachele': 'rachele', 'Zio Cataldo': 'uomo04', 'Il finto tecnico': 'uomo11', 'Il suo compare': 'uomo12', 'La mamma': 'donna11', 'Il papà': 'uomo07', 'La dottoressa': 'donna08', 'L’agente immobiliare': 'donna03', 'La direttrice': 'donna01', 'Il notaio': 'uomo05', 'Il proprietario': 'uomo01', 'Zio Ciccillo': 'uomo10', 'Il commesso': 'uomo03', 'La commessa': 'donna10', 'Il signore in panne': 'uomo05', 'Prima cliente': 'donna05', 'Una forestiera': 'donna04', 'Il fornitore': 'uomo07', 'Mastro Michele': 'operaio', Piccolo: 'bimbo01', Bimba: 'bimba01' };
@@ -24,7 +24,7 @@ async function aPiedi(S, K) {
   let h = null; S.obiettivo('Cerca la casa che vuoi comprare: vai davanti alla porta'); S.aiuto('Ogni casa del paese si può comprare: mettiti davanti alla porta e premi «Voglio questa casa». Negozi e uffici no.', 9); const via = S.tieni(K.aPiedi(q => { h = q; })); try { await S.finche(() => !!h, { risolvi: () => { h = K.elenco()[37]; } }); } finally { via(); } return h;
 }
 export const VITA = [
-  // ------------------------------------------------------------------ 11
+  // ------------------------------------------------------------------ 12
   {
     titolo: 'Residenza a Palagianello', premio: 25, sotto: 'Un letto in paese e una marca da bollo', chiama: ['amico', S => ['Oh, sono settimane che stai qui e per il Comune non esisti! Bisogna fare la residenza.', 'Ti aspetto davanti al Comune. Porta pazienza: ci sarà da correre.']],
     tappe: [
@@ -46,7 +46,7 @@ export const VITA = [
         await S.parla([['Il vigile', 'Ah, eccol{o|a}! Stavo per scrivere «assente». Letto ce n’è uno, spazzolino pure. Chi cucina?'], ['io', 'Sotto c’è il bar. E la domenica c’è Enrico, alla Masseria.'], ['Il vigile', 'Allora mangia meglio di me. Benvenut{o|a} in paese, stavolta per davvero.', 'stretta_mano']]); S.mem.residenza = true; nota(S, 'Residente a Palagianello', 'Da oggi non sei più di passaggio.', 'casa');
       }]
   },
-  // ------------------------------------------------------------------ 12
+  // ------------------------------------------------------------------ 13
   {
     titolo: 'Il primo contratto', premio: 45, sotto: 'Locandine che spariscono e un microfono che scotta', chiama: ['amico', S => ['Adesso che hai la residenza si può fare una cosa seria: un contratto!', 'Prima però c’è da portare a casa un lavoro. Ci vediamo da InLab.']],
     tappe: [
@@ -67,7 +67,7 @@ export const VITA = [
         await S.parla([['amico', v > 2 ? 'Tre su tre! Il cliente ha chiesto da quale televisione arrivi.' : v > 0 ? 'Il cliente ha riso. Non so se con te o di te, ma ha riso.' : 'È andata malissimo. Però nessuno se n’è andato: è già un successo.'], ['amico', 'E questo è per te.'], ['io', 'Un contratto? Col mio nome scritto giusto?'], ['amico', 'Tre mesi, poi si vede. Non diventi ricc{o|a}, ma da oggi lo puoi dimostrare che lavori.', 'stretta_mano']]); giu(); S.mem.contratto = true; S.relazione('Nico', 8); nota(S, 'Il tuo primo contratto', 'Il premio di questa missione è la tua prima busta paga.', 'soldi');
       }]
   },
-  // ------------------------------------------------------------------ 13
+  // ------------------------------------------------------------------ 14
   {
     titolo: 'Il primo appuntamento', premio: 30, sotto: 'Un mazzo di fiori e due passi', chiama: ['amico', S => [S.G.stato.amica ? `Senti un po’: quel giro al castello con ${S.G.stato.amica} lo fai o no?` : 'Senti un po’: lavori, corri, aiuti tutti. E la sera? Sempre da sol{o|a}?', 'Vieni in piazza, che organizziamo.']],
     tappe: [
@@ -88,7 +88,7 @@ export const VITA = [
         await S.parla([[n, 'Guarda. Il sole scende dietro la gravina e il paese diventa tutto d’oro.'], ['io', 'Ci sto facendo l’abitudine. Alla compagnia, dico.'], [n, 'Allora non perderla.', 'abbraccia']]); S.relazione(n, 18); S.mem.insieme = true; S.G.vita?.effetti?.({ divertimento: 30, socialita: 40 });
       }]
   },
-  // ------------------------------------------------------------------ 14
+  // ------------------------------------------------------------------ 15
   {
     titolo: 'La spesa che non ti aspetti', premio: 25, sotto: 'L’auto si ferma, i soldi volano', chiama: ['Gianmarco', S => ['Ciao, sono Gianmarco. Ho visto la tua auto blu parcheggiata: sotto c’è un lago d’olio!', 'Non metterla in moto. Passa da DIRAM, che ne parliamo.']],
     tappe: [
@@ -107,7 +107,7 @@ export const VITA = [
         const b = S.G.veicoli.tutti.find(w => w.prima && !w.morta); if (b) { b.danni = 0; if (b.telaio) b.telaio.danni = 0; } await S.parla([['Gianmarco', 'La tua auto è di nuovo a posto. E la batteria?'], ['io', 'Partita al primo colpo.'], ['Gianmarco', 'Un consiglio, gratis: ogni volta che guadagni, metti via qualcosa. Le spese non bussano, sfondano la porta.']]); S.relazione('Gianmarco', 12);
       }]
   },
-  // ------------------------------------------------------------------ 15
+  // ------------------------------------------------------------------ 16
   {
     titolo: 'Doppio turno', premio: 45, sotto: 'Dall’alba al bancone, dal bancone ai tavoli', chiama: ['Angelo', S => ['Ciao, sono Angelo, di Sublime. Domani ho trenta torte e una persona in meno.', 'Si comincia alle sei del mattino. Ce la fai?']],
     tappe: [
@@ -132,7 +132,9 @@ export const VITA = [
         const n = speciale(S), e = await S.persona('Chef Enrico', 'masseria', { lato: .95 }), p = await S.persona(n, 'masseria', { lato: -1.8 }); await S.incontra(p, { testo: `Fuori c’è ${n} che ti aspetta` }); await S.parla([[n, 'Diciotto ore in piedi. Ti ho portato un panino, e non accetto discussioni.'], ['io', 'Non ho neanche la forza di discutere.'], [e.nome, 'Per oggi hai fatto per tre. Questi te li sei sudati.'], [n, 'Lo so perché lo fai. Però ricordati di vivere, ogni tanto.']]); S.relazione(n, 8); S.relazione('Chef Enrico', 8); S.G.vita?.effetti?.({ energia: -20, fame: 40 }); S.aiuto('Sei stanc{o|a}: la tua stanza è qui a due passi. Vai a dormire, così salvi anche la partita.', 7);
       }]
   },
-  // ------------------------------------------------------------------ 16
+  // ------------------------------------------------------------------ 17
+  CINGHIALI,
+  // ------------------------------------------------------------------ 18
   {
     titolo: 'La schedina', premio: 20, sotto: 'Il sistema infallibile di Mimmo', chiama: ['Mimmo', S => ['Oh, sono Mimmo! Ho trovato il sistema. Infallibile, te lo giuro.', 'Vieni al centro scommesse, ma non dirlo a nessuno: poi si abbassano le quote.']],
     tappe: [
@@ -153,7 +155,7 @@ export const VITA = [
         const m = await S.persona('Mimmo', 'supermercato', { lato: 1.7 }); if (m.distanza() > 9) await S.incontra(m, { testo: 'Torna da Mimmo al supermercato' }); await S.parla([['Mimmo', 'Adesso la bolletta. Mi accompagni? Se ci vado da solo, mi fermo al Centro Scommesse.']]);
         await S.conMe('Mimmo', 'tabacchi', { testo: 'Accompagna Mimmo a pagare la bolletta', parole: [['Mimmo', 'Mia moglie pensa che l’ho pagata una settimana fa.'], ['io', 'E tu che le hai detto?'], ['Mimmo', 'Che le candele fanno atmosfera.']] }); await S.parla([['Mimmo', 'Pagata! La luce resta accesa e mia moglie non sa niente.'], ['io', 'Glielo dici tu, stasera. Fidati.'], ['Mimmo', '…Hai ragione. Però il derby lo guardiamo insieme, senza schedina.']]); S.relazione('Mimmo', 14); S.mem.mimmo = true; S.aiuto('Al Centro Scommesse si gioca solo per divertimento: alla lunga vince sempre il banco.', 7); }]
   },
-  // ------------------------------------------------------------------ 17
+  // ------------------------------------------------------------------ 19
   {
     titolo: 'Pittura fresca', premio: 40, sotto: 'Quattro contro tre, a palline di vernice', chiama: ['amico', S => ['Mi accompagni in banca? Devo versare un assegno e da solo mi annoio.', 'Ti aspetto lì davanti.']],
     tappe: [
@@ -173,7 +175,7 @@ export const VITA = [
         await S.parla([...(v ? [['Matteo', 'Va bene, va bene. Le pizze le paghiamo noi. Ma con la legge in squadra non vale.'], ['Maresciallo', 'Ho preso Antonio tre volte. Domani il caffè lo voglio ristretto.']] : [['Matteo', 'Io la mia la voglio con la bufala, grazie.'], ['Maresciallo', 'Questa sconfitta non finisce a verbale. Intesi?']]), ['amico', 'Hai vernice pure nelle orecchie. Comunque: bella giornata.'], ['io', 'Il campo resta montato?'], ['Matteo', 'Quando vuoi. Noi ci siamo sempre.']]); S.relazione('Matteo', 10); S.G.vita?.effetti?.({ divertimento: 25, socialita: 20 });
       }]
   },
-  // ------------------------------------------------------------------ 18
+  // ------------------------------------------------------------------ 20
   {
     titolo: 'Una mano al paese', premio: 35, sotto: 'Cinque rigori per un’altalena', chiama: ['Teresa', S => ['Ciao, sono Teresa. Al parco giochi si è rotta l’altalena e i bambini non ci vanno più.', 'Nessuno fa niente. Tu che ti dai da fare, passi a vedere?']],
     tappe: [
@@ -193,7 +195,7 @@ export const VITA = [
         const t = await S.persona('Teresa', 'parco', { lato: 1.8 }), b = await chi(S, 'Bimba', 'parco', 4); S.congeda('Piccolo'); /* il piccolo e' gia' sull'altalena (mondo/altalena.js) */ b.fai('esulta', { ciclo: true, fade: .3 }); await S.incontra(t, { testo: 'Chiama Teresa: è pronta', invito: 'Fai vedere l’altalena' }); await S.parla([['Piccolo', 'Vola! Vola altissimo!'], ['Bimba', `È ${(S.mem.altalena || 'Rossa').toLowerCase()}! Come la volevo io!`], ['Teresa', 'Guardali. Un pomeriggio, e il parco è di nuovo loro.']]); S.mem.parco = true; S.relazione('Teresa', 15, { numero: true }); S.G.vita?.effetti?.({ divertimento: 20, socialita: 25 });
       }]
   },
-  // ------------------------------------------------------------------ 19
+  // ------------------------------------------------------------------ 21
   {
     titolo: 'Il furbo di passaggio', premio: 45, sotto: 'Chi ha fatto firmare nonna Rachele?', chiama: ['Nonna Rachele', S => ['Pronto? Sono nonna Rachele. È venuto un signore elegante, ha detto che era del gas…', 'Mi ha fatto firmare una carta e si è preso centoventi euro. Puoi venire?']],
     tappe: [
@@ -213,7 +215,7 @@ export const VITA = [
         await S.parla([['Nonna Rachele', 'Centoventi, tutti! Tu sei un angelo con le scarpe sporche.'], ['io', 'La prossima volta non apra a nessuno: mi chiami prima.'], ['Nonna Rachele', 'Ti chiamo, ti chiamo. Intanto prendi le orecchiette: un chilo, non si discute.', 'abbraccia']]); S.mem.truffa = true; S.relazione('Nonna Rachele', 18); S.G.vita?.effetti?.({ fame: 40 });
       }]
   },
-  // ------------------------------------------------------------------ 20
+  // ------------------------------------------------------------------ 22
   {
     titolo: 'A pranzo dai suoceri', premio: 25, sotto: 'La prova più difficile', chiama: [DA_LEI, S => ['Domenica i miei ti vogliono conoscere. A pranzo. All’una in punto.', 'Mio padre fa tante domande. Porta i pasticcini e… sii te stess{o|a}. Quasi.']],
     tappe: [
@@ -230,7 +232,7 @@ export const VITA = [
         await S.strada([['Il papà', 'Ecco l’olio. Venti litri. Uno è per te, se non lo dici in giro.']], 4); await S.stacco('casa_suoceri', 'Venti litri d’olio e tre racconti di guerra dopo…', { ore: 1 }); await chi(S, 'Il papà', 'casa_suoceri', 1.6, { subito: true }); const p = await S.persona(n, 'casa_suoceri', { lato: -1.8 }); await S.parla([['Il papà', S.mem.guida > .7 ? 'Guida bene. Parla poco. Mangia assai. Per me può andare.' : 'Guida come se rubasse la macchina. Però ha mangiato tutto. Vediamo.'], [p.nome, 'Da lui è una dichiarazione d’amore. Ce l’hai fatta!']]); S.relazione(n, 10); S.G.vita?.effetti?.({ fame: 60, socialita: 20 });
       }]
   },
-  // ------------------------------------------------------------------ 21
+  // ------------------------------------------------------------------ 23
   {
     titolo: 'Una notte difficile', premio: 40, sotto: 'Correre per qualcun altro', chiama: ['Chef Enrico', S => ['Sono Enrico. Corri alla Masseria: zio Cataldo si è sentito male al ristorante!', 'L’ambulanza è fuori paese. Bisogna portarlo noi alla Casa della Salute.']],
     tappe: [
@@ -247,7 +249,7 @@ export const VITA = [
         await S.parla([['La dottoressa', 'È fuori pericolo. Ha già chiesto se c’è il caffè.'], [e.nome, 'Grazie. Io in quella macchina non ce l’avrei fatta, mi tremavano le mani.', 'abbraccia'], [p.nome, 'Sono venut' + oa(n) + ' appena ho saputo. Sei stat{o|a} qui tutta la notte?'], ['io', 'Stanotte ho capito una cosa: le cose importanti non si rimandano.'], [n, 'Tipo quali?'], ['io', '…Te lo dico presto.']]); S.relazione('Chef Enrico', 14); S.relazione('Zio Cataldo', 14, { numero: true }); S.relazione(n, 8); S.mem.notte = true;
       }]
   },
-  // ------------------------------------------------------------------ 22
+  // ------------------------------------------------------------------ 24
   {
     titolo: 'La domanda', premio: 30, sotto: 'Un anello, un castello, quattro parole', chiama: ['Stefano', S => ['Ciao, sono Stefano. È la terza volta che ti vedo fermarti davanti alla vetrina degli anelli.', 'Entra, che ne parliamo. La faccia è quella giusta.']],
     tappe: [
@@ -264,7 +266,7 @@ export const VITA = [
         const L = [await S.persona('amico', 'castello', { lato: 2.6 }), await S.persona('Antonio', 'castello', { lato: 4 })]; for (const a of L) a.fai('applaude', { ciclo: true, fade: .3 }); await S.parla([['Antonio', 'Ha detto sì! E io che avevo già messo da parte una bottiglia per consolarti.'], ['amico', 'Auguri, ragazzi. Domani lo sa tutta la Masseria: Enrico vorrà cucinare per cento.']]); S.mem.fidanzati = true; S.relazione(n, 30); S.G.vita?.effetti?.({ divertimento: 60, socialita: 60 }); nota(S, `Tu e ${n}: fidanzati`, 'Un passo grande. Il prossimo, con calma.', 'cuore');
       }]
   },
-  // ------------------------------------------------------------------ 23
+  // ------------------------------------------------------------------ 25
   {
     titolo: 'La festa di fidanzamento', premio: 45, sotto: 'Due famiglie, una tavola e nessun prezzemolo', chiama: ['Chef Enrico', S => ['Fidanzati! E io lo devo sapere da Antonio?', 'Stasera si festeggia qui da me. Alla spesa ci pensi tu: vai al supermercato, che ti detto la lista.']],
     tappe: [
@@ -283,7 +285,7 @@ export const VITA = [
         await S.incontra(pa, { testo: 'Il papà vuole fare un brindisi', invito: 'Brinda' }); const giu = await S.inMano('bicchiere_spritz'); await S.parla([['Il papà', 'Io non parlo mai. Quindi ascoltate. A quest{o|a} ragazz{o|a} ho fatto tre domande, e mi ha risposto con i fatti.'], ['La mamma', 'Piange! Fotografatelo, che non succede più!'], (S.mem.tavola ?? 3) > 1 ? ['Il papà', 'E poi questo Gianmarco è un genio. Mi aggiusta il trattore.'] : ['La mamma', 'E quell’Antonio… mi ha raccontato certe cose, di te!'], [n, 'Bella serata. La stanza alla Masseria però è piccola, per due…'], ['io', 'Lo so. Un passo alla volta.']]); giu(); await gesto(S, 'balla_1', 5); S.G.vita?.effetti?.({ divertimento: 80, socialita: 80, fame: 60 });
       }]
   },
-  // ------------------------------------------------------------------ 24
+  // ------------------------------------------------------------------ 26
   {
     titolo: 'Un passo alla volta', premio: 30, sotto: 'Il barattolo dei risparmi', chiama: [DA_LEI, S => ['Ho fatto una cosa: ho comprato un barattolo. Grande.', 'Vieni alla locomotiva, che ti spiego a che serve.']],
     tappe: [
@@ -319,7 +321,7 @@ export const VITA = [
         const i = await S.scegli('Che cosa gli dici?', [di(S, 'Che i tre ulivi restano dove sono', 'Che la rimettete a nuovo con rispetto'), 'Che gli offrite un prezzo più basso', 'Che potrà venire a trovarvi quando vuole']); S.mem.ulivi = i === 0 && !inPaese(S); await S.parla([['Il proprietario', ['È quello che volevo sentire. Avete la mia parola.', 'Il prezzo è quello. Però il coraggio mi piace: avete la mia parola.', 'Allora la domenica vengo per il caffè. Avete la mia parola.'][i] || 'Avete la mia parola.', 'stretta_mano'], ['Il proprietario', 'I soldi però li voglio dalla banca, non dal barattolo.']]); S.mem.casa_scelta = true; S.relazione(n, 8);
       }]
   },
-  // ------------------------------------------------------------------ 26
+  // ------------------------------------------------------------------ 28
   {
     titolo: 'Il mutuo', premio: 30, sotto: 'Tre firme, e una si gioca a biliardo', chiama: [DA_LEI, S => ['Ho preso l’appuntamento in banca. Porta il contratto, la busta paga e la faccia seria.', 'La faccia seria è quella senza ridere. Provaci.']],
     tappe: [
@@ -338,7 +340,7 @@ export const VITA = [
         await S.parla([['La direttrice', 'Antonio, Stefano, Gianmarco. Con queste firme in paese si compra pure il castello.'], [p.nome, mio < CASA.anticipo && !gia ? 'Per l’anticipo ho messo anche i miei. È casa nostra, no?' : 'L’anticipo c’è tutto. Barattolo compreso.'], ['La direttrice', 'Mutuo approvato. La rata parte da quando firmate dal notaio. Quando avete qualcosa in più, passate e ne versate un pezzo: finisce prima.'], ['io', 'Non ho mai avuto tanta paura di una firma.'], [n, 'Io invece mai tanta fretta.', 'abbraccia']]); S.mem.mutuo_ok = true;
       }]
   },
-  // ------------------------------------------------------------------ 27
+  // ------------------------------------------------------------------ 29
   {
     titolo: 'La prima pietra', premio: 35, sotto: 'Un notaio, un muro storto e un mazzo di chiavi', chiama: ['amico', S => ['Allarme! Il notaio ha anticipato: firma fra poco, all’agenzia.', `E il proprietario è rimasto a piedi alla stazione! Se non arriva lui, ${di(S, 'niente terreno', 'niente casa')}.`]],
     tappe: [
@@ -371,7 +373,7 @@ export const VITA = [
         S.relazione(n, 15); nota(S, `Casa tua, in ${inPaese(S) ? S.G.stato.casa_dove.via : 'Via Mottola'}`, `Da oggi dormi e salvi qui. Il mutuo costa ${CASA.rata} € al giorno. ${di(S, 'Per giardino, recinto e piscina', 'Per facciata, fiori e persiane')} parla con Mastro Michele, davanti a casa. I mobili si cambiano dal progetto sul tavolo.`, 'casa');
       }]
   },
-  // ------------------------------------------------------------------ 28
+  // ------------------------------------------------------------------ 30
   {
     titolo: 'Addio, Sacramento', premio: 40, sotto: 'Scatoloni, un divano e un arrivederci', chiama: ['Chef Enrico', S => ['Allora è vero, te ne vai. Ho già pulito il furgone.', 'Vieni a prendere le tue cose. E niente facce lunghe, che poi piango nel sugo.']],
     tappe: [
@@ -389,7 +391,7 @@ export const VITA = [
         await S.parla([['Chef Enrico', 'Pane, sale e olio. In casa nuova non si entra a mani vuote.'], ['Antonio', 'Io ho portato da bere. È sale liquido.'], ['amico', 'Ti ricordi quando cercavi un posto dove dormire? Guardati adesso.'], [p.nome, 'Le valigie le ho già dentro. Da stasera si vive in due.'], ['io', 'E chi lava i piatti?'], [n, 'Quello lo decidiamo a morra.']]); S.mem.convivenza = true; S.G.bus.di('casa', {}); S.relazione(n, 20); S.G.vita?.effetti?.({ divertimento: 60, socialita: 80 });
       }]
   },
-  // ------------------------------------------------------------------ 29
+  // ------------------------------------------------------------------ 31
   {
     titolo: 'Mettersi in proprio', premio: 40, sotto: 'La saracinesca giù all’angolo', chiama: ['amico', S => ['Sai quella saracinesca in Via Matteotti, sempre chiusa? La danno per poco.', 'Con quello che sai fare… io un’idea ce l’ho. Vieni a vedere.']],
     tappe: [
@@ -410,7 +412,7 @@ export const VITA = [
         S.G.stato.attivita ||= bar ? nuovoLocale(S.mem.bottega_nome || MESTIERI.locale.corta) : { tipo: S.mem.bottega_tipo || 'sapori', nome: S.mem.bottega_nome || MESTIERI.sapori.corta, liv: 1, tot: 0, oggi: 0 }; S.mem.bottega = true; S.G.bus.di('bottega', S.G.stato.attivita); if (bar && !S.prova && S.G.conti?.locale) { S.obiettivo('Entra e scegli colori e tavoli'); S.critico++; try { if (await S.G.interni.entra('bottega')) { await S.pausa(.6); await S.G.conti.locale.dipingi(); await S.pausa(1.2); } } finally { S.critico--; } await S.fuori(); } await S.parla([[a.nome, `Eccola lì. «${S.G.stato.attivita.nome}». Domani si apre.`], ['io', 'E se non viene nessuno?'], [n, 'Vengo io. Tutti i giorni. E pago.']]); S.relazione(n, 8); nota(S, S.G.stato.attivita.nome, bar ? 'Rende qualcosa ogni giorno. Entra e vai al banco: servi ai tavoli, cambia menù e prezzi, assumi, arreda e allarga.' : 'La tua attività rende qualcosa ogni giorno. Entra e lavora al bancone per guadagnare di più e farla crescere.', 'soldi');
       }]
   },
-  // ------------------------------------------------------------------ 30
+  // ------------------------------------------------------------------ 32
   {
     titolo: 'Si apre!', premio: 60, sotto: 'Il primo giorno di un’altra storia', chiama: [DA_LEI, S => ['Sveglia! Oggi è il giorno. La saracinesca non si alza da sola.', 'Io sono già davanti alla porta. C’è pure una signora che aspetta!']],
     tappe: [

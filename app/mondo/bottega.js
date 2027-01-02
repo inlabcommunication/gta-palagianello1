@@ -1,4 +1,4 @@
-// L'attivita' del giocatore, dentro (capitolo 29 in poi): colori, merce e attrezzi cambiano col mestiere scelto; scaffali, aiutante e secondo banco arrivano salendo di livello (gioco/conti.js).
+// L'attivita' del giocatore, dentro (capitolo 31 in poi): colori, merce e attrezzi cambiano col mestiere scelto; scaffali, aiutante e secondo banco arrivano salendo di livello (gioco/conti.js).
 import * as THREE from 'three'; import * as A from './arredi.js'; import * as K from './merci.js'; import { disegno, testo } from './sala-giochi.js'; import { MERCE } from './merce-mia.js';
 const PI = Math.PI, D = PI / 2, TIPI = {
   sapori: { ac: '#a8442c', muri: '#fbf1dc', pav: ['cotto', { c: '#e2c7a6', r: .6 }], legno: '#8a5a34' },

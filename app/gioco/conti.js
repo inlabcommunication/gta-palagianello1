@@ -1,4 +1,4 @@
-// I conti di casa: il mutuo (una rata al giorno, si puo' versare di piu' in banca) e l'attivita' propria (rende ogni giorno; si lavora dentro e si fa crescere di livello). Tutto comincia fra il capitolo 26 e il 29 e va avanti anche dopo la storia.
+// I conti di casa: il mutuo (una rata al giorno, si puo' versare di piu' in banca) e l'attivita' propria (rende ogni giorno; si lavora dentro e si fa crescere di livello). Tutto comincia fra il capitolo 28 e il 29 e va avanti anche dopo la storia.
 import { euro, parla, scegli } from './aiuti.js'; import { creaLocale, incassoGiorno, nuovoLocale } from './locale.js';
 export const MESTIERI = {
   locale: { nome: 'Bar con cucina', corta: 'Bar', abilita: 'bar', gioco: 'caffe', lavoro: 'Servi ai tavoli', perche: 'tavoli, menù, personale: un locale tutto tuo' },

@@ -91,3 +91,8 @@ const VICINE = new Set(['beve_seduto', 'beve_piedi', 'telefona', 'ride', 'impaur
 export function gesti(p, dt) {
   const a = p.azione, n = a?.w > .3 ? a.nome : ''; if (n !== 'mangia_seduto') { if (p.posata) { p.posata.removeFromParent(); p.posata = null; } } if (p.dopo) return p.dopo(dt); if (p.vedi) return; if (n === 'mangia_seduto') { p.g.updateWorldMatrix(true, true); mangia(p, a.t); } else if (VICINE.has(n)) { p.g.updateWorldMatrix(true, true); fuori(p, 'l'); fuori(p, 'r'); }
 }
+/** il palmo appoggiato su un piano (il bordo di un muretto): T = punto sul piano, av = davanti. w = 0..1 quanto ci e' arrivata la mano; il gomito sta in fuori */
+export function appoggia(p, s, T, av, w = 1) {
+  const h = p.ossa.get('hand_' + s), a = p.ossa.get('upperarm_' + s); if (!h || !a) return; const u = s === 'l' ? 1 : -1, M = mano(p, s), k = p.g.getWorldScale(V()).y, lato = V().crossVectors(SU, av).normalize().multiplyScalar(u), q = verso(p, s, av.clone().addScaledVector(lato, -.25).addScaledVector(SU, -.12), V(0, -1, 0)), W = T.clone().addScaledVector(SU, .012).sub(M.centro.clone().multiplyScalar(k).applyQuaternion(q)), P0 = V().setFromMatrixPosition(h.matrixWorld), q0 = h.getWorldQuaternion(Qn());
+  /* prima il gomito in fuori e un po' indietro, poi la mano al suo posto: cosi' non si torce */ arto(p, 'braccio', s, V().setFromMatrixPosition(a.matrixWorld).addScaledVector(av, .3).addScaledVector(lato, .22).addScaledVector(SU, -.1)); arto(p, 'braccio', s, P0.lerp(W, w), q0.slerp(q, w)); stendi(p, s, .55 * w);
+}

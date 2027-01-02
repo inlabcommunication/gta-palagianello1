@@ -1,7 +1,7 @@
 // Caccia ai guasti di persone e mezzi in tutto il paese, con tutti i moduli accesi: node strumenti/prove/caccia.mjs [parte, da 0 | controllo] [di quante parti] [secondi a punto] [passo in metri fra i punti]
 // Segna chi sta dentro una casa o un muro, chi vuole camminare e non si muove, chi e' sospeso o sprofondato, chi sta dentro un'auto o un'altra persona, chi resta fermo in mezzo alla strada, le auto dentro le case o piantate con qualcuno alla guida. Esce con 1 se trova qualcosa.
 import { pagina } from './pagina.mjs'; import { installa, righe } from './spia.mjs'; const [, , parte = '0', parti = '1', sec = '40', passo = '95'] = process.argv, t0 = Date.now(), p = await pagina('app/prova-gioco.js', { attesa: 170000 }), P = p.P;
-await P.evaluate(() => window.avvia({ q: 'bassa', x: -205, z: -226, stato: { ora: 11, giorno: 2, missione: 12 } }));
+await P.evaluate(() => window.avvia({ q: 'bassa', x: -205, z: -226, stato: { ora: 11, giorno: 2, missione: 13 } }));
 await P.evaluate(installa); const punti = await P.evaluate(([parte, parti, D]) => {
   G.missioni.ferma(); G.disegna = () => { }; const L = []; for (const a of G.rete.archi) { if (a.k === 'statale') continue; for (const q of a.p) { if (q[1] > 330 || q[1] < -720 || Math.abs(q[0]) > 700) continue; if (!L.some(w => Math.hypot(w[0] - q[0], w[1] - q[1]) < D)) L.push([q[0], q[1]]); } } for (const id of ['masseria', 'padel', 'campagna']) { const m = G.citta.posti[id]; if (m) L.push([m.x + 6, m.z - 10]); } L.push([-216, -484], [-128, 36], [-70, -155], [-52, -159], [-150, -222], [30, 9], [-181, -236]);
   const Pg = G.giocatore, conta = window.CONTA;

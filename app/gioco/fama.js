@@ -1,7 +1,7 @@
-// La popolarita': quanto il paese conosce chi gioca. Comincia a contare solo dal capitolo 25: prima si e' l'ultimo arrivato, si conosce gente e si lavora.
+// La popolarita': quanto il paese conosce chi gioca. Comincia a contare solo dal capitolo 27: prima si e' l'ultimo arrivato, si conosce gente e si lavora.
 // Alla fine della prima parte si e' circa a un terzo («ti conoscono nel quartiere»): il resto si guadagna dopo, con i favori, i lavori fatti bene e la propria attivita'. Piu' si e' conosciuti, piu' e' lento salire.
 import { testo } from './aiuti.js';
-export const DA = 24 /* capitoli gia' fatti */, GRADI = [[0, 'Nessuno sa chi sei'], [10, 'Qualcuno ti riconosce'], [22, 'Ti salutano al bar'], [35, 'Ti conoscono nel quartiere'], [50, 'Un volto noto in paese'], [68, 'Ti conoscono tutti'], [85, 'Il paese conta su di te']];
+export const DA = 26 /* capitoli gia' fatti */, GRADI = [[0, 'Nessuno sa chi sei'], [10, 'Qualcuno ti riconosce'], [22, 'Ti salutano al bar'], [35, 'Ti conoscono nel quartiere'], [50, 'Un volto noto in paese'], [68, 'Ti conoscono tutti'], [85, 'Il paese conta su di te']];
 export const grado = f => GRADI.reduce((a, [v], i) => (f >= v ? i : a), 0);
 /** da dove si parte quando comincia a contare: i favori gia' fatti e le amicizie aiutano un po' */
 export const partenza = s => Math.min(20, 6 + Object.keys(s.memoria || {}).filter(k => /^g_|^favore/.test(k) || s.memoria[k] === true && !/^chiamata|^senza|^casa|^conv/.test(k)).length * .5 + Object.values(s.relazioni || {}).reduce((a, r) => a + (r?.punti || 0), 0) / 160);

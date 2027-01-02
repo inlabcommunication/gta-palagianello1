@@ -1,6 +1,6 @@
 // Le missioni della gente del paese: extra, per ridere, fuori dalla storia. Chi le chiede sta in strada al suo posto (incarichi.js) e si fanno una volta sola.
 // Stesse regole dei capitoli (S = regia). In piu': da = chi la chiede, dove = dove sta, dopo = missioni della storia finite prima che compaia, invito = che cosa dice per convincerti.
-import { antifurto } from './lavori/antifurto.js'; import { Vector3 } from 'three'; import { posto, puntoLibero } from './luoghi.js'; import { orecchiette, batti, ballo } from './lavori/feste.js'; import { GIRO_PIZZE } from './pizze.js'; import { POMPIERI, CINGHIALI } from './emergenze.js'; import { vestiDiram } from './furgone-diram.js'; import { PALO } from '../mondo/cocchiere.js';
+import { antifurto } from './lavori/antifurto.js'; import { Vector3 } from 'three'; import { posto, puntoLibero } from './luoghi.js'; import { orecchiette, batti, ballo } from './lavori/feste.js'; import { GIRO_PIZZE } from './pizze.js'; import { vestiDiram } from './furgone-diram.js'; import { PALO } from '../mondo/cocchiere.js';
 const lontano = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), caso = l => l[Math.random() * l.length | 0];
 /** chi si lamenta a ogni botta mentre si guida */
 const brontola = (S, v, chi, frasi) => { let u = -9, t = 0; return S.tieni(S.G.bus.su('urtoAuto', d => { if (d.v !== v || d.dv < 2 || t - u < 4) return; u = t; S.zitti(); S.strada([[chi, caso(frasi)]], 3).catch(() => { }); }), dt => { t += dt; }); };
@@ -19,7 +19,7 @@ export async function pieno(S, v, dove, o) {
 /** quanto carburante ha un mezzo prestato */ export const lascia = (v, n) => { v.carburante = n; if (v.telaio) v.telaio.carburante = n; };
 export const GENTE = {
   /** Mloon sta sempre fuori dal Quadrifoglio: si puo' fare il suo giro tutte le volte che si vuole (pizze.js) */ pizze: GIRO_PIZZE,
-  /** questi due telefonano, e si sceglie se correre subito (emergenze.js) */ pompieri: POMPIERI, cinghiali: CINGHIALI,
+
   bambini: {
     titolo: 'Torna bambino', sotto: 'Biglie e figurine sul sagrato, come una volta', premio: 10, dopo: 4, da: 'Nonna Pia', dove: 'chiesa_sopra', lato: 2.4, modello: 'ruolo-nonna',
     invito: [['Nonna Pia', '{nome}, guarda che miracolo: i miei nipoti hanno lasciato il telefono a casa!', 'indica'], ['Nonna Pia', 'Giocano a biglie e con le figurine, come si faceva qui da sempre. Però sono in tre e gli manca uno per fare pari.']],
@@ -127,7 +127,7 @@ export const GENTE = {
     ]
   },
   ballo: {
-    titolo: 'Tutti in piazza, si balla!', sotto: 'Un ballo a sorpresa che nessuno si aspetta', premio: 20, dopo: 11, riprende: true, da: 'Lucia', dove: 'arrivo', lato: 3, modello: 'donna02',
+    titolo: 'Tutti in piazza, si balla!', sotto: 'Un ballo a sorpresa che nessuno si aspetta', premio: 20, dopo: 12, riprende: true, da: 'Lucia', dove: 'arrivo', lato: 3, modello: 'donna02',
     invito: [['Lucia', 'Sssh! Sto organizzando una cosa segreta: un ballo a sorpresa in piazza. Mi mancano i ballerini!', 'saluta'], ['Lucia', 'Però ai timidi ci vuole qualcuno che conoscono già. Prima fatti un giro, parla con la gente. Poi li convinci tu!']],
     tappe: [
       async S => { await S.conosci(4, { socialita: 70, testo: 'Fatti conoscere in giro' }); await S.strada([['io', 'Ormai mi salutano pure i gatti. Adesso tocca ai tre timidi.']], 3); },
@@ -188,7 +188,7 @@ export const GENTE = {
     ]
   },
   /* le stesse chiavi, un altro negozio: la stanza e' diversa e i sensori sono di piu' */ anello_cassetto: {
-    titolo: 'Le chiavi di bottega', sotto: 'Stefano ha dimenticato un anello in laboratorio', premio: 20, dopo: 13, da: 'Stefano', dove: 'mixo', lato: 2.2,
+    titolo: 'Le chiavi di bottega', sotto: 'Stefano ha dimenticato un anello in laboratorio', premio: 20, dopo: 14, da: 'Stefano', dove: 'mixo', lato: 2.2,
     invito: [['Stefano', 'Sono un disastro. Domani c’è un matrimonio, e la scatolina con le fedi mi è caduta in bottega.'], ['Stefano', 'Ho già chiuso, e l’antifurto si è inserito. Ci andresti tu? Ecco le chiavi.']],
     tappe: [
       async S => { await S.parla([['io', 'E il codice?'], ['Stefano', 'Quello me lo ricordo solo quando suona.']]); const r = await antifurto(S, { id: 'arteoro', luogo: 'arteoro', chi: 'Stefano', cosa: 'scatolina', nome: 'la scatolina con le fedi', nomeLuogo: 'Arte Oro', sensori: 3 }); S.mem.sirena = r.carabinieri ? 2 : r.allarmi ? 1 : 0; },
@@ -196,7 +196,7 @@ export const GENTE = {
     ]
   },
   chiavi_furgone: {
-    titolo: 'Il furgone non parte', sotto: 'Le chiavi sono rimaste dentro da DIRAM', premio: 22, dopo: 15, da: 'Gianmarco', dove: 'arrivo', lato: 2.4,
+    titolo: 'Il furgone non parte', sotto: 'Le chiavi sono rimaste dentro da DIRAM', premio: 22, dopo: 17, da: 'Gianmarco', dove: 'arrivo', lato: 2.4,
     invito: [['Gianmarco', 'Ho chiuso il negozio, ho messo l’antifurto e sono venuto a piedi. Sai perché a piedi?'], ['Gianmarco', 'Perché le chiavi del furgone sono rimaste dentro. Per terra, in fondo. Mi dai una mano?']],
     tappe: [
       async S => { await S.parla([['io', 'Dammi quelle del negozio, va’.'], ['Gianmarco', 'Attenzione: ho messo un sensore in più. L’ultima volta mi è entrato un gatto.']]); const r = await antifurto(S, { id: 'diram', luogo: 'diram', chi: 'Gianmarco', cosa: 'chiavi', nome: 'le chiavi del furgone', nomeLuogo: 'DIRAM', sensori: 4 }); S.mem.sirena = r.carabinieri ? 2 : r.allarmi ? 1 : 0; },
@@ -212,7 +212,7 @@ export const GENTE = {
     ]
   },
   thermos: {
-    titolo: 'La notte dei serbatoi vuoti', sotto: 'Qualcuno ruba la benzina a Oronzo', premio: 25, dopo: 16, da: 'Oronzo', dove: 'distributore', lato: 6, modello: 'uomo01',
+    titolo: 'La notte dei serbatoi vuoti', sotto: 'Qualcuno ruba la benzina a Oronzo', premio: 25, dopo: 18, da: 'Oronzo', dove: 'distributore', lato: 6, modello: 'uomo01',
     invito: [['Oronzo', 'Senti, ti posso parlare piano? Da una settimana, di notte, mi sparisce la benzina.', 'indica'], ['Oronzo', 'Io alle dieci dormo in piedi. Stanotte ti apposti tu e vediamo chi è?']],
     tappe: [
       async S => { await S.parla([['io', 'E se è uno grosso?'], ['Oronzo', 'Allora corri. Verso di lui, se ci riesci. Sennò dall’altra parte.', 'ride']]); await S.ora(22, 'L’appostamento comincia alle dieci di sera', { fino: 4 }); const q = posto(S.G, 'distributore'), c = puntoLibero(S.G, q.x + 12, q.z + 9) || q; await S.vai({ x: c.x, z: c.z, nome: 'Nascondiglio' }, { testo: 'Vai a nasconderti vicino al distributore', r: 4 }); await S.strada([['io', 'Buio, silenzio e un gatto. Se è il gatto, giuro che me ne vado.']], 3); },
@@ -236,7 +236,7 @@ export const GENTE = {
     ]
   },
   polvere: {
-    titolo: 'Polvere e ulivi', sotto: 'La gara di campagna che non sta su nessun manifesto', premio: 20, dopo: 13, da: 'Rosario', dove: 'campagna', lato: 3, modello: 'uomo05',
+    titolo: 'Polvere e ulivi', sotto: 'La gara di campagna che non sta su nessun manifesto', premio: 20, dopo: 14, da: 'Rosario', dove: 'campagna', lato: 3, modello: 'uomo05',
     invito: [['Rosario', 'Hai sbagliato strada? No? Allora sei qui per la gara!', 'indica'], ['Rosario', 'Un chilometro e passa fra gli ulivi, tre rivali e nessun premio Nobel. Ci stai?']],
     tappe: [
       async S => { await S.parla([['io', 'E le regole?'], ['Rosario', 'Una: gli ulivi hanno trecento anni e tu no. Quindi li schivi tu.']]); await S.attivita('gara', { testo: 'Corri la gara fra gli ulivi', una: true, abilita: 'guida' }); },

@@ -1,7 +1,7 @@
 // L'altalena del parco giochi (missione «Una mano al paese»): prima rotta, poi aggiustata da chi gioca e da quel giorno del colore scelto, coi bambini che ci vanno.
 // Il modello fermo della carta si toglie e qui se ne fa uno che si muove: telaio a pezzi (si dipingono uno per uno), due sedili appesi a catene vere.
 import * as THREE from 'three'; import { catena } from '../gioco/lavori/banco.js'; import { Persona } from '../attori/persona.js';
-export const TRAVE = 2.3, MEZZA = .23, PASSO = .055, TINTE = { Rossa: '#c22f26', Gialla: '#e6ae1a', Azzurra: '#2c86c9' }; const DOVE = { x: -131, z: 33.6 }, ROTTA = 17;
+export const TRAVE = 2.3, MEZZA = .23, PASSO = .055, TINTE = { Rossa: '#c22f26', Gialla: '#e6ae1a', Azzurra: '#2c86c9' }; const DOVE = { x: -131, z: 33.6 }, ROTTA = 19;
 /** quota della tavola dalla parte sinistra e destra -> lunghezza delle due catene */
 export async function creaAltalena(G) {
   const A = { stato: '', g: null, pezzi: [], sedili: [] }; let statica = null, t = 0, fa = false; const sta = () => { const s = G.stato, m = s.memoria || {}; return m.parco ? 'nuova' : s.missione === ROTTA || G.missioni?.capitolo === ROTTA && G.missioni?.regia ? 'rotta' : 'ferma'; };
