@@ -39,7 +39,7 @@ export default {
     { tipo: 'mattonelle', tinta: '#e6dac6', su: ['marciapiede'], p: [[-206.5, -180], [-201.4, -180], [-196.9, -160.9], [-197.9, -160], [-197, -156], [-201, -156]] }, // il marciapiede del Corso davanti al vicolo, chiaro come il resto
   ],
   recinti: [
-    { tipo: 'secco', muro: 'conci', h: 3.85, quota: ALTO, p: MURO, tinta: '#f4f3f4', sporco: .35, cappello: 'pietra' }, { tipo: 'lamiera_verde', quota: ALTO + .1, p: MURO },
+    { tipo: 'secco', muro: 'conci', h: 3.85, quota: ALTO, p: MURO, tinta: '#f5e9d0' /* beige dorato, foto 6711 */, sporco: .25, cappello: 'pietra' }, { tipo: 'lamiera_verde', quota: ALTO + .1, p: MURO },
     { tipo: 'intonaco', h: 2.7, p: [[-155.75, -169.45], [-149.6, -170.65], [-148.2, -166.6]], tinta: '#e3d6bc', sporco: .6 }, // il muretto beige che continua la facciata fino a Via Manzoni
   ],
   oggetti: [['lampione_alto', -180.4, -174.75, 180], ['lampione_alto', -154.3, -170.35, 5], ['blocco_pietra', -190.6, -174.85, 0, { sy: 1.6 }], ['bidone_giallo', -193.1, -174.7, 180], ['bidone_blu', -192.35, -174.7, 180], ['bidone_marrone', -191.65, -174.7, 180]],

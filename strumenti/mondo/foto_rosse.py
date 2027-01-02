@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Le foto fatte dall'utente con la pagina "Foto delle case rosse" (NNN-via.jpg, 90 gradi in verticale, si guarda 8 gradi in su): numero, posto e verso stanno in foto_rosse.json.
+# Le foto fatte dall'utente con la pagina "Foto per la mappa perfetta" (NNN-via.jpg, 90 gradi in verticale, si guarda 8 gradi in su): numero, posto e verso stanno in foto_rosse.json.
 #   vedi  73 uscita.jpg                         la foto con sopra i muri della pianta (casa/muro; spigoli casa.vertice in rosso)
 #   tara  73 616=1547.1 870,520=1579.5 …        dove stava davvero la macchina: colonna[,riga del piede]=casa.vertice; resta in foto_rosse_tarate.json
 #   muro  73 1547 1 uscita.jpg [alto]           la facciata raddrizzata con la griglia in metri (x da sinistra vista dalla strada, y dal pavimento)

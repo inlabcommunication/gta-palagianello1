@@ -74,7 +74,7 @@ export default {
   },
   recinti: [
     // scuola Marconi: muro di pietra e inferriata, col cancello aperto a meta'
-    ...[[[-78.4, -142], [-72.1, -114.6]], [[-71.5, -112], [-63.8, -79.5]], [[-63.8, -79.5], [-52, -82.2]]].flatMap(p => [{ tipo: 'secco', h: 1.3, p, tinta: '#e3cda4', cappello: 'pietra' }, { tipo: 'ferro', h: 2.5, p, tinta: '#6b5548' }]),
+    ...[[[-78.4, -142], [-72.1, -114.6]], [[-71.5, -112], [-63.8, -79.5]], [[-63.8, -79.5], [-52, -82.2]]].flatMap(p => [{ tipo: 'secco', muro: 'conci', h: 1.3, p, tinta: '#ece2d0', sporco: .35, cappello: 'pietra', tcappello: '#e6dcc8' }, { tipo: 'ferro', h: 2.5, p, tinta: '#6b5548' }]),
     { tipo: 'intonaco', h: 2.4, p: [[-60.8, -23.2], [-59.5, -18]], tinta: '#f4f2ec', cappello: 'pietra' }, // il garage con la bouganvillea
   ],
   alberi: [['leccio', -73, -134, 1.1], ['leccio', -71.5, -128, 1], ['palma', -68, -106, .6], ['ulivo', -64, -92, .8], ['bouganvillea', -61.8, -20.6, 1], ['palma', -15, 56, .8]],
