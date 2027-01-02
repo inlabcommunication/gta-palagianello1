@@ -1,7 +1,7 @@
 // Comandi: tastiera, mouse, dita e controller, tutti tradotti nelle stesse azioni.
 const TASTI = { KeyW: 'su', ArrowUp: 'su', KeyS: 'giu', ArrowDown: 'giu', KeyA: 'sx', ArrowLeft: 'sx', KeyD: 'dx', ArrowRight: 'dx', ShiftLeft: 'corri', ShiftRight: 'corri', ControlLeft: 'piano', Space: 'salta', KeyE: 'azione', Enter: 'azione', KeyF: 'auto', KeyJ: 'pugno', KeyK: 'para', KeyT: 'telefono', KeyH: 'clacson', KeyL: 'fari', KeyR: 'radio', KeyC: 'vista', KeyQ: 'dietro', KeyM: 'mappa', Escape: 'menu', KeyP: 'menu', KeyG: 'mano', KeyN: 'muto', Digit1: 'uno', Digit2: 'due', Digit3: 'tre', Digit4: 'quattro' };
 export function creaComandi(tela, o = {}) {
-  const giu = new Set(), colpi = new Set(), C = { mov: { x: 0, y: 0 }, forza: 0, look: { x: 0, y: 0 }, zoom: 0, tocco: matchMedia('(pointer: coarse)').matches, attivo: true, pad: null, sens: 1, invertiY: false, tenuti: giu, virtuali: { x: 0, y: 0, freno: 0, retro: 0 }, ultimoLook: 0 };
+  const giu = new Set(), colpi = new Set(), C = { mov: { x: 0, y: 0 }, forza: 0, look: { x: 0, y: 0 }, zoom: 0, tocco: matchMedia('(pointer: coarse)').matches, attivo: true, pad: null, sens: 1, invertiY: false, tenuti: giu, virtuali: { x: 0, y: 0, gas: 0, freno: 0 }, ultimoLook: 0 };
   const premi = a => { if (!giu.has(a)) { giu.add(a); colpi.add(a); C.suAzione?.(a); } }, molla = a => giu.delete(a); C.premi = premi; C.molla = molla;
   C.colpo = a => { if (!C.attivo) return false; const v = colpi.has(a); if (v) colpi.delete(a); return v; }; C.tenuto = a => C.attivo && giu.has(a);
   const scrivendo = e => /INPUT|TEXTAREA|SELECT/.test(e.target?.tagName || '');

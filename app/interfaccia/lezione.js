@@ -28,10 +28,11 @@ export async function creaLezione(G) {
       { n: 'Il telefono', d: `Premi ${K('T')}: messaggi, missioni, taxi, le tue auto e la fotocamera.`, ok: () => G.telefono?.aperto },
       { n: 'E per guidare?', d: `Vai vicino a un’auto o a una moto e premi ${K('F')}. Con ${K('Esc')} fermi il gioco: in «Comandi» rivedi questa spiegazione.` }],
     auto: dita => dita ? [
-      { su: '.toc .lev', n: 'Si guida con la leva', d: 'In avanti vai avanti, indietro torni indietro. Di lato giri.', ok: () => (P.auto?.telaio?.v ?? 0) > 3.5, s: .8 },
+      { su: '.toc .gas', n: 'Questo è il gas', d: 'Tienilo premuto e parti.', ok: () => (P.auto?.telaio?.v ?? 0) > 3.5, s: .8 },
+      { su: '.toc .lev', n: 'Questa serve per girare', d: 'Muovi la leva a destra o a sinistra mentre vai.', ok: () => Math.abs(C.mov.x) > .35, s: .4 },
       { su: '.toc .freno', n: 'Questo serve per frenare', d: 'Tienilo premuto finché non ti fermi.', ok: () => C.virtuali.freno, s: .4 },
       { su: '.toc .mano', n: 'Questo serve per derapare', d: 'Prendi velocità, metti la leva di lato e tienilo un attimo: il mezzo scivola in curva. Lascialo per riprenderlo.', ok: ten('salta'), s: .25 },
-      { su: '.toc .retro', n: 'Questo serve per la retromarcia', d: 'Prima frena, poi vai indietro. Con la leva di lato giri.', ok: () => C.virtuali.retro, s: .5 },
+      { su: '.toc .freno', n: 'Lo stesso tasto fa la retromarcia', d: 'Da fermo c’è scritto RETRO: tienilo premuto e vai indietro.', ok: () => (P.auto?.telaio?.v ?? 0) < -.6, s: .3 },
       { su: '.toc .clac', n: 'Questo è il clacson', d: 'Per farti largo. Accanto c’è la radio.', ok: ten('clacson') },
       { su: '.toc .scendi', n: 'Questo serve per scendere', d: 'Toccalo quando sei arrivato: il mezzo si ferma e scendi.' }] : [
       { n: 'Per guidare', d: `${K('W')} acceleri, ${K('A', 'D')} giri.`, ok: () => (P.auto?.telaio?.v ?? 0) > 3.5, s: .8 },

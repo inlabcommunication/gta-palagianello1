@@ -99,6 +99,7 @@ export class Regia {
   giu() { if (this.P.stato === 'auto') this.P.scendi(true); }
   /** solo per la prova automatica: al volante senza animazione */
   mettiAlVolante(v) { const P = this.P; if (P.auto && P.auto !== v) { this.giu(); return; } if (P.stato !== 'piedi') return; v ||= this.G.veicoli.vicina(P.pos, 200) || null; if (!v?.vista) return; const d = v.meta.larghezza / 2 + .7, c = Math.cos(v.r), s = Math.sin(v.r); P.metti(v.pos.x + c * d, v.pos.z - s * d, v.r); P.sali(v); }
+  /** come nuova: chi riprova una missione non deve ritrovarsi la macchina sfasciata di prima */ risana(v) { if (!v || v.morta) return; v.danni = 0; if (v.telaio) { v.telaio.danni = 0; if (v.telaio.colpi) v.telaio.colpi.length = 0; } v.vista?.ripara?.(); }
   nonRompere(v, t = 'L’auto è da buttare') { return this.guardia('auto' + v.id, () => (v.morta || v.danni > .97 ? t : null)); }
   /** avvicinati a una persona e premi E per parlarle */
   async incontra(a, o = {}) {

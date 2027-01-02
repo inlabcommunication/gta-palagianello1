@@ -267,7 +267,7 @@ Firebase, solo piano gratuito (Spark): Authentication con Google + Cloud Firesto
 - **Rivali in gara** (`mezzi.js`): accanto ai muri guardano piu' vicino e rallentano, danno la fisica alle auto ferme che incontrano (senza, ci passavano dentro e poi si rompevano) e reggono gli urti (`telaio.tenace`).
 
 ## Comandi, spiegazione, zoom, visita, accompagnare (gennaio 2027)
-- **Guida col dito**: il tasto GAS non c'e'. Levetta in avanti = si va, indietro = frena e poi retromarcia; tasti FRENA (ferma e basta), RETRO, DERAPA (`interfaccia/tocco.js`, conti in `gioco/giocatore.js guida`).
+- **Guida col dito**: tasto GAS in basso a destra (tolto e poi rimesso: con la sola levetta guidare non piaceva, non toglierlo piu'), FRENA che da fermi diventa RETRO, DERAPA; la levetta sterza, e in avanti va lo stesso. Anche le moto del crossodromo hanno Gas (`interfaccia/tocco.js`, conti in `gioco/giocatore.js guida`).
 - **Spiegazione** (`interfaccia/lezione.js`): la prima volta a piedi e la prima volta su un mezzo, un comando per volta con il cerchio giallo sul tasto; si va avanti facendolo o con «Avanti». Ricordata in `palagianello-lezioni`; si rivede da Comandi. Testi corti: dire cosa fare, non cosa manca.
 - **Zoom** (`interfaccia/zoom.js`, `camera.js V.LIMITI`): tasti + e −, due dita, rotella; la distanza scelta resta nelle opzioni (`lontano`).
 - **Visita il paese** (`gioco/visita.js`, modo `visita`): prima persona, si trascina, si tocca la strada o le frecce, elenco dei posti. Ferma missioni, salvataggi, ripresa e traffico in movimento (`G.visita?.attiva`).
