@@ -4,7 +4,7 @@ import { puntoLibero, posto } from './luoghi.js';
 const CHIAVE = 'palagianello', OPZIONI = 'palagianello-opzioni';
 export const VERSIONE = 3;
 /** una vita appena cominciata. ora in ore (0..24), giorno 1 = lunedi */
-export const VUOTO = () => ({ v: VERSIONE, soldi: 20, conto: 0, energia: 80, caffe: 0, fame: 80, igiene: 90, divertimento: 70, socialita: 60, salute: 100, giubbotto: 0, ora: 17.9, giorno: 1, missione: 0, tappa: 0, memoria: {}, esperienza: 0, xp: {}, record: {}, relazioni: {}, album: [], raccolti: [], trofei: [], messaggi: [], acquisti: [], auto: [], carburante: 100, danni: 0, nome: '', look: {}, stanza: {}, pc: {}, amica: null, fama: null, mutuo: null, attivita: null, scommesse: {}, traguardi: {}, oggi: {} });
+export const VUOTO = () => ({ v: VERSIONE, soldi: 20, conto: 0, energia: 80, caffe: 0, fame: 80, igiene: 90, divertimento: 70, socialita: 60, salute: 100, giubbotto: 0, ora: 17.9, giorno: 1, missione: 0, tappa: 0, memoria: {}, esperienza: 0, xp: {}, record: {}, relazioni: {}, album: [], raccolti: [], trofei: [], messaggi: [], acquisti: [], auto: [], carburante: 100, danni: 0, nome: '', look: {}, stanza: {}, pc: {}, amica: null, fama: null, mutuo: null, attivita: null, scommesse: {}, traguardi: {}, oggi: {}, appPoco: true, appViste: [] });
 /** quante sono le missioni della storia: qui e non in capitoli.js per non caricare tutto il gioco dal menu */ export const CAPITOLI_TOT = 32;
 const legge = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } }, scrive = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
 const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d), cento = (v, d) => Math.max(0, Math.min(100, num(v, d))), lista = v => (Array.isArray(v) ? v : []), ogg = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {}), colore = t => (typeof t === 'number' ? '#' + (t & 0xffffff).toString(16).padStart(6, '0') : typeof t === 'string' ? t : undefined);
@@ -14,7 +14,7 @@ const VECCHIE = { [0x9aa3ab]: 'utilitaria', [0xb02a2a]: 'berlina', [0xf4c414]: '
 const PESCATE = new Set(['#3e8f1f', '#e2570f', '#e8e8e6', '#1a1b1d']);
 /** porta un salvataggio di qualunque versione alla forma di oggi, senza perdere niente */
 export function migra(d) {
-  if (!d || typeof d !== 'object' || Array.isArray(d)) return null; const s = { ...VUOTO(), ...d };
+  if (!d || typeof d !== 'object' || Array.isArray(d)) return null; const s = { ...VUOTO(), ...d }; /* le app del telefono un po' per volta solo per chi comincia adesso */ s.appPoco = d.appPoco === true; s.appViste = lista(d.appViste);
   if (!(d.v >= 2)) { // prima versione: ora in minuti, giorni da 0, auto senza nome del modello
     s.ora = (num(d.ora, 540) / 60) % 24; s.giorno = num(d.giorno, 0) + 1; s.tappa = 0; s.memoria = {}; s.esperienza = num(d.missione, 0) * 100;
     s.auto = lista(d.auto).filter(a => a && isFinite(a.x) && isFinite(a.z)).map(a => ({ nome: a.mia ? 'utilitaria' : VECCHIE[a.t] || 'cittadina', x: a.x, z: a.z, r: num(a.r, 0), tinta: colore(a.mia ? d.tintaMia ?? a.t : a.t), mia: true, prima: !!a.mia, carburante: a.mia ? num(d.carburante, 60) * .45 : 25, danni: a.mia ? num(d.danni, 0) / 100 : 0, controlla: true }));
