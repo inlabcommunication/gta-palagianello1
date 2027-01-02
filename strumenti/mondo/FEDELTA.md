@@ -24,8 +24,9 @@ Dove ho la foto, il 60% è fedele. Più di metà del paese oggi non si può cont
 
 ## Ordine di lavoro
 1. Piazza Vittorio Emanuele, Corso Gramsci, Via Roma.
-2. Cose che cambiano tutto il paese: auto parcheggiate dove si vedono nelle foto, pini a ombrello, asfalto più vero.
-   Vanno concordate con il Performance Engineer.
+2. Cose che cambiano tutto il paese: pini a ombrello, asfalto più vero. Vanno concordate con il Performance Engineer.
+   Auto parcheggiate: nel gioco ci sono più di quanto sembri dalle immagini di prova (quelle lontane si vedono piccole
+   e ne appare circa il 70%). Si aggiungono posti solo dove la foto mostra una fila che manca.
 3. Mura del castello, incrocio Mottola / Martiri di Portella, Via Forno, Via dello Sport, Cavour, Sansonetti, Repubblica.
 4. Vie rosse e blu, quando arrivano le foto.
 
