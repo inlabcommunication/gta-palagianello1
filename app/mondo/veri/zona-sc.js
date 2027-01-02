@@ -42,7 +42,7 @@ export default {
     ...[[[34, -164.2], [17.4, -163.2]], [[17.4, -163.2], [8.3, -162.1]], [[4.4, -161.6], [-9.5, -159.9]]].flatMap(p => [{ tipo: 'intonaco', h: .7, p, tinta: '#cfc8b8', sporco: .6 }, ...[.66, 1.5].map(sopra => ({ tipo: 'griglia', p, sopra }))]),
     ...[[[4.5, -161.5], [5.2, -158.4]], [[8.2, -162], [8.7, -160.4]]].flatMap(p => [0, .9].map(sopra => ({ tipo: 'grigia', p, sopra }))),
   ],
-  alberi: [['pino_domestico', 40, -146, .6], ['conifera', 36.4, -146, 1.25], ['conifera', 38.2, -148, 1.1], ['leccio', 16.6, -150.6, .85], ['conifera', 12.4, -146, .7], ['cespuglio', 20, -152, .8], ['cespuglio', -3, -159, 1.1]],
+  alberi: [['pino_domestico', 40, -146, .48], ['conifera', 36.4, -146, 1.25], ['conifera', 38.2, -148, 1.1], ['leccio', 16.6, -150.6, .85], ['conifera', 12.4, -146, .7], ['cespuglio', 20, -152, .8], ['cespuglio', -3, -159, 1.1]],
   oggetti: [['lampione_alto', 9.6, -162.9, 345], ['segnale_divieto_sosta', 9.9, -162.9, 350], ['palo_luce_legno', 2.2, -160.6, 0]],
   suoli: [{ tipo: 'terra', p: [[8.4, -161.9], [17.4, -163], [34, -164], [40, -152], [12, -144.6]] }, { tipo: 'cemento', p: [[4.5, -161.4], [8.3, -161.9], [11.8, -144], [8, -142], [5, -152]] }],
   via_case: [1840],

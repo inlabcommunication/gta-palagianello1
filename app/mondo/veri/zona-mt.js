@@ -67,7 +67,7 @@ export default {
     { tipo: 'pannelli', p: [[-15.8, -159.1], [-9.5, -159.9]] },
     { tipo: 'intonaco', h: 2.7, p: [[-50.2, -163.2], [-45, -164.5]], tinta: '#c46a4a', sporco: .5 }, { tipo: 'siepe', h: 3.2, p: [[-50, -164.2], [-45.8, -165.2]] }, ...[[-44.95, -44.65], [-43.5, -43.2], [-41.7, -41.4]].map(([a, b]) => ({ tipo: 'intonaco', h: 2.5, p: [[a, -164.5 - (a + 45) * .22], [b, -164.5 - (b + 45) * .22]], tinta: '#f6f2ea', cappello: 'pietra' })), { tipo: 'intonaco', h: .9, p: [[-44.65, -164.6], [-43.5, -164.85]], tinta: '#f0e6d6' }, ...[[.85, -44.65, -43.5], [1.45, -44.65, -43.5], [.05, -43.2, -41.7], [1.05, -43.2, -41.7]].map(([sopra, a, b]) => ({ tipo: 'bianca', sopra, p: [[a, -164.5 - (a + 45) * .22], [b, -164.5 - (b + 45) * .22]] })), // il cancello di lamiera color ruggine
   ],
-  alberi: [['pino_domestico', -163, -150.5, .8], ['leccio', -148.4, -146.8, .55], ['leccio', -151.5, -152, .5], ['leccio', -155, -145.5, .6], ['oleandro', -152, -158, 1], ['ulivo', -154.5, -155, .8], ['leccio', -60, -145, .9]],
+  alberi: [['pino_domestico', -163, -150.5, .64], ['leccio', -148.4, -146.8, .55], ['leccio', -151.5, -152, .5], ['leccio', -155, -145.5, .6], ['oleandro', -152, -158, 1], ['ulivo', -154.5, -155, .8], ['leccio', -60, -145, .9]],
   oggetti: [
     ['palo_luce_legno', -169.2, -136.6, 0], ['palo_luce_legno', -76.4, -144.6, 0], ['palo_luce_legno', -47.6, -151.5, 0], ['segnale_divieto_sosta', -46.2, -154.5, 260], ['palo_luce_legno', -19.4, -157.7, 0], ['palo_cemento', -100, -141.8, 0],
     ...[[-163, -129.6], [-120, -138.3], [-62.6, -147.7], [-33, -155.6]].map(([x, z]) => ['lampione_alto', x, z, 345]), ['specchio_stradale', -107.6, -150.4, 200],
