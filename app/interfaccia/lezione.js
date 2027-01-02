@@ -5,14 +5,15 @@ export async function creaLezione(G) {
   const I = interfaccia(G), C = G.comandi, P = G.giocatore, L = { ora: null }; let fatte = {}, i = 0, dura = 0, t = 0, box = null, giro = null, prima = null, chiusa = 0; try { fatte = JSON.parse(localStorage.getItem(CHIAVE)) || {}; } catch { }
   if (fatte.piedi && fatte.altro === undefined) fatte.altro = 1; /* chi l'ha gia' vista tutta, prima che fosse in due parti */ let tutta = false;
   const segna = (n, salta) => { fatte[n] = 1; if (n === 'piedi') fatte.altro = salta ? 1 : fatte.altro || 0; try { localStorage.setItem(CHIAVE, JSON.stringify(fatte)); } catch { } }, ten = a => () => C.tenuto(a), K = (...k) => k.map(x => `<i class="tasto">${x}</i>`).join(''), B = t => `<b class="pulsa">${t}</b>`;
+  /* si sta guardando intorno? conta anche il movimento arrivato fra un fotogramma e l'altro: su un telefono lento passano piu' di 90 ms */ let visto = 0; const guarda = () => { const n = C.ultimoLook !== visto; visto = C.ultimoLook; return n || performance.now() - C.ultimoLook < 90; };
   /* ogni passo: su = che cosa si cerchia, n = titolo, d = spiegazione, ok = quando e' riuscito, s = per quanti secondi */
   const PASSI = {
     piedi: dita => dita ? [
       { su: '.toc .lev', n: 'Questa serve per muoverti', d: 'Metti il pollice sulla leva e spingila dove vuoi andare. Più la spingi, più vai svelto.', ok: () => C.forza > .3, s: .9 },
-      { n: 'Guardati intorno', d: 'Trascina il dito sullo schermo, lontano dalla leva.', ok: () => performance.now() - C.ultimoLook < 90, s: .5 },
+      { n: 'Guardati intorno', d: 'Trascina il dito sullo schermo, lontano dalla leva.', ok: guarda, s: .5 },
       { su: '.toc .corri', n: 'Questo serve per correre', d: 'Toccalo mentre cammini. Toccalo di nuovo e torni al passo.', ok: ten('corri'), s: .6 }] : [
       { n: 'Per muoverti', d: `Usa ${K('W', 'A', 'S', 'D')} o le frecce.`, ok: () => C.forza > .3, s: .9 },
-      { n: 'Per guardarti intorno', d: 'Muovi il mouse.', ok: () => performance.now() - C.ultimoLook < 90, s: .5 },
+      { n: 'Per guardarti intorno', d: 'Muovi il mouse.', ok: guarda, s: .5 },
       { n: 'Per correre', d: `Tieni premuto ${K('Maiusc')} mentre cammini.`, ok: ten('corri'), s: .6 }],
     /* il resto arriva finita la prima missione: all'inizio bastano tre cose */ altro: dita => dita ? [
       { su: '.zoo', n: 'Questi servono per lo zoom', d: '− allontana e vedi di più, + avvicina. Puoi anche usare due dita sullo schermo.', ok: () => Math.abs(G.camera.lib - prima.lib) > .5 },
@@ -45,7 +46,7 @@ export async function creaLezione(G) {
   };
   const via = () => { box?.remove(); giro?.remove(); box = giro = null; L.ora = null; }, passi = () => PASSI[L.ora](C.tocco), avanti = () => { i++; dura = 0; chiusa = .25; if (i >= passi().length) { segna(L.ora); via(); } else mostra(); };
   function mostra() {
-    const l = passi(), p = l[i]; prima = { lib: G.camera.lib }; if (!box) { box = el('<div class="lez" hidden><div class="pan"><small></small><b></b><p></p><div class="fa"><button class="av"></button><button class="sa">Salta tutto</button></div></div></div>', I.radice); giro = el('<i class="lez-giro" hidden></i>', I.radice); const [a, s] = box.querySelectorAll('button'); for (const [b, f] of [[a, avanti], [s, () => { segna(L.ora, true); via(); }]]) { b.addEventListener('pointerdown', e => e.stopPropagation()); b.onclick = e => { e.stopPropagation(); f(); }; } }
+    const l = passi(), p = l[i]; prima = { lib: G.camera.lib }; visto = C.ultimoLook; if (!box) { box = el('<div class="lez" hidden><div class="pan"><small></small><b></b><p></p><div class="fa"><button class="av"></button><button class="sa">Salta tutto</button></div></div></div>', I.radice); giro = el('<i class="lez-giro" hidden></i>', I.radice); const [a, s] = box.querySelectorAll('button'); for (const [b, f] of [[a, avanti], [s, () => { segna(L.ora, true); via(); }]]) { b.addEventListener('pointerdown', e => e.stopPropagation()); b.onclick = e => { e.stopPropagation(); f(); }; } }
     scriviH(box.querySelector('small'), `${L.ora === 'auto' ? 'Come si guida' : 'I comandi'} · ${i + 1} di ${l.length}`); scriviH(box.querySelector('b'), p.n); scriviH(box.querySelector('p'), p.d); box.querySelector('.av').textContent = i === l.length - 1 ? 'Ho capito' : 'Avanti'; box.classList.remove('fatto'); const q = box.firstChild; q.style.animation = 'none'; void q.offsetWidth; q.style.animation = '';
   }
   /** la fa partire da capo: 'piedi' o 'auto' */ L.rivedi = n => { delete fatte.piedi; delete fatte.auto; fatte.altro = 0; tutta = true; if (n === 'auto') fatte.piedi = fatte.altro = 1; else if (n) fatte.auto = 1; i = 0; L.resta = null; via(); }; L.visibile = () => !!box && !box.hidden; L.attiva = () => !!L.ora; L.spegni = () => { fatte = { piedi: 1, auto: 1, altro: 1 }; via(); };
