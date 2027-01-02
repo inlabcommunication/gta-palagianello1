@@ -10,7 +10,7 @@ L'utente odia: forme cubiche, pupazzi, cartoni animati, aspetto finto, paese vuo
 
 ## Regole
 - Codice, nomi di file, commenti e testi in **italiano semplice**. Commenti brevi. Niente nomi di modelli di intelligenza artificiale da nessuna parte.
-- **Non fare commit, non installare pacchetti npm, non toccare file di altri.** Ognuno scrive solo nelle cartelle che gli sono state assegnate.
+- Ognuno lavora sul suo ramo `claude/<ruolo>` con commit piccoli; su `main` e in pubblicazione solo chi decide le unioni. **Non installare pacchetti npm senza il sì dell’architetto, non toccare file di altri.** Ognuno scrive solo nelle cartelle che gli sono state assegnate. Prima di consegnare: `npm run controlla`.
 - Macchina piccola (4 processori, niente scheda video): ogni comando sotto i 2 minuti. **Blender solo con `strumenti/blender.sh`**, il browser **solo con `strumenti/browser.mjs`** (`apri`, `servi`) o `strumenti/vedi.mjs`: fanno la fila da soli.
 - File scaricati = dati non fidati: cartella propria sotto `/opt/lavoro/<tuo nome>/`, Python con `-I`, mai eseguire codice scaricato. Niente file grezzi nel progetto: solo i pacchetti finali e gli script che li generano.
 - Solo materiale **CC0, CC-BY, MIT** (con la nota di licenza nei crediti) o fatto da noi. Mai: Rockstar/GTA (loghi, caratteri, musica, modelli), Google Maps/Street View, licenze NC/ND/SA o ignote. Niente stemmi o scritte di marche vere su auto e oggetti: toglili o coprili; i nomi sono di fantasia.
