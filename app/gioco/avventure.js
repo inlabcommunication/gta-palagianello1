@@ -42,12 +42,14 @@ export async function spegni(S, o) {
   const G = S.G, P = S.P, posti = sgombri(G, o.x, o.z, o.quanti || 10, 2, o.r || 15, 4.6, 1.5), balle = posti.map((p, i) => (i % 3 === 2 ? null : balla(G, p.x, p.z, i * 1.3))), getto = creaGetto(G, { velocita: 21, ferma: p => fuoco.dentro(p) }), man = creaManichetta(G, o.camion.attacco, o.tubo || 48);
   const fuoco = creaIncendio(G, posti.map((p, i) => ({ ...p, r: balle[i] ? 1.15 : 1.7, h: balle[i] ? 2.9 : 2.1, base: balle[i] ? .75 : 0, forza: i < (o.accesi || 6) ? .85 : 0, su: balle[i] ? f => balle[i].brucia(f) : null })), { cresce: .06, salta: 7, saltato: () => G.bus.di('aiuto', { testo: 'Attenzione: il fuoco si è allargato!', tempo: 3 }) });
   const L = lancia(), arma = creaMira(G, { arma: L, tipo: 'fianco', cadenza: 0, gittata: 21, sguardo: (c, d, m) => fuoco.sguardo(c, d, m), spara: (b, v, dt) => getto.spruzza(b, v, dt) }), T = S.tempo(o.tempo || 85, 'Il fuoco ha preso tutto il campo'), b = barra(G, 'Fuoco', '#ff7a2a'); let scotta = 0, avviso = 0, resta = -1;
-  const via = S.tieni(() => { arma.via(); getto.via(); man.via(); fuoco.via(); b.via(); balle.forEach(q => q?.via()); }, dt => {
+  /* si parte guardando le fiamme */ if (!S.prova) { P.r = G.camera.yaw = Math.atan2(o.x - P.pos.x, o.z - P.pos.z); } let domato = false;
+  const pulisci = () => { fuoco.via(); balle.forEach(q => q?.via()); }, /* spento il fuoco, le balle annerite restano li' finche' non ci si allontana */ cenere = { aggiorna() { if (Math.hypot(G.fuoco.x - o.x, G.fuoco.z - o.z) < 160) return; const i = G.moduli.indexOf(cenere); if (i >= 0) G.moduli.splice(i, 1); pulisci(); } };
+  const via = S.tieni(() => { arma.via(); getto.via(); man.via(); b.via(); if (domato) G.moduli.push(cenere); else pulisci(); }, dt => {
     arma.aggiorna(dt); const q = getto.aggiorna(dt); if (q) fuoco.bagna(q, dt * .5); fuoco.aggiorna(dt); man.aggiorna(dt, arma.attiva ? arma.bocca.clone().addScaledVector(arma.verso, -.5) : null); b.metti(fuoco.resta); avviso -= dt;
     /* la manichetta e' lunga quel che e' lunga */ const a = o.camion.attacco(), d = Math.hypot(P.pos.x - a.x, P.pos.z - a.z); if (d > man.max && !P.auto && P.stato === 'piedi') { P.metti(a.x + (P.pos.x - a.x) * (man.max - .3) / d, a.z + (P.pos.z - a.z) * (man.max - .3) / d, P.r); if (avviso < 0) { avviso = 4; S.aiuto('La manichetta è finita: più in là non arrivi.', 3); } }
     const c = fuoco.caldo(P.pos); if (c > .15 && !P.auto) { scotta += dt * c; if (scotta > .5) { scotta = 0; P.ferisci?.(5, null, 'fuoco'); if (avviso < 0) { avviso = 4; S.aiuto('Troppo vicino: scotta! Fai un passo indietro.', 3); } } }
   });
   S.aiuto(G.comandi.tocco ? 'Punta alla base delle fiamme e tieni premuto Acqua.' : 'Punta alla base delle fiamme e tieni premuto il tasto sinistro (o J) per l’acqua.', 9); G.miraOra = { arma, fuoco };
   try { await S.finche(() => { const n = fuoco.vivi; if (n !== resta) { resta = n; const v = fuoco.vicino(P.pos); S.obiettivo(n === 1 ? 'Manca solo l’ultimo focolaio!' : `Spegni il fuoco: ${n} focolai`, v); } return n === 0; }, { risolvi: () => { for (const f of fuoco.focolai) { f.vita = 0; f.fradicio = 99; } } }); } finally { G.miraOra = null; }
-  const r = T.resta(); T(); await S.pausa(2.2); via(); return r;
+  const r = T.resta(); domato = true; T(); await S.pausa(2.2); via(); return r;
 }

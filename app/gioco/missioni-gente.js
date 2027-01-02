@@ -1,6 +1,6 @@
 // Le missioni della gente del paese: extra, per ridere, fuori dalla storia. Chi le chiede sta in strada al suo posto (incarichi.js) e si fanno una volta sola.
 // Stesse regole dei capitoli (S = regia). In piu': da = chi la chiede, dove = dove sta, dopo = missioni della storia finite prima che compaia, invito = che cosa dice per convincerti.
-import { antifurto } from './lavori/antifurto.js'; import { Vector3 } from 'three'; import { posto, puntoLibero } from './luoghi.js'; import { orecchiette, batti, ballo } from './lavori/feste.js'; import { GIRO_PIZZE } from './pizze.js'; import { vestiDiram } from './furgone-diram.js'; import { PALO } from '../mondo/cocchiere.js';
+import { antifurto } from './lavori/antifurto.js'; import { Vector3 } from 'three'; import { posto, puntoLibero } from './luoghi.js'; import { orecchiette, batti, ballo } from './lavori/feste.js'; import { GIRO_PIZZE } from './pizze.js'; import { POMPIERI, CINGHIALI } from './emergenze.js'; import { vestiDiram } from './furgone-diram.js'; import { PALO } from '../mondo/cocchiere.js';
 const lontano = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), caso = l => l[Math.random() * l.length | 0];
 /** chi si lamenta a ogni botta mentre si guida */
 const brontola = (S, v, chi, frasi) => { let u = -9, t = 0; return S.tieni(S.G.bus.su('urtoAuto', d => { if (d.v !== v || d.dv < 2 || t - u < 4) return; u = t; S.zitti(); S.strada([[chi, caso(frasi)]], 3).catch(() => { }); }), dt => { t += dt; }); };
@@ -19,6 +19,15 @@ export async function pieno(S, v, dove, o) {
 /** quanto carburante ha un mezzo prestato */ export const lascia = (v, n) => { v.carburante = n; if (v.telaio) v.telaio.carburante = n; };
 export const GENTE = {
   /** Mloon sta sempre fuori dal Quadrifoglio: si puo' fare il suo giro tutte le volte che si vuole (pizze.js) */ pizze: GIRO_PIZZE,
+  /** questi due telefonano, e si sceglie se correre subito (emergenze.js) */ pompieri: POMPIERI, cinghiali: CINGHIALI,
+  bambini: {
+    titolo: 'Torna bambino', sotto: 'Biglie e figurine sul sagrato, come una volta', premio: 10, dopo: 4, da: 'Nonna Pia', dove: 'chiesa_sopra', lato: 2.4, modello: 'ruolo-nonna',
+    invito: [['Nonna Pia', '{nome}, guarda che miracolo: i miei nipoti hanno lasciato il telefono a casa!', 'indica'], ['Nonna Pia', 'Giocano a biglie e con le figurine, come si faceva qui da sempre. Però sono in tre e gli manca uno per fare pari.']],
+    tappe: [
+      async S => { await S.parla([['io', 'Saranno vent’anni che non tocco una biglia.'], ['Nonna Pia', 'E allora torna bambin{o|a}! Ci pensa Pietro a dirti le regole. E non farti fregare, che bara.', 'ride']]); await S.ora(10, 'I bambini giocano la mattina', { fino: 20 }); /* il sagrato e' rialzato: si sale dalla gradinata */ await S.vai({ x: -8, z: -510, r: 4 }, { testo: 'Sali la gradinata della chiesa' }); await S.vai({ x: -.5, z: -511.9, r: 3.5 }, { testo: 'Vai dai bambini sul sagrato' }); await S.attivita('cortile', { testo: 'Gioca coi bambini: scegli tu a che cosa', una: true }); },
+      async S => { const n = await S.persona('Nonna Pia', 'chiesa_sopra', { lato: 2.4, modello: 'ruolo-nonna' }); await S.incontra(n, { testo: 'Torna da Nonna Pia' }); await S.parla([['Nonna Pia', 'Ti ho vist{o|a} dal balcone: eri in ginocchio per terra come a sei anni!', 'applaude'], ['io', 'Ho i pantaloni da buttare.'], ['Nonna Pia', 'Come allora. Loro stanno qui tutti i giorni, dalle nove alle nove di sera: quando vuoi, torni e giochi. Biglie, cerchio o figurine, e c’è pure l’album da finire.']]); S.relazione('Nonna Pia', 12, { numero: true }); S.G.vita?.effetti?.({ divertimento: 40, socialita: 20 }); S.aiuto('Sul sagrato della Madonna delle Grazie puoi giocare coi bambini quando vuoi.', 8); }
+    ]
+  },
   bar: {
     titolo: 'Il re del Mixò', sotto: 'Carte, freccette e biliardo: tutto in una sera', premio: 15, dopo: 1, da: 'Mimmo', dove: 'mixo', lato: 3.4, modello: 'uomo01',
     invito: [['Mimmo', 'Ehi, {nome}! Lo sai che al Mixò il re dei giochi sono io?', 'indica'], ['Mimmo', 'Briscola, freccette e biliardo. Se mi batti a tutti e tre, ti cedo la corona.']],

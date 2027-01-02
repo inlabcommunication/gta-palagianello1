@@ -16,7 +16,9 @@ def costruisci(B):
     dS=[K(-19.6,-502.75+.0),K(-39.3,-502.6)]; dD=K(1.66,-503.02); fine=K(29.2,-502.9)
     scala_top=[K(xs(-508.85),-508.85),K(xd,-508.85)]; zb=z0(N-1); piede_s,piede_d=K(xs(zb),zb),K(xd,zb)
     ter=[dS[1],dS[0],piede_s,scala_top[0],scala_top[1],piede_d,dD,K(1.66,-505.1),K(29.2,-505.1),(29.2,-526.8),(24.2,-529.9),(20,-531.2),(17,-533),(10,-537.5),(-39.3,-538)]
-    B.piano(ter,Y,'ch_lastre',passo=6); B.calpesta(ter,Y)
+    B.piano(ter,Y,'ch_lastre',passo=6)
+    # dove si cammina: dietro la scala tutto intero, davanti a sinistra e a destra; in mezzo c'e' la scala (una striscia sola da muro a muro la copriva, e ai piedi dei gradini restava un muro invisibile)
+    dietro=-508.85; B.calpesta([K(-39.3,dietro),K(29.2,dietro),(29.2,-526.8),(24.2,-529.9),(20,-531.2),(17,-533),(10,-537.5),(-39.3,-538)],Y); B.calpesta([dS[1],dS[0],piede_s,scala_top[0],K(-39.3,dietro)],Y,.4); B.calpesta([scala_top[1],piede_d,dD,K(1.66,-505.1),K(29.2,-505.1),K(29.2,dietro)],Y,.4)
     stri=[dD,fine,K(29.2,-505.1),K(1.66,-505.1)]; B.piano(stri,56.12,'ch_terra',passo=9); B.parete([K(1.66,-505.1),K(29.2,-505.1)],56.1,Y,'ch_cemento',verso=(15,-520))
     def sostegno(a,b,y0,y1a,y1b,dentro_v,sp=.28,m='ch_cemento'):
         n=V((-(b[1]-a[1]),0,b[0]-a[0])).normalized(); c=V((dentro_v[0]-a[0],0,dentro_v[1]-a[1])); n=-n if n.dot(c)<0 else n; o=(n.x*sp,n.z*sp); k=1 if B.lod else max(1,round(math.dist(a,b)/4)); ai,bi=(a[0]+o[0],a[1]+o[1]),(b[0]+o[0],b[1]+o[1])
