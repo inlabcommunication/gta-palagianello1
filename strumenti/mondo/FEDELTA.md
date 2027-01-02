@@ -38,3 +38,10 @@ Dove ho la foto, il 60% è fedele. Più di metà del paese oggi non si può cont
 3. Dire se la pergola davanti a Vision Ottica / Aleph ora è giusta.
 4. Consenso per i marchi dei negozi non clienti.
 5. La cartella Drive delle foto oggi è modificabile da chiunque abbia il link: meglio limitarla.
+
+## Dopo il controllo ravvicinato (stesso giorno)
+Riguardando in grande le coppie "arancio", diverse differenze erano solo l'effetto delle miniature o
+dell'inquadratura: balconi che ci sono ma si vedono poco (6720), pini già messi (foto 62, 73, 6678), auto presenti ma piccole.
+Quindi l'arancio è una stima per eccesso. Le differenze vere rimaste dipendono soprattutto dai modelli:
+gradini del monumento alla Madonna (serve Blender), gradini davanti a Vision Ottica (la porta del gioco è a filo strada),
+mura del castello troppo lisce, chiome dei pini, colore e rattoppi dell'asfalto.
